@@ -7,7 +7,7 @@ description: Makes a 45-60 second vertical 3D "what if" survival-science short i
 
 One impossible situation, one choice the viewer makes in the first seconds, the real science, the answer at the end.
 
-**Newer look, in progress:** `blender/` renders a realistic person with motion blur. See `blender/README.md`.
+**Current look:** `blender/` renders realistic people, places and motion blur, and holds both finished episodes. Start there: `blender/README.md`. The scripts below supply voice, sound mixing and checks; their cartoon renderer is the old look.
 
 ## Setup (fresh machine)
 
