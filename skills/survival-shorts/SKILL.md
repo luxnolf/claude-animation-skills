@@ -7,6 +7,8 @@ description: Makes a 45-60 second vertical 3D "what if" survival-science short i
 
 One impossible situation, one choice the viewer makes in the first seconds, the real science, the answer at the end.
 
+**Newer look, in progress:** `blender/` renders a realistic person with motion blur. See `blender/README.md`.
+
 ## Setup (fresh machine)
 
 `bash ../../kit/setup.sh --voice`, then `../../kit/.venv/bin/pip install scipy`. If the GSAP download is blocked, take `gsap@3.12.5/dist/gsap.min.js` from npm and put it in `kit/vendor/`.
