@@ -8,10 +8,13 @@ python3 "$H/engine/captions.py" "$E/audio/vo.words.json" > "$OUT/src/captions.js
 cd "$OUT"
 if [ "$MODE" = stills ]; then rm -rf stills; node render.mjs stills "$3" stills; exit; fi
 D=$(grep -oE 'DURATION = [0-9.]+' src/captions.js | grep -oE '[0-9.]+$'); W=${WORKERS:-4}
-rm -f part_*.mp4 parts.txt; pids=()
+[ -n "${ONLY:-}" ] || rm -f part_*.mp4   # ONLY="0 3" redraws just those parts of an earlier render
+rm -f parts.txt; pids=()
 for i in $(seq 0 $((W-1))); do
   read -r a b < <(python3 -c "import sys;n=int(float('$D')*30);w=$W;i=$i;print(n*i//w/30, n*(i+1)//w/30)")
-  node render.mjs video "part_$i.mp4" 30 "$a" "$b" > "part_$i.log" 2>&1 & pids+=($!); echo "file part_$i.mp4" >> parts.txt
+  echo "file part_$i.mp4" >> parts.txt
+  if [ -n "${ONLY:-}" ] && [[ " $ONLY " != *" $i "* ]]; then continue; fi
+  node render.mjs video "part_$i.mp4" 30 "$a" "$b" > "part_$i.log" 2>&1 & pids+=($!)
 done
 for p in "${pids[@]}"; do wait "$p"; done
 ffmpeg -y -v error -f concat -safe 0 -i parts.txt -c copy silent.mp4

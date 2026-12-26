@@ -26,7 +26,7 @@ One impossible situation, one choice the viewer makes in the first seconds, the 
    - Text zones on the 720x1280 frame: gauge at y 128-230, hook at 190-350 (it hides the gauge), captions at 905-1030. Keep faces between about y 330 and 850, and labels off faces. At a field of view of 42 degrees the frame is only about 0.43 x distance wide.
 5. **Sound.** `episodes/<slug>/cues.json`: wind stretches and hits timed to the cuts.
 6. **Look before rendering.** `./make.sh <slug> stills 0,1.2,...` with at least one still per shot. Look at all of them.
-7. **Render.** `./make.sh <slug>` takes about five minutes on 4 cores and writes to `$OUT/<slug>/` (default `~/reels/survival`): `<slug>.mp4` at 1080x1920 and `small-<slug>.mp4` at 720x1280 under 7 MB (set PREFIX to change the name). It prints how far the voice sits above the music on each line; lines marked LOW need quieter cues.
+7. **Render.** To redraw only some quarters of an earlier render, set `ONLY="0 3"`. `./make.sh <slug>` takes about five minutes on 4 cores and writes to `$OUT/<slug>/` (default `~/reels/survival`): `<slug>.mp4` at 1080x1920 and `small-<slug>.mp4` at 720x1280 under 7 MB (set PREFIX to change the name). It prints how far the voice sits above the music on each line; lines marked LOW need quieter cues.
 8. **Check** the finished file with `./check.sh <file>` and look at the contact sheet: length, h264 + aac, loudness near -14 LUFS, no black or frozen stretches.
 
 ## Episodes made (never repeat a topic)
