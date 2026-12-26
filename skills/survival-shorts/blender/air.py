@@ -82,7 +82,7 @@ def flutter(F,k=.03,names=('clothes','hair'),v=9,scale=.16):
     for f in range(-1,F+2): e.location=(0,-v*f/FPS*.6,-v*f/FPS); key(e,f)
     tx=bpy.data.textures.new('fl','CLOUDS'); tx.noise_scale=scale; tx.noise_depth=1; tx.contrast=2.0
     for nm in names:
-        o=bpy.data.objects[nm]; m=o.modifiers.new('fl','DISPLACE'); m.texture=tx; m.texture_coords='OBJECT'; m.texture_coords_object=e; m.strength=k*(.55 if nm=='hair' else 1); m.mid_level=.32; bpy.context.view_layer.objects.active=o
+        o=bpy.data.objects[nm]; m=o.modifiers.new('fl','DISPLACE'); m.texture=tx; m.texture_coords='OBJECT'; m.texture_coords_object=e; m.strength=k*(.55 if nm=='hair' else 1); m.mid_level=.32 if nm=='hair' else .08; bpy.context.view_layer.objects.active=o
         while o.modifiers.find('fl')>0: bpy.ops.object.modifier_move_up(modifier='fl')
 # ---------- the fall
 def flip(p,yaw=0,pitch=0,roll=0): return M.Translation(p)@M.Rotation(rad(yaw),4,'Z')@M.Rotation(rad(roll),4,'Y')@M.Rotation(rad(90+pitch),4,'X')@M.Translation((0,0,-.98))

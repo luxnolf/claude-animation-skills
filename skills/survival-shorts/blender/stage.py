@@ -5,6 +5,19 @@ B=os.environ['WORK'].rstrip('/')+'/'; FPS=30
 SHOT=sys.argv[1]; FR=sys.argv[2]; OUT=sys.argv[3]; RX=int(sys.argv[4]) if len(sys.argv)>4 else 540
 bpy.ops.wm.open_mainfile(filepath=B+'man2.blend'); s=bpy.context.scene; rig=bpy.data.objects['rig']
 bpy.data.materials['teeth'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.12; bpy.data.materials['teeth'].node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1,.93,.8,1)
+def topteeth(d=.0055,fwd=.001):   # lower the top row so it shows evenly under the lip
+    me=bpy.data.objects['teeth'].data; n=len(me.vertices); par=list(range(n))
+    def fd(x):
+        while par[x]!=x: par[x]=par[par[x]]; x=par[x]
+        return x
+    for e in me.edges: par[fd(e.vertices[0])]=fd(e.vertices[1])
+    g={}
+    for i in range(n): g.setdefault(fd(i),[]).append(i)
+    up=[i for c in g.values() if len(c)<100 and sum(me.vertices[i].co.z for i in c)/len(c)>1.5735 for i in c]
+    for i in up:
+        for k in me.shape_keys.key_blocks: k.data[i].co.z-=d; k.data[i].co.y-=fwd
+        me.vertices[i].co.z-=d; me.vertices[i].co.y-=fwd
+topteeth()
 # ---------- helpers
 clamp=lambda x,a=0,b=1:max(a,min(b,x)); ss=lambda x:(lambda t:t*t*(3-2*t))(clamp(x))
 def keys(t,ks):   # smooth curve through poses (Catmull-Rom), so motion never stops dead

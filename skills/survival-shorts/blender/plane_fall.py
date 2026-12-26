@@ -27,7 +27,7 @@ elif SHOT=='E':    # clouds tear past
     day(60); ground(16099); at(-1900,900,1500,v=110); flutter(F,.034); streaks(F,70,62,(3,3,5),r=.0032); rush([(0,26,-13,20,-22),(1,34,15,28,-48),(2,22,-9,12,-62),(3,40,-20,36,-84),(0,30,14,18,-100),(1,24,-4,26,-128),(2,14,5.5,7,-38),(3,12,-6,6,-104)],F,58)
     def frame(t,f): k=t/T; put(arch(t,(-52,0,5*sin(t*5)),1,1.6),f,flip((0,0,.12*sin(t*3)),-62+10*k,-8+5*sin(t*4),7*sin(t*3.1))); scared(f,.9,.55); eyes(f,0,0); camera(f,(-.35+.2*k,-3.5+.3*k,.35-.3*k),(0,0,.04),33,7-10*k,2.4,5)
 elif SHOT=='F':    # cheeks and jacket shaking
-    day(20); ground(13799); at(-1500,500,-500,v=110); flutter(F,.03,v=15); streaks(F,34,62,(1.8,1.2,3),r=.002,off=(0,1.6,0)); rush([(1,30,-14,26,-40),(2,26,12,22,-70),(0,30,2,30,-120)],F,58)
+    day(20); ground(13799); at(-1500,500,-500,v=110); flutter(F,.03,v=15); streaks(F,34,62,(1.8,1.2,3),r=.002,off=(0,2.2,0)); rush([(1,30,-14,26,-40),(2,26,12,22,-70),(0,30,2,30,-120)],F,58)
     def frame(t,f):
         k=t/T; put(arch(t,(-74,0,-8+5*sin(t*4)),1,1.8,tor=(-20,0,0)),f,flip((0,0,0),28,0,5*sin(t*4))); b=blink(t,.5,1.45); fl=.5+.5*sin(t*52); face(0,{**fear(.75,.45+.12*fl),'mouth-retraction':.35+.4*fl,'mouth-corner-puller':.35*(1-fl),'eye-left-closure':max(b,.18),'eye-right-closure':max(b,.18),'eye-left-opened-up':.2,'eye-right-opened-up':.2},f); eyes(f,.05,-.2); camera(f,(.62-.12*k,-1.60+.16*k,.30),(.30,-.60,.12),46,-9+7*k,2.6,3.2)
 elif SHOT=='G':    # it goes calm: he floats
