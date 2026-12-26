@@ -5,7 +5,7 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { SHOTS, HOOK, HOT } from './shots.js';
+import { SHOTS, FADES } from './shots.js';
 import { CAPTIONS, DURATION } from './captions.js';
 
 const W = 720, H = 1280;
@@ -106,8 +106,6 @@ composer.addPass(grade);
 // ---------- timeline ----------
 const capEl = document.getElementById('cap');
 const fadeEl = document.getElementById('fade');
-const hud = document.getElementById('hud');
-const hookEl = document.getElementById('hook'), labels = document.getElementById('labels'), flashEl = document.getElementById('flash');
 const built = new Map();
 function getShot(i) {
   if (!built.has(i)) built.set(i, SHOTS[i].build({ makeStage, W, H }));
@@ -127,8 +125,9 @@ window.renderAt = (t) => {
   shot.scene.userData.sky.position.copy(cam.position);
   renderPass.scene = bokeh.scene = shot.scene;
   renderPass.camera = bokeh.camera = cam;
-  const dof = r.dof || { focus: 3, aperture: 0, maxblur: 0 };
-  bokeh.enabled = false;   // soft focus is off: it doubles the render time
+  // soft focus on whatever the camera looks at, unless the shot says otherwise
+  const dof = r.dof || { focus: r.focus ?? cam.userData.focus ?? 3, aperture: r.aperture ?? 0.0022, maxblur: 0.0075 };
+  bokeh.enabled = dof.aperture > 0;
   bokeh.uniforms.focus.value = dof.focus;
   bokeh.uniforms.aperture.value = dof.aperture;
   bokeh.uniforms.maxblur.value = dof.maxblur ?? 0.012;
@@ -137,27 +136,11 @@ window.renderAt = (t) => {
   renderer.toneMappingExposure = r.exposure ?? 1.0;
   grade.uniforms.uTime.value = t;
   composer.render();
-  // overlays: captions, hook, gauge, labels, flash, fade
   const c = CAPTIONS.filter(c => t >= c[0]).pop();
   capEl.textContent = c && (c[2] == null || t < c[2]) ? c[1] : '';
-  capEl.className = 'o' + (HOT.test(capEl.textContent) ? ' hot' : '');
-  const hk = HOOK.find(h => t >= h[0] && t < h[1]); hookEl.textContent = hk ? hk[2] : '';
-  const g = hk ? null : r.hud;   // the hook text has the top of the frame to itself
-  hud.style.display = g ? 'block' : 'none';
-  if (g) {
-    hud.querySelector('.l').textContent = g.label; hud.querySelector('.v').textContent = g.value;
-    hud.querySelector('.v').style.color = g.color || '#fff';
-    hud.querySelector('.b').style.display = g.bar == null ? 'none' : 'block';
-    const i = hud.querySelector('.b i'); i.style.width = (g.bar || 0) * 100 + '%'; i.style.background = g.color || '#fff';
-  }
-  labels.replaceChildren(...(r.labels || []).filter(l => l && l.text && (l.k ?? 1) > 0.01).map(l => {
-    const e = document.createElement('div'); e.className = 'lab o'; e.textContent = l.text;
-    let x = l.x, y = l.y;
-    if (l.at) { const v = l.at.clone().project(cam); x = (v.x + 1) / 2 * W; y = (1 - v.y) / 2 * H; }
-    e.style.cssText = `left:${x}px;top:${y}px;color:${l.color || '#fff'};font-size:${l.size || 48}px;transform:translate(-50%,-50%) scale(${l.k ?? 1}) rotate(${l.rot || 0}deg)`;
-    return e;
-  }));
-  flashEl.style.opacity = r.flash || 0; fadeEl.style.opacity = r.fade || 0;
+  let f = 0;
+  for (const [a, b, c2, d] of FADES) if (t >= a && t <= d) f = t < b ? (t - a) / (b - a) : t < c2 ? 1 : 1 - (t - c2) / (d - c2);
+  fadeEl.style.opacity = f;
   return idx;
 };
 

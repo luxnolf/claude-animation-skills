@@ -6,17 +6,15 @@ const KEYS = [
   [-0.16, 0.150], [-0.08, 0.165], [0.0, 0.160], [0.10, 0.148], [0.20, 0.160],
   [0.30, 0.178], [0.40, 0.188], [0.46, 0.180], [0.51, 0.150], [0.55, 0.100], [0.58, 0.055],
 ];
-export function torsoR(y) {
+export function torsoR(y) {   // monotone curve through the keys: no horizontal rolls in a plain shirt
+  const n = KEYS.length - 1;
   if (y <= KEYS[0][0]) return KEYS[0][1];
-  for (let i = 0; i < KEYS.length - 1; i++) {
-    const [y0, r0] = KEYS[i], [y1, r1] = KEYS[i + 1];
-    if (y <= y1) {
-      const t = (y - y0) / (y1 - y0);
-      const s = t * t * (3 - 2 * t);
-      return r0 + (r1 - r0) * s;
-    }
-  }
-  return KEYS[KEYS.length - 1][1];
+  if (y >= KEYS[n][0]) return KEYS[n][1];
+  let i = 0; while (y > KEYS[i + 1][0]) i++;
+  const sec = k => (KEYS[k + 1][1] - KEYS[k][1]) / (KEYS[k + 1][0] - KEYS[k][0]);
+  const m = k => { if (k <= 0 || k >= n) return sec(Math.min(Math.max(k, 0), n - 1)); const a = sec(k - 1), b = sec(k); return a * b <= 0 ? 0 : 2 * a * b / (a + b); };
+  const h = KEYS[i + 1][0] - KEYS[i][0], t = (y - KEYS[i][0]) / h, t2 = t * t, t3 = t2 * t;
+  return (2 * t3 - 3 * t2 + 1) * KEYS[i][1] + (t3 - 2 * t2 + t) * h * m(i) + (3 * t2 - 2 * t3) * KEYS[i + 1][1] + (t3 - t2) * h * m(i + 1);
 }
 export const TORSO_SX = 1.13, TORSO_SZ = 0.66;
 
@@ -183,7 +181,7 @@ export function makeHuman(outfit = 'plate', opts = {}) {
   const bodyMat = knight ? M.steel : (outfit === 'archer' ? M.cloth : M.cloth);
   const lower = new THREE.Mesh(torsoShell(-0.18, 0.2, 0), bodyMat); spine.add(lower);
   const upperG = torsoShell(0.18, 0.58, 0); upperG.translate(0, -0.2, 0);
-  const upper = new THREE.Mesh(upperG, bodyMat); chest.add(upper);
+  const upper = new THREE.Mesh(upperG, bodyMat); chest.add(upper); j.lower = lower; j.upper = upper;
 
   // neck + head
   const neck = new THREE.Group(); neck.position.y = 0.36; chest.add(neck);

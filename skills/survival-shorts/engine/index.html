@@ -1,23 +1,30 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>survival-shorts</title>
+<html>
+<head>
+<meta charset="utf-8">
+<title>survival-shorts</title>
 <style>
-  @font-face { font-family:'Cap'; src:url('archivo-black-400-normal.woff2') format('woff2'); }
-  html,body { margin:0; background:#000; overflow:hidden; }
-  #stage { position:relative; width:720px; height:1280px; overflow:hidden; font-family:'Cap',sans-serif; }
-  canvas { display:block; }
-  .o { -webkit-text-stroke:9px #14161c; paint-order:stroke fill; }
-  #cap { position:absolute; left:40px; right:40px; top:905px; text-align:center; font-size:58px; line-height:1.05; color:#fff; text-transform:uppercase; }
-  #cap.hot { color:#ffd21f; }
-  #hook { position:absolute; left:30px; right:30px; top:190px; text-align:center; font-size:76px; line-height:1.02; color:#ffd21f; text-transform:uppercase; -webkit-text-stroke:12px #14161c; white-space:pre-line; }
-  #hud { position:absolute; left:40px; top:128px; color:#fff; background:rgba(14,18,28,.78); border-radius:16px; padding:12px 18px 14px; min-width:190px; border-left:8px solid #ff6a1a; }
-  #hud .l { font-size:19px; letter-spacing:1px; color:#b9c4d6; } #hud .v { font-size:44px; line-height:1.05; }
-  #hud .b { height:9px; border-radius:5px; background:#39425a; margin-top:7px; overflow:hidden; } #hud .b i { display:block; height:100%; }
-  .lab { position:absolute; transform:translate(-50%,-50%); white-space:pre; text-align:center; line-height:1; }
-  #fade { position:absolute; inset:0; background:#000; opacity:0; } #flash { position:absolute; inset:0; background:#fff; opacity:0; }
+  @font-face { font-family: 'Cap'; src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 720px; height: 1280px; }
+  canvas { display: block; }
+  #cap {
+    position: absolute; left: 0; right: 0; top: 968px; text-align: center;
+    font: 700 46px/1.1 'Cap', sans-serif; color: #fff; letter-spacing: -0.3px;
+    text-shadow: 0 0 2px rgba(0,0,0,.55), 0 3px 10px rgba(0,0,0,.55), 0 0 22px rgba(0,0,0,.25);
+    -webkit-text-stroke: 0.6px rgba(0,0,0,.25);
+  }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
 </style>
-<script type="importmap">{ "imports": { "three":"./node_modules/three/build/three.module.js", "three/addons/":"./node_modules/three/examples/jsm/" } }</script>
-</head><body>
-<div id="stage"><div id="flash"></div><div id="labels"></div><div id="fade"></div>
-<div id="hud"><div class="l"></div><div class="v"></div><div class="b"><i></i></div></div>
-<div id="hook" class="o"></div><div id="cap" class="o"></div></div>
-<script type="module" src="./src/main.js"></script></body></html>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"><div id="fade"></div><div id="cap"></div></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

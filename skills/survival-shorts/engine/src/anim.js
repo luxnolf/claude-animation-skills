@@ -31,6 +31,7 @@ export function place(c, pos, look, roll = 0) {
   c.position.set(...pos);
   c.up.set(Math.sin(roll), Math.cos(roll), 0);
   c.lookAt(...look);
+  c.userData.focus = Math.hypot(pos[0] - look[0], pos[1] - look[1], pos[2] - look[2]);   // soft focus follows the look point
 }
 // subtle handheld drift
 export function shake(t, amp = 1, seed = 0) {

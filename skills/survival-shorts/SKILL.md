@@ -1,6 +1,6 @@
 ---
 name: survival-shorts
-description: Makes a 45-60 second vertical 3D "what if" survival-science short in code with three.js. A recurring hero in an orange suit and white helmet, an on-screen gauge (altitude, speed, sink depth), one life-or-death choice, checked facts and a loopable payoff. Use for "what if you fell / got trapped / got stuck" survival explainers.
+description: Makes a 45-60 second vertical 3D "what if" survival-science short in code with three.js. Uses the zach-d-films look: an ordinary person, clean blue studio sky, close soft-focus camera, slow-motion impacts, red force rings and small white captions. One life-or-death choice, checked facts and a loopable payoff. Use for "what if you fell / got trapped / got stuck" survival explainers.
 ---
 
 # /survival-shorts
@@ -20,13 +20,15 @@ One impossible situation, one choice the viewer makes in the first seconds, the 
    - A surprise near the middle, a true case or a hard number, the answer in the last 15%, a last line that sends people back to the start or asks for a one-word answer.
    - No gore. Never tell people to try it. Advice must match what experts say.
 3. **Voice.** `./voice.sh <slug>` prints when each line starts. Time the shots to it.
-4. **Shots.** `episodes/<slug>/shots.js`; copy the nearest episode as a start. A shot is `build({makeStage})` returning `{scene, camera, update(t, T)}`, with `t` since the cut and `T` the video time. `update` may return `hud`, `labels`, `flash`, `fade`. Change the picture every 1.5-3 seconds.
-   - `engine/src/world.js` has the cast (`agent`, `flail`, poses), sky, clouds, water, trees, vehicles, `burst`, `arrow3`, `pop`. Add new props there when another episode could use them.
+4. **Shots.** `episodes/<slug>/shots.js`; copy the nearest episode as a start. A shot is `build({makeStage})` returning `{scene, camera, update(t, T)}`, with `t` since the cut and `T` the video time. Export `FADES` (`[start, black, black until, end]`) with one short dip to black at the turn in the story.
+   - **The look** is the one in [`../zach-d-films`](../zach-d-films/SKILL.md): get close, let each shot drift slowly, slow time down at the impact, and show force as red rings. No gauges, labels, arrows or hook text; the picture has to explain itself. Original people and scenes only, never the creator's name, branding or footage.
+   - Soft focus follows the point given to `place()`. `update` may return `focus`, `aperture`, `dof`, `bloom` or `exposure` to change it.
+   - `engine/src/world.js` has the cast (`agent({ top, pants, shoes, hair, long, cap })`, `flail`, poses, `setMouth`, `look`, `wind` for hair), sky, clouds, water, trees, vehicles, `burst` (splashes, sand, splinters) and the rings: `force(person, [x, y, z])` on the torso, `forceOn(mesh)` on anything, `forceDisc()` on water or ground. Add new props there when another episode could use them.
    - Everything must be a function of time, because frames are drawn in parallel.
-   - Text zones on the 720x1280 frame: gauge at y 128-230, hook at 190-350 (it hides the gauge), captions at 905-1030. Keep faces between about y 330 and 850, and labels off faces. At a field of view of 42 degrees the frame is only about 0.43 x distance wide.
+   - Captions sit at y 968 on the 720x1280 frame. Keep faces and the action above about y 900. At a field of view of 42 degrees the frame is only about 0.43 x distance wide.
 5. **Sound.** `episodes/<slug>/cues.json`: wind stretches and hits timed to the cuts.
 6. **Look before rendering.** `./make.sh <slug> stills 0,1.2,...` with at least one still per shot. Look at all of them.
-7. **Render.** To redraw only some quarters of an earlier render, set `ONLY="0 3"`. `./make.sh <slug>` takes about five minutes on 4 cores and writes to `$OUT/<slug>/` (default `~/reels/survival`): `<slug>.mp4` at 1080x1920 and `small-<slug>.mp4` at 720x1280 under 7 MB (set PREFIX to change the name). It prints how far the voice sits above the music on each line; lines marked LOW need quieter cues.
+7. **Render.** To redraw only some quarters of an earlier render, set `ONLY="0 3"`. `./make.sh <slug>` takes about 15 minutes on 4 cores and writes to `$OUT/<slug>/` (default `~/reels/survival`): `<slug>.mp4` at 1080x1920 and `small-<slug>.mp4` at 720x1280 under 7 MB (set PREFIX to change the name). It prints how far the voice sits above the music on each line; lines marked LOW need quieter cues.
 8. **Check** the finished file with `./check.sh <file>` and look at the contact sheet: length, h264 + aac, loudness near -14 LUFS, no black or frozen stretches.
 
 ## Episodes made (never repeat a topic)
