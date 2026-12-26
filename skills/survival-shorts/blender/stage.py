@@ -3,7 +3,7 @@ import numpy as np
 from mathutils import Vector as V, Matrix as M, Quaternion as Q, noise
 B=os.environ['WORK'].rstrip('/')+'/'; FPS=30
 SHOT=sys.argv[1]; FR=sys.argv[2]; OUT=sys.argv[3]; RX=int(sys.argv[4]) if len(sys.argv)>4 else 540
-bpy.ops.wm.open_mainfile(filepath=B+'man.blend'); s=bpy.context.scene; rig=bpy.data.objects['rig']
+bpy.ops.wm.open_mainfile(filepath=B+'man2.blend'); s=bpy.context.scene; rig=bpy.data.objects['rig']
 bpy.data.materials['teeth'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.12; bpy.data.materials['teeth'].node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1,.93,.8,1)
 # ---------- helpers
 clamp=lambda x,a=0,b=1:max(a,min(b,x)); ss=lambda x:(lambda t:t*t*(3-2*t))(clamp(x))
@@ -34,7 +34,7 @@ class Pose:
         e=o+v*la*ca+pl*la*math.sqrt(max(0,1-ca*ca)); p.aim(a,e-o,twist); p.aim(b,(o+v*d)-e,twist*.5)
         if hand is not None: p.aim(c,hand)
 def face(o,vals,f):
-    for ob in bpy.data.objects:
+    for ob in rig.children:
         k=ob.type=='MESH' and ob.data.shape_keys
         if k:
             for n,x in vals.items():
@@ -65,7 +65,8 @@ def bake(P,f,loc,rz):
         LAST[n]=q.copy(); b.keyframe_insert('rotation_quaternion',frame=f); b.keyframe_insert('location',frame=f)
 LAST={}
 def eyes(f,x,z):
-    for n in('eye_l','eye_r'): o=bpy.data.objects[n]; o.rotation_euler=(EB[n][0]-z,EB[n][1],EB[n][2]+x); o.keyframe_insert('rotation_euler',frame=f)
+    for n in('eye_l','eye_r'):
+        o=[c for c in rig.children if c.name.startswith(n)][0]; o.rotation_euler=(EB[n][0]-z,EB[n][1],EB[n][2]+x); o.keyframe_insert('rotation_euler',frame=f)
 EB={n:tuple(bpy.data.objects[n].rotation_euler) for n in('eye_l','eye_r')}
 cd=bpy.data.cameras.new('cam'); cam=bpy.data.objects.new('cam',cd); s.collection.objects.link(cam); s.camera=cam; cd.sensor_fit='VERTICAL'; cd.sensor_height=36; cd.dof.use_dof=True; cd.dof.aperture_fstop=2.8; cam.rotation_mode='QUATERNION'
 def camera(f,p,t,lens,roll=0,shake=1,fs=2.8):
@@ -118,8 +119,12 @@ for nm_,k_ in(('clothes',1.25),('skin',1.12)):
 # wet mud on his clothes and arms, below a wavy line
 for nm in('clothes','skin'):
     t=bpy.data.materials[nm].node_tree; p=t.nodes['Principled BSDF']; g=t.nodes.new('ShaderNodeNewGeometry').outputs['Position']; sp=t.nodes.new('ShaderNodeSeparateXYZ'); t.links.new(g,sp.inputs[0]); a=t.nodes.new('ShaderNodeMath'); a.operation='MULTIPLY_ADD'; t.links.new(nse(t,9,5,g),a.inputs[0]); a.inputs[1].default_value=-.55; t.links.new(sp.outputs[2],a.inputs[2]); mr=t.nodes.new('ShaderNodeMapRange'); t.links.new(a.outputs[0],mr.inputs[0]); mr.inputs[1].default_value=-.19 if nm=='clothes' else -.26; mr.inputs[2].default_value=-.13 if nm=='clothes' else -.22; mr.inputs[3].default_value=1; mr.inputs[4].default_value=0
-    old=p.inputs['Base Color'].links[0].from_socket; mx=t.nodes.new('ShaderNodeMix'); mx.data_type='RGBA'; t.links.new(mr.outputs[0],mx.inputs[0]); t.links.new(old,mx.inputs[6]); mx.inputs[7].default_value=(.17,.115,.068,1); t.links.new(mx.outputs[2],p.inputs['Base Color'])
-    rr=t.nodes.new('ShaderNodeMix'); t.links.new(mr.outputs[0],rr.inputs[0]); rr.inputs[2].default_value=p.inputs['Roughness'].default_value; rr.inputs[3].default_value=.2; t.links.new(rr.outputs[0],p.inputs['Roughness'])
+    at_=t.nodes.new('ShaderNodeAttribute'); at_.attribute_name='rz'; lv=t.nodes.new('ShaderNodeValue'); lv.name='LEVEL'; lv.outputs[0].default_value=-9; q1=t.nodes.new('ShaderNodeMath'); q1.operation='SUBTRACT'; t.links.new(at_.outputs['Fac'],q1.inputs[0]); t.links.new(lv.outputs[0],q1.inputs[1]); q2=t.nodes.new('ShaderNodeMath'); q2.operation='MULTIPLY_ADD'; t.links.new(nse(t,9,5,at_.outputs['Vector']),q2.inputs[0]); q2.inputs[1].default_value=0; t.links.new(q1.outputs[0],q2.inputs[2]); q3=t.nodes.new('ShaderNodeMapRange'); t.links.new(q2.outputs[0],q3.inputs[0]); q3.inputs[1].default_value=-.05; q3.inputs[2].default_value=0; q3.inputs[3].default_value=1; q3.inputs[4].default_value=0
+    q4=t.nodes.new('ShaderNodeMath'); q4.operation='MAXIMUM'; t.links.new(mr.outputs[0],q4.inputs[0]); t.links.new(q3.outputs[0],q4.inputs[1]); q5=t.nodes.new('ShaderNodeMath'); q5.operation='MULTIPLY'; t.links.new(q4.outputs[0],q5.inputs[0]); q5.name='MUDK'; q5.inputs[1].default_value=1
+    old=p.inputs['Base Color'].links[0].from_socket; mx=t.nodes.new('ShaderNodeMix'); mx.data_type='RGBA'; t.links.new(q5.outputs[0],mx.inputs[0]); t.links.new(old,mx.inputs[6]); mx.inputs[7].default_value=(.17,.115,.068,1); t.links.new(mx.outputs[2],p.inputs['Base Color'])
+    rr=t.nodes.new('ShaderNodeMix'); t.links.new(q5.outputs[0],rr.inputs[0]); rr.inputs[2].default_value=p.inputs['Roughness'].default_value; rr.inputs[3].default_value=.2; t.links.new(rr.outputs[0],p.inputs['Roughness'])
+def brown(m):   # short01 is printed near-black; read its strands as brown
+    t=m.node_tree; p=t.nodes['Principled BSDF']; o=p.inputs['Base Color'].links[0].from_socket; t.links.new(ramp(t,o,[(0,(.022,.012,.007)),(.05,(.075,.040,.020)),(.22,(.20,.115,.06))]),p.inputs['Base Color'])
 # ---------- mud thrown up: stretched, wet, falls back
 def throw(events,F):
     r=random.Random(3); me=bpy.data.meshes.new('blob'); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1); src=bpy.context.object; src.data.materials.append(MUD); bpy.ops.object.shade_smooth()
@@ -139,39 +144,10 @@ def surface(t,amp,hits,rad=(.185,.13),cx=(0,0)):
         u=t-te
         if u>0: fr=u*1.0; h=h+k*.034*np.exp(-u*2.0)*np.cos((d-fr)*24)*np.exp(-((d-fr)/.15)**2)*(1+.6*L)
     h=h+.007*amp*np.sin(d*30-t*13)*np.exp(-d*3.2); h*=np.clip((GS-RR)/.7,0,1); co=np.zeros(GX.size*3); pool.data.vertices.foreach_get('co',co); co[2::3]=h.ravel(); pool.data.vertices.foreach_set('co',co); pool.data.update()
-# ---------- the shots
-RZ=0
-if SHOT in 'AD':    # thrashing, low tilted camera moving in
-    T=2.0 if SHOT=='A' else 2.2; hits=[(-.35,.8),(.42,1.),(1.08,1.),(1.7,.8)]; ev=[(-.25,.2,-.1,26,2.0),(.42,.38,-.3,44,2.7),(1.08,-.38,-.3,44,2.7),(1.7,.2,-.25,30,2.2)]; amp=lambda t:1
-    def frame(t,f):
-        t0=t; t=t if SHOT=='A' else 2.15-t if False else t
-        sk=keys(t,[(0,-.62),(.42,-.60),(.62,-.66),(1.08,-.655),(1.3,-.71),(2.1,-.74)]); S0=-sk
-        la=keys(t,[(-.3,(.62,-.1,1.5)),(.12,(.5,-.18,1.78)),(.42,(.46,-.42,S0+.06)),(.7,(.48,-.44,S0+.03)),(1.08,(.66,.0,1.42)),(1.4,(.5,-.2,1.72)),(1.7,(.44,-.42,S0+.06)),(2.1,(.46,-.4,S0+.05))])
-        ra=keys(t,[(-.3,(-.46,-.4,S0+.05)),(.12,(-.5,-.4,S0+.04)),(.5,(-.66,.02,1.45)),(.8,(-.5,-.16,1.76)),(1.08,(-.45,-.42,S0+.06)),(1.4,(-.47,-.43,S0+.03)),(1.75,(-.64,0,1.4)),(2.1,(-.55,-.1,1.6))])
-        le=keys(t,[(-.3,(4,8,6)),(.12,(-6,10,14)),(.45,(20,-9,-12)),(.75,(12,-13,-8)),(.95,(-4,-10,-14)),(1.12,(21,10,13)),(1.42,(10,13,8)),(1.75,(18,-8,-10)),(2.1,(8,-10,-6))])
-        lk=keys(t,[(-.3,(0,0,0)),(.2,(-14,4,-10)),(.55,(16,-4,14)),(.95,(-10,-6,18)),(1.25,(16,4,-14)),(1.7,(4,0,-4)),(2.1,(-4,0,4))])
-        P=Pose(); struggle(P,t,S0,1,la,ra,le,lk); bake(P,f,(0,0,sk),0); face(0,fear(1,.62+.38*math.sin(t*7.5)),f); eyes(f,.25*nz(t,2.2,8),-.1+.2*nz(t,1.7,9))
-        k=ss(t/2.1); camera(f,(1.35-.55*k,-2.75+.35*k,.34+.1*k),(.02,0,.50),40,-7,1.6) if SHOT=='A' else camera(f,(-1.05+.3*k,-1.75+.1*k,.16+.05*k),(0,-.1,.30),36,8,2.2,2.2)
-elif SHOT=='B':  # freezes: panting, looks down, then straight at us
-    T=1.4; hits=[(-.5,.5)]; ev=[]; amp=lambda t:.25*math.exp(-t*1.5)
-    def frame(t,f):
-        br=math.sin(t*8.2); sk=-.735-.003*t; S0=-sk; P=Pose(); la=(.47,-.36,S0+.05+.006*br); ra=(-.47,-.36,S0+.05-.004*br)
-        lk=keys(t,[(-.2,(6,2,10)),(.25,(20,3,6)),(.75,(22,0,-6)),(1.05,(3,-3,-3)),(1.5,(1,-4,-5)),(2,(3,-3,-4))]); struggle(P,t,S0,.06,la,ra,(10+1.8*br,1.5*nz(t,1.1,5),2*nz(t,.8,6)),lk+np.array([1.2*br,0,2*nz(t,2,3)])); bake(P,f,(0,0,sk),0)
-        F=fear(.95,.38+.16*br); bl=max(math.exp(-((t-.95)/.045)**2),math.exp(-((t-1.62)/.045)**2)); F.update({'eye-left-closure':bl,'eye-right-closure':bl,'eye-left-opened-up':.9*(1-bl),'eye-right-opened-up':.9*(1-bl)}); face(0,F,f)
-        eyes(f,keys(t,[(0,.2),(.4,-.15),(.8,.1),(1.02,.08),(1.3,.06),(2,.06)]),keys(t,[(0,-.3),(.8,-.35),(1.02,-.02),(2,0)]))
-        k=ss(t/1.4); camera(f,(.38-.1*k,-1.35+.22*k,.86),(.02,-.12,.83),58,3,1.0,2.2)
-else:            # drops: knees, thighs, waist
-    T=2.7; hits=[(1.0,1.1),(1.5,1.1),(2.08,1.3)]; ev=[(1.0,0,0,44,2.0),(1.5,0,0,44,2.0),(2.08,0,0,64,2.5)]; amp=lambda t:.8
-    def frame(t,f):
-        sk=keys(t,[(0,-.30),(.5,-.32),(.97,-.33),(1.11,-.55),(1.21,-.525),(1.47,-.535),(1.61,-.76),(1.72,-.735),(2.05,-.745),(2.2,-1.0),(2.33,-.965),(2.9,-.985)]); v=0
-        for te in(1.0,1.5,2.08): u=t-te; v+=math.exp(-u*5)*ss(u/.12) if u>0 else 0
-        S0=-sk; hgt=1.42+.34*v; w=.62-.05*v; sw=.06*math.sin(t*9); dn=ss((t-2.4)/.4); la=np.array((w,-.12+sw,hgt))*(1-dn)+np.array((.5,-.36,S0+.05))*dn; ra=np.array((-w,-.12-sw,hgt+.03*math.sin(t*11)))*(1-dn)+np.array((-.5,-.36,S0+.05))*dn
-        P=Pose(); struggle(P,t,S0,.7,la,ra,(4+15*v,5*math.sin(t*3.4),6*math.sin(t*2.7)),(16-26*v,0,8*math.sin(t*3))); bake(P,f,(0,0,sk),0); face(0,fear(1,.35+.65*v),f); eyes(f,.1*nz(t,2,8),-.25+.25*v)
-        k=ss(t/2.7); camera(f,(-1.5+.35*k,-3.1+.35*k,1.42-.2*k),(0,0,.62-.2*k),40,4,1.6)
-F=int(T*FPS); throw(ev,F)
-for f in range(-1,F+2): frame(f/FPS,f)
-r=s.render; r.engine='CYCLES'; s.cycles.samples=int(sys.argv[5]) if len(sys.argv)>5 else 14; r.threads_mode='FIXED'; r.threads=int(sys.argv[6]) if len(sys.argv)>6 else 4; s.cycles.use_adaptive_sampling=True; s.cycles.adaptive_threshold=.06; s.cycles.use_denoising=True; s.cycles.denoiser='OPENIMAGEDENOISE'; s.cycles.denoising_quality='BALANCED'; s.cycles.denoising_prefilter='FAST'; s.cycles.max_bounces=3; s.cycles.diffuse_bounces=2; s.cycles.glossy_bounces=2; s.cycles.caustics_reflective=False; s.cycles.caustics_refractive=False; r.use_persistent_data=True; r.resolution_x,r.resolution_y=RX,RX*16//9; r.use_motion_blur=True; r.motion_blur_shutter=.5
-s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - High Contrast'; s.view_settings.exposure=-.12; r.image_settings.file_format='JPEG'; r.image_settings.quality=96
-fr=[int(x) for x in FR.split(',')] if ',' in FR else ([int(FR)] if FR[:3]!='all' else range(F))
-for f in fr:
-    surface(f/FPS,amp(f/FPS),hits); s.frame_set(f); r.filepath=f'{OUT}/{SHOT}_{f:04d}.jpg'; t0=time.time(); bpy.ops.render.render(write_still=True); print('done',SHOT,f,round(time.time()-t0,1),flush=True)
+
+def render(F,per):
+    r=s.render; r.engine='CYCLES'; s.cycles.samples=int(sys.argv[5]) if len(sys.argv)>5 else 14; r.threads_mode='FIXED'; r.threads=int(sys.argv[6]) if len(sys.argv)>6 else 4; s.cycles.use_adaptive_sampling=True; s.cycles.adaptive_threshold=.06; s.cycles.use_denoising=True; s.cycles.denoiser='OPENIMAGEDENOISE'; s.cycles.denoising_quality='BALANCED'; s.cycles.denoising_prefilter='FAST'; s.cycles.max_bounces=3; s.cycles.diffuse_bounces=2; s.cycles.glossy_bounces=2; s.cycles.caustics_reflective=False; s.cycles.caustics_refractive=False; r.use_persistent_data=True; r.resolution_x,r.resolution_y=RX,RX*16//9; r.use_motion_blur=True; r.motion_blur_shutter=.5
+    s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - High Contrast'; s.view_settings.exposure=-.12; r.image_settings.file_format='JPEG'; r.image_settings.quality=96
+    fr=[int(x) for x in FR.split(',')] if ',' in FR else ([int(FR)] if FR[:3]!='all' else range(F))
+    for f in fr:
+        s.frame_set(f); per(f/FPS,f); r.filepath=f'{OUT}/{SHOT}_{f:04d}.jpg'; t0=time.time(); bpy.ops.render.render(write_still=True); print('done',SHOT,f,round(time.time()-t0,1),flush=True)

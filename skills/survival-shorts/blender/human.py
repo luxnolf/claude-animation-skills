@@ -4,6 +4,7 @@ import bpy, sys, os, json, gzip, glob, re
 import numpy as np
 from mathutils import Vector as V
 B=os.environ['WORK'].rstrip('/')+'/'; D=B+'mpfb2/src/mpfb/data/'; A=B+'mha/base/'
+import os as _o; RACE=_o.environ.get('RACE','caucasian'); SKIN=_o.environ.get('SKIN','young_lightskinned_male_diffuse.png'); PLAIN=_o.environ.get('PLAIN','1')=='1'
 out,suit,shoes,hair=(sys.argv[1:]+['man.blend','male_casualsuit06','shoes04','short02'][len(sys.argv)-1:])[:4]
 S=.1
 def rd(p): return (gzip.open(p,'rt') if p.endswith('.gz') else open(p,encoding='utf8',errors='ignore')).read().splitlines()
@@ -25,7 +26,7 @@ def target(name):
         if len(a)==4 and a[0][0]!='#': d[int(a[0])]=[float(x) for x in a[1:]]
     return d
 v,vt,F=obj(D+'3dobjs/base.obj'); N=len(v)
-for n,w in {'macrodetails/caucasian-male-young':1,'macrodetails/universal-male-young-averagemuscle-averageweight':.6,'macrodetails/universal-male-young-maxmuscle-averageweight':.4}.items(): v=v+w*target(n)
+for n,w in {'macrodetails/'+RACE+'-male-young':1,'macrodetails/universal-male-young-averagemuscle-averageweight':.6,'macrodetails/universal-male-young-maxmuscle-averageweight':.4}.items(): v=v+w*target(n)
 for p in glob.glob(D+'targets/macrodetails/proportions/male-young-averagemuscle-averageweight-idealproportions*'): v=v+.6*target(os.path.relpath(p,D+'targets/')[:-10])
 gr={}
 for g,f,_ in F: gr.setdefault(g,set()).update(f)
@@ -100,19 +101,19 @@ def asset(folder,name,mat,sub=1,cover=True):
             for x in q:
                 if re.match(r'^\d+-\d+$',x): s,e=map(int,x.split('-')); gone.update(range(s,e+1))
                 elif x.isdigit(): gone.add(int(x))
-        elif a[0][0].isalpha(): sec=None
+        elif a[0][0].isalpha() and a[0] not in('material','vertexboneweights_file'): sec=None
     r=np.array(rows); ix=r[:,:3].astype(int); w=r[:,3:6]; s=np.array([sc.get(i,1) for i in range(3)])
     lerp=lambda a: (a[ix]*w[:,:,None]).sum(1)
     _,t,f=obj(p+of); return build(name,lerp(v)+r[:,6:9]*s,t,f,lerp(wm),{k:lerp(d) for k,d in KEYS.items()},mat,sub)
 pic=lambda f,k: (glob.glob(A+f+'/*'+k+'.png')+[None])[0]
-SH=B+'shirt.png'
+SH=B+'shirt.png' if PLAIN else pic('clothes/'+suit,'diffuse')
 asset('clothes/'+suit,'clothes',material('clothes',SH,pic('clothes/'+suit,'normal'),.85,ns=1.4))
 asset('clothes/'+shoes,'shoes',material('shoes',pic('clothes/'+shoes,'diffuse'),pic('clothes/'+shoes,'normal'),.5))
 asset('hair/'+hair,'hair',material('hair',pic('hair/'+hair,'diffuse'),None,.5,True),0,False)
 asset('eyebrows/eyebrow001','brows',material('brows',glob.glob(A+'eyebrows/eyebrow001/*.png')[0],None,.8,True),0,False)
 asset('eyelashes/eyelashes01','lashes',material('lashes',glob.glob(A+'eyelashes/eyelashes01/*.png')[0],None,.6,True),0,False)
 asset('teeth/teeth_base','teeth',material('teeth',glob.glob(A+'teeth/**/teeth*.png',recursive=True)[0],None,.25),1,False)
-skin=material('skin',A+'skins/textures/young_lightskinned_male_diffuse.png',None,.47,sss=.16,bump=.12)
+skin=material('skin',A+'skins/textures/'+SKIN,None,.47,sss=.16,bump=.12)
 body=build('body',v,vt,[x for x in F if x[0]=='body' and not all(i in gone for i in x[1])],wm,KEYS,skin)
 # eyes: real spheres with an iris, so he can look around
 def eyemat():
