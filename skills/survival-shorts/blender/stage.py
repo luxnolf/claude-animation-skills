@@ -1,4 +1,5 @@
 import os,bpy,sys,time,math,random
+WIDE=os.environ.get('WIDE','0')=='1'; ZOOM=float(os.environ.get('ZOOM','1.25')) if WIDE else 1   # WIDE=1: 16:9 picture for long videos
 import numpy as np
 from mathutils import Vector as V, Matrix as M, Quaternion as Q, noise
 B=os.environ['WORK'].rstrip('/')+'/'; FPS=30
@@ -83,7 +84,7 @@ def eyes(f,x,z):
 EB={n:tuple(bpy.data.objects[n].rotation_euler) for n in('eye_l','eye_r')}
 cd=bpy.data.cameras.new('cam'); cam=bpy.data.objects.new('cam',cd); s.collection.objects.link(cam); s.camera=cam; cd.sensor_fit='VERTICAL'; cd.sensor_height=36; cd.dof.use_dof=True; cd.dof.aperture_fstop=2.8; cam.rotation_mode='QUATERNION'
 def camera(f,p,t,lens,roll=0,shake=1,fs=2.8):
-    tt=f/FPS; p=V(p)+V((nz(tt,1.1,1),nz(tt,1.3,2),nz(tt,1.2,3)))*.02*shake; q=(V(t)-p).to_track_quat('-Z','Y')@Q((0,0,1),math.radians(roll+shake*1.0*nz(tt,.9,4))); cam.location=p; cam.rotation_quaternion=q; cd.lens=lens; cd.dof.focus_distance=(V(t)-p).length; cd.dof.aperture_fstop=fs
+    tt=f/FPS; p=V(p)+V((nz(tt,1.1,1),nz(tt,1.3,2),nz(tt,1.2,3)))*.02*shake; q=(V(t)-p).to_track_quat('-Z','Y')@Q((0,0,1),math.radians(roll+shake*1.0*nz(tt,.9,4))); cam.location=p; cam.rotation_quaternion=q; cd.lens=lens*ZOOM; cd.dof.focus_distance=(V(t)-p).length; cd.dof.aperture_fstop=fs
     cam.keyframe_insert('location',frame=f); cam.keyframe_insert('rotation_quaternion',frame=f); cd.keyframe_insert('lens',frame=f); cd.dof.keyframe_insert('focus_distance',frame=f)
 # ---------- place: a wet tidal flat, sea and hills behind
 def nodes(name):
@@ -159,7 +160,7 @@ def surface(t,amp,hits,rad=(.185,.13),cx=(0,0)):
     h=h+.007*amp*np.sin(d*30-t*13)*np.exp(-d*3.2); h*=np.clip((GS-RR)/.7,0,1); co=np.zeros(GX.size*3); pool.data.vertices.foreach_get('co',co); co[2::3]=h.ravel(); pool.data.vertices.foreach_set('co',co); pool.data.update()
 
 def render(F,per):
-    r=s.render; r.engine='CYCLES'; s.cycles.samples=int(sys.argv[5]) if len(sys.argv)>5 else 14; r.threads_mode='FIXED'; r.threads=int(sys.argv[6]) if len(sys.argv)>6 else 4; s.cycles.use_adaptive_sampling=True; s.cycles.adaptive_threshold=.06; s.cycles.use_denoising=True; s.cycles.denoiser='OPENIMAGEDENOISE'; s.cycles.denoising_quality='BALANCED'; s.cycles.denoising_prefilter='FAST'; s.cycles.max_bounces=3; s.cycles.diffuse_bounces=2; s.cycles.glossy_bounces=2; s.cycles.caustics_reflective=False; s.cycles.caustics_refractive=False; r.use_persistent_data=True; r.resolution_x,r.resolution_y=RX,RX*16//9; r.use_motion_blur=True; r.motion_blur_shutter=.5
+    r=s.render; r.engine='CYCLES'; s.cycles.samples=int(sys.argv[5]) if len(sys.argv)>5 else 14; r.threads_mode='FIXED'; r.threads=int(sys.argv[6]) if len(sys.argv)>6 else 4; s.cycles.use_adaptive_sampling=True; s.cycles.adaptive_threshold=.06; s.cycles.use_denoising=True; s.cycles.denoiser='OPENIMAGEDENOISE'; s.cycles.denoising_quality='BALANCED'; s.cycles.denoising_prefilter='FAST'; s.cycles.max_bounces=3; s.cycles.diffuse_bounces=2; s.cycles.glossy_bounces=2; s.cycles.caustics_reflective=False; s.cycles.caustics_refractive=False; r.use_persistent_data=True; r.resolution_x,r.resolution_y=(RX,RX*9//16) if WIDE else (RX,RX*16//9); r.use_motion_blur=True; r.motion_blur_shutter=.5
     s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - High Contrast'; s.view_settings.exposure=-.12; r.image_settings.file_format='JPEG'; r.image_settings.quality=96
     fr=[int(x) for x in FR.strip(",").split(',')] if ',' in FR else ([int(FR)] if FR[:3]!='all' else range(F))
     for f in fr:

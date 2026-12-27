@@ -1,0 +1,1112 @@
+[
+{
+"shot": "E.B",
+"start": 0.0,
+"dur": 2.79,
+"line": 0
+},
+{
+"shot": "C.D",
+"start": 2.79,
+"dur": 2.79,
+"line": 0
+},
+{
+"shot": "E.A",
+"start": 5.58,
+"dur": 2.22,
+"line": 1
+},
+{
+"shot": "Q.A",
+"start": 7.8,
+"dur": 2.22,
+"line": 1
+},
+{
+"shot": "C.B",
+"start": 10.02,
+"dur": 2.22,
+"line": 1
+},
+{
+"shot": "P.A",
+"start": 12.23,
+"dur": 2.22,
+"line": 1
+},
+{
+"shot": "E.G",
+"start": 14.45,
+"dur": 1.26,
+"line": 2
+},
+{
+"shot": "Q.F",
+"start": 15.71,
+"dur": 1.26,
+"line": 2
+},
+{
+"shot": "C.E",
+"start": 16.97,
+"dur": 1.26,
+"line": 2
+},
+{
+"shot": "P.K",
+"start": 18.24,
+"dur": 1.26,
+"line": 2
+},
+{
+"shot": "N.score",
+"start": 19.5,
+"dur": 6.26,
+"line": 3
+},
+{
+"shot": "E.A*",
+"start": 25.76,
+"dur": 1.97,
+"line": 5
+},
+{
+"shot": "N.phone",
+"start": 27.73,
+"dur": 2.19,
+"line": 6
+},
+{
+"shot": "E.X*",
+"start": 29.91,
+"dur": 2.19,
+"line": 6
+},
+{
+"shot": "E.B",
+"start": 32.1,
+"dur": 2.19,
+"line": 6
+},
+{
+"shot": "E.C",
+"start": 34.29,
+"dur": 3.8,
+"line": 7
+},
+{
+"shot": "E.D",
+"start": 38.09,
+"dur": 3.8,
+"line": 7
+},
+{
+"shot": "E.E",
+"start": 41.88,
+"dur": 2.48,
+"line": 8
+},
+{
+"shot": "E.F",
+"start": 44.36,
+"dur": 2.48,
+"line": 8
+},
+{
+"shot": "E.G",
+"start": 46.84,
+"dur": 1.86,
+"line": 9
+},
+{
+"shot": "E.F*",
+"start": 48.7,
+"dur": 1.86,
+"line": 9
+},
+{
+"shot": "E.H",
+"start": 50.56,
+"dur": 2.85,
+"line": 10
+},
+{
+"shot": "E.I",
+"start": 53.41,
+"dur": 2.85,
+"line": 10
+},
+{
+"shot": "E.I*",
+"start": 56.26,
+"dur": 3.6,
+"line": 11
+},
+{
+"shot": "E.J",
+"start": 59.85,
+"dur": 3.6,
+"line": 11
+},
+{
+"shot": "E.K",
+"start": 63.45,
+"dur": 2.06,
+"line": 12
+},
+{
+"shot": "E.K*",
+"start": 65.51,
+"dur": 2.06,
+"line": 12
+},
+{
+"shot": "E.J*",
+"start": 67.57,
+"dur": 2.06,
+"line": 12
+},
+{
+"shot": "E.L",
+"start": 69.63,
+"dur": 3.3,
+"line": 13
+},
+{
+"shot": "E.L*",
+"start": 72.93,
+"dur": 3.3,
+"line": 13
+},
+{
+"shot": "N.railpull",
+"start": 76.23,
+"dur": 2.67,
+"line": 14
+},
+{
+"shot": "E.M",
+"start": 78.91,
+"dur": 2.67,
+"line": 14
+},
+{
+"shot": "E.N",
+"start": 81.58,
+"dur": 2.67,
+"line": 14
+},
+{
+"shot": "E.O",
+"start": 84.25,
+"dur": 2.63,
+"line": 15
+},
+{
+"shot": "E.O*",
+"start": 86.89,
+"dur": 2.63,
+"line": 15
+},
+{
+"shot": "E.M*",
+"start": 89.52,
+"dur": 2.63,
+"line": 15
+},
+{
+"shot": "E.V",
+"start": 92.15,
+"dur": 2.71,
+"line": 16
+},
+{
+"shot": "E.P",
+"start": 94.86,
+"dur": 2.67,
+"line": 17
+},
+{
+"shot": "E.Q",
+"start": 97.54,
+"dur": 2.67,
+"line": 17
+},
+{
+"shot": "E.Q*",
+"start": 100.21,
+"dur": 2.67,
+"line": 17
+},
+{
+"shot": "E.R",
+"start": 102.88,
+"dur": 2.93,
+"line": 18
+},
+{
+"shot": "E.S",
+"start": 105.81,
+"dur": 2.93,
+"line": 18
+},
+{
+"shot": "E.R*",
+"start": 108.73,
+"dur": 2.93,
+"line": 18
+},
+{
+"shot": "E.T",
+"start": 111.66,
+"dur": 3.69,
+"line": 19
+},
+{
+"shot": "E.U",
+"start": 115.35,
+"dur": 3.69,
+"line": 19
+},
+{
+"shot": "E.V",
+"start": 119.05,
+"dur": 4.33,
+"line": 20
+},
+{
+"shot": "N.bettyrides",
+"start": 123.38,
+"dur": 4.33,
+"line": 20
+},
+{
+"shot": "E.P*",
+"start": 127.71,
+"dur": 4.18,
+"line": 21
+},
+{
+"shot": "E.W",
+"start": 131.88,
+"dur": 4.39,
+"line": 22
+},
+{
+"shot": "E.X",
+"start": 136.27,
+"dur": 4.39,
+"line": 22
+},
+{
+"shot": "E.Y",
+"start": 140.65,
+"dur": 3.97,
+"line": 23
+},
+{
+"shot": "E.Y*",
+"start": 144.63,
+"dur": 3.97,
+"line": 23
+},
+{
+"shot": "N.otis",
+"start": 148.6,
+"dur": 4.65,
+"line": 24
+},
+{
+"shot": "N.otiscut",
+"start": 153.25,
+"dur": 4.65,
+"line": 24
+},
+{
+"shot": "N.score1",
+"start": 157.9,
+"dur": 5.65,
+"line": 25
+},
+{
+"shot": "N.beach",
+"start": 163.55,
+"dur": 1.77,
+"line": 27
+},
+{
+"shot": "N.beach",
+"start": 165.32,
+"dur": 1.91,
+"line": 28
+},
+{
+"shot": "N.firststep",
+"start": 167.23,
+"dur": 1.91,
+"line": 28
+},
+{
+"shot": "N.firststep*",
+"start": 169.15,
+"dur": 1.91,
+"line": 28
+},
+{
+"shot": "O.D",
+"start": 171.06,
+"dur": 2.98,
+"line": 29
+},
+{
+"shot": "O.B",
+"start": 174.04,
+"dur": 2.98,
+"line": 29
+},
+{
+"shot": "O.A",
+"start": 177.03,
+"dur": 1.58,
+"line": 30
+},
+{
+"shot": "Q.E*",
+"start": 178.6,
+"dur": 1.58,
+"line": 30
+},
+{
+"shot": "N.sandgrains",
+"start": 180.18,
+"dur": 4.3,
+"line": 31
+},
+{
+"shot": "O.A*",
+"start": 184.48,
+"dur": 4.3,
+"line": 31
+},
+{
+"shot": "O.D*",
+"start": 188.78,
+"dur": 2.45,
+"line": 32
+},
+{
+"shot": "Q.E",
+"start": 191.22,
+"dur": 2.45,
+"line": 32
+},
+{
+"shot": "Q.G",
+"start": 193.67,
+"dur": 1.03,
+"line": 33
+},
+{
+"shot": "Q.F",
+"start": 194.7,
+"dur": 2.08,
+"line": 34
+},
+{
+"shot": "Q.F*",
+"start": 196.78,
+"dur": 2.08,
+"line": 34
+},
+{
+"shot": "Q.G*",
+"start": 198.86,
+"dur": 2.08,
+"line": 34
+},
+{
+"shot": "Q.H",
+"start": 200.93,
+"dur": 2.49,
+"line": 35
+},
+{
+"shot": "Q.I",
+"start": 203.42,
+"dur": 2.49,
+"line": 35
+},
+{
+"shot": "Q.J",
+"start": 205.91,
+"dur": 3.67,
+"line": 36
+},
+{
+"shot": "N.carlift",
+"start": 209.58,
+"dur": 3.67,
+"line": 36
+},
+{
+"shot": "Q.L",
+"start": 213.25,
+"dur": 2.72,
+"line": 37
+},
+{
+"shot": "Q.M",
+"start": 215.97,
+"dur": 2.72,
+"line": 37
+},
+{
+"shot": "Q.E*",
+"start": 218.7,
+"dur": 5.01,
+"line": 38
+},
+{
+"shot": "Q.N",
+"start": 223.71,
+"dur": 1.79,
+"line": 39
+},
+{
+"shot": "Q.O",
+"start": 225.5,
+"dur": 1.79,
+"line": 39
+},
+{
+"shot": "N.bag",
+"start": 227.29,
+"dur": 3.26,
+"line": 40
+},
+{
+"shot": "Q.P",
+"start": 230.55,
+"dur": 3.26,
+"line": 40
+},
+{
+"shot": "Q.Q",
+"start": 233.81,
+"dur": 2.49,
+"line": 41
+},
+{
+"shot": "Q.R",
+"start": 236.3,
+"dur": 2.49,
+"line": 41
+},
+{
+"shot": "Q.V",
+"start": 238.8,
+"dur": 2.49,
+"line": 41
+},
+{
+"shot": "Q.S",
+"start": 241.29,
+"dur": 2.47,
+"line": 42
+},
+{
+"shot": "Q.S*",
+"start": 243.76,
+"dur": 2.47,
+"line": 42
+},
+{
+"shot": "Q.U",
+"start": 246.23,
+"dur": 2.47,
+"line": 42
+},
+{
+"shot": "N.score2",
+"start": 248.69,
+"dur": 5.8,
+"line": 43
+},
+{
+"shot": "C.A",
+"start": 254.49,
+"dur": 4.68,
+"line": 45
+},
+{
+"shot": "N.road",
+"start": 259.17,
+"dur": 1.48,
+"line": 46
+},
+{
+"shot": "N.road*",
+"start": 260.66,
+"dur": 1.48,
+"line": 46
+},
+{
+"shot": "C.A",
+"start": 262.14,
+"dur": 1.48,
+"line": 46
+},
+{
+"shot": "C.B",
+"start": 263.62,
+"dur": 1.48,
+"line": 46
+},
+{
+"shot": "C.C",
+"start": 265.1,
+"dur": 2.25,
+"line": 47
+},
+{
+"shot": "N.floating",
+"start": 267.35,
+"dur": 2.25,
+"line": 47
+},
+{
+"shot": "N.floating*",
+"start": 269.59,
+"dur": 2.25,
+"line": 47
+},
+{
+"shot": "C.D",
+"start": 271.84,
+"dur": 2.28,
+"line": 48
+},
+{
+"shot": "C.E",
+"start": 274.12,
+"dur": 2.6,
+"line": 49
+},
+{
+"shot": "C.E*",
+"start": 276.71,
+"dur": 2.6,
+"line": 49
+},
+{
+"shot": "C.F",
+"start": 279.31,
+"dur": 2.92,
+"line": 50
+},
+{
+"shot": "C.G",
+"start": 282.23,
+"dur": 2.92,
+"line": 50
+},
+{
+"shot": "C.I",
+"start": 285.15,
+"dur": 3.16,
+"line": 51
+},
+{
+"shot": "C.I*",
+"start": 288.31,
+"dur": 3.16,
+"line": 51
+},
+{
+"shot": "C.J",
+"start": 291.47,
+"dur": 3.19,
+"line": 52
+},
+{
+"shot": "N.dark",
+"start": 294.66,
+"dur": 3.19,
+"line": 52
+},
+{
+"shot": "C.K",
+"start": 297.85,
+"dur": 2.74,
+"line": 53
+},
+{
+"shot": "C.L",
+"start": 300.59,
+"dur": 2.74,
+"line": 53
+},
+{
+"shot": "C.M",
+"start": 303.33,
+"dur": 2.74,
+"line": 53
+},
+{
+"shot": "C.U",
+"start": 306.07,
+"dur": 2.82,
+"line": 54
+},
+{
+"shot": "C.V",
+"start": 308.89,
+"dur": 2.82,
+"line": 54
+},
+{
+"shot": "C.V*",
+"start": 311.71,
+"dur": 2.82,
+"line": 54
+},
+{
+"shot": "C.O",
+"start": 314.53,
+"dur": 1.63,
+"line": 55
+},
+{
+"shot": "C.P",
+"start": 316.16,
+"dur": 1.63,
+"line": 55
+},
+{
+"shot": "C.R",
+"start": 317.8,
+"dur": 1.63,
+"line": 55
+},
+{
+"shot": "C.Q",
+"start": 319.43,
+"dur": 1.63,
+"line": 55
+},
+{
+"shot": "C.R*",
+"start": 321.06,
+"dur": 2.37,
+"line": 56
+},
+{
+"shot": "C.R",
+"start": 323.43,
+"dur": 2.37,
+"line": 56
+},
+{
+"shot": "N.phoneout",
+"start": 325.8,
+"dur": 3.03,
+"line": 57
+},
+{
+"shot": "C.S",
+"start": 328.83,
+"dur": 3.03,
+"line": 57
+},
+{
+"shot": "C.T",
+"start": 331.86,
+"dur": 3.03,
+"line": 57
+},
+{
+"shot": "C.H",
+"start": 334.89,
+"dur": 2.61,
+"line": 58
+},
+{
+"shot": "C.X",
+"start": 337.5,
+"dur": 2.61,
+"line": 58
+},
+{
+"shot": "C.Y",
+"start": 340.11,
+"dur": 2.61,
+"line": 58
+},
+{
+"shot": "N.nightcar",
+"start": 342.71,
+"dur": 3.02,
+"line": 59
+},
+{
+"shot": "C.a",
+"start": 345.73,
+"dur": 3.02,
+"line": 59
+},
+{
+"shot": "C.Z",
+"start": 348.74,
+"dur": 3.02,
+"line": 59
+},
+{
+"shot": "C.Z",
+"start": 351.76,
+"dur": 2.93,
+"line": 60
+},
+{
+"shot": "C.Z*",
+"start": 354.69,
+"dur": 2.93,
+"line": 60
+},
+{
+"shot": "C.b",
+"start": 357.62,
+"dur": 2.93,
+"line": 60
+},
+{
+"shot": "N.score3",
+"start": 360.55,
+"dur": 5.48,
+"line": 61
+},
+{
+"shot": "P.C",
+"start": 366.03,
+"dur": 1.81,
+"line": 63
+},
+{
+"shot": "P.A",
+"start": 367.84,
+"dur": 2.22,
+"line": 64
+},
+{
+"shot": "P.B",
+"start": 370.06,
+"dur": 2.22,
+"line": 64
+},
+{
+"shot": "P.D",
+"start": 372.28,
+"dur": 2.22,
+"line": 64
+},
+{
+"shot": "P.E",
+"start": 374.5,
+"dur": 2.29,
+"line": 65
+},
+{
+"shot": "P.F",
+"start": 376.79,
+"dur": 2.29,
+"line": 65
+},
+{
+"shot": "P.G",
+"start": 379.08,
+"dur": 2.29,
+"line": 65
+},
+{
+"shot": "P.H",
+"start": 381.37,
+"dur": 2.63,
+"line": 66
+},
+{
+"shot": "P.H*",
+"start": 384.0,
+"dur": 2.63,
+"line": 66
+},
+{
+"shot": "P.C*",
+"start": 386.64,
+"dur": 2.63,
+"line": 66
+},
+{
+"shot": "P.I",
+"start": 389.27,
+"dur": 2.84,
+"line": 67
+},
+{
+"shot": "P.J",
+"start": 392.11,
+"dur": 2.84,
+"line": 67
+},
+{
+"shot": "P.D",
+"start": 394.95,
+"dur": 2.39,
+"line": 68
+},
+{
+"shot": "P.D*",
+"start": 397.34,
+"dur": 2.39,
+"line": 68
+},
+{
+"shot": "P.K",
+"start": 399.73,
+"dur": 2.55,
+"line": 69
+},
+{
+"shot": "P.N*",
+"start": 402.29,
+"dur": 2.55,
+"line": 69
+},
+{
+"shot": "P.L",
+"start": 404.84,
+"dur": 3.49,
+"line": 70
+},
+{
+"shot": "P.M",
+"start": 408.33,
+"dur": 3.49,
+"line": 70
+},
+{
+"shot": "P.L*",
+"start": 411.82,
+"dur": 3.49,
+"line": 70
+},
+{
+"shot": "P.N",
+"start": 415.31,
+"dur": 2.34,
+"line": 71
+},
+{
+"shot": "P.O",
+"start": 417.64,
+"dur": 3.19,
+"line": 72
+},
+{
+"shot": "P.P",
+"start": 420.83,
+"dur": 3.19,
+"line": 72
+},
+{
+"shot": "P.Q",
+"start": 424.02,
+"dur": 3.68,
+"line": 73
+},
+{
+"shot": "P.Q*",
+"start": 427.71,
+"dur": 3.68,
+"line": 73
+},
+{
+"shot": "P.R",
+"start": 431.39,
+"dur": 3.68,
+"line": 73
+},
+{
+"shot": "P.S",
+"start": 435.07,
+"dur": 2.01,
+"line": 74
+},
+{
+"shot": "P.T",
+"start": 437.08,
+"dur": 2.01,
+"line": 74
+},
+{
+"shot": "P.U",
+"start": 439.1,
+"dur": 2.01,
+"line": 74
+},
+{
+"shot": "N.wreck",
+"start": 441.11,
+"dur": 4.17,
+"line": 75
+},
+{
+"shot": "N.certificate",
+"start": 445.29,
+"dur": 4.17,
+"line": 75
+},
+{
+"shot": "N.storm",
+"start": 449.46,
+"dur": 3.96,
+"line": 76
+},
+{
+"shot": "N.seat",
+"start": 453.41,
+"dur": 3.96,
+"line": 76
+},
+{
+"shot": "N.seat*",
+"start": 457.37,
+"dur": 3.96,
+"line": 76
+},
+{
+"shot": "N.jungle",
+"start": 461.33,
+"dur": 3.93,
+"line": 77
+},
+{
+"shot": "N.stream",
+"start": 465.26,
+"dur": 3.93,
+"line": 77
+},
+{
+"shot": "P.V",
+"start": 469.19,
+"dur": 3.14,
+"line": 78
+},
+{
+"shot": "P.O*",
+"start": 472.33,
+"dur": 3.14,
+"line": 78
+},
+{
+"shot": "N.score4",
+"start": 475.47,
+"dur": 3.66,
+"line": 79
+},
+{
+"shot": "N.scoreall",
+"start": 479.13,
+"dur": 1.49,
+"line": 81
+},
+{
+"shot": "E.I",
+"start": 480.62,
+"dur": 1.49,
+"line": 82
+},
+{
+"shot": "Q.E",
+"start": 482.11,
+"dur": 1.49,
+"line": 82
+},
+{
+"shot": "C.E",
+"start": 483.6,
+"dur": 1.49,
+"line": 82
+},
+{
+"shot": "P.K",
+"start": 485.08,
+"dur": 1.49,
+"line": 82
+},
+{
+"shot": "E.W*",
+"start": 486.57,
+"dur": 2.31,
+"line": 83
+},
+{
+"shot": "C.a*",
+"start": 488.88,
+"dur": 2.31,
+"line": 83
+},
+{
+"shot": "P.G*",
+"start": 491.19,
+"dur": 2.31,
+"line": 83
+},
+{
+"shot": "E.N",
+"start": 493.5,
+"dur": 1.8,
+"line": 84
+},
+{
+"shot": "Q.V",
+"start": 495.31,
+"dur": 1.8,
+"line": 84
+},
+{
+"shot": "C.P",
+"start": 497.11,
+"dur": 1.8,
+"line": 84
+},
+{
+"shot": "P.I*",
+"start": 498.92,
+"dur": 1.8,
+"line": 84
+},
+{
+"shot": "Q.U",
+"start": 500.72,
+"dur": 0.8,
+"line": 85
+},
+{
+"shot": "C.W",
+"start": 501.52,
+"dur": 0.8,
+"line": 85
+},
+{
+"shot": "N.scoreall",
+"start": 502.32,
+"dur": 1.89,
+"line": 86
+},
+{
+"shot": "C.D*",
+"start": 504.21,
+"dur": 1.89,
+"line": 86
+}
+]

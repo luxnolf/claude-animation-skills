@@ -91,6 +91,10 @@ def shaft(n0,n1,old=False,front=True,light=1,lampcol=(1,.80,.50),pit=None):   # 
     for x in(-1,1): O+=[box((x*(SX-.13),0,zc),(.03,.13,h),st,e),box((x*(SX-.20),0,zc),(.13,.03,h),st,e)]
     if not front:
         for o in fr: o.visible_camera=False; o.visible_shadow=False; o.visible_diffuse=False; o.visible_glossy=False
+    if WIDE and not front:   # the shaft is cut through a solid building: earth-dark wall left and right, a lit cut edge
+        wl=rough('mass',(.030,.032,.036),(.055,.058,.064),.7,.95,.4); ed=rough('cutedge',(.16,.165,.17),(.26,.26,.26),1.5,.9,.4)
+        for x in(-1,1): O+=[box((x*(SX+.2+7),-SY-.05,zc),(14,.3,h),wl,e),box((x*(SX+.11),-SY-.16,zc),(.18,.12,h),ed,e)]
+        O+=[box((x*(SX+.2+7),-SY-.22,i*FL),(14,.06,.22),ed,e) for x in(-1,1) for i in range(n0,n1+1)]
     if pit is not None: O.append(box((0,-3,pit-.1),(2*SX+.4,2*SY+6.4,.2),bnd,e))
     e['x']=1; return e
 def glide(e,F,fz,xy=(0,0)):
