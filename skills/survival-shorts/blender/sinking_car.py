@@ -1,8 +1,8 @@
 """Sinking car, 28 shots.  python sinking_car.py <shot> <frame|f1,f2|all> <outdir> [width] [samples] [threads]"""
 import os,sys
 FRAMES=dict(A=57,B=41,C=43,D=51,E=50,F=56,G=45,H=33,I=55,J=45,K=93,L=58,M=60,N=43,O=36,P=32,Q=27,R=73,S=50,T=61,U=75,V=75,W=99,X=38,Y=108,Z=45,a=112,b=40)
-FONT=os.path.join(os.environ['WORK'],'font','m.ttf'); SHOT=sys.argv[1]; BLEND='prof.blend' if SHOT in 'UV' else 'driver.blend'; HERE=os.path.dirname(os.path.abspath(__file__))
-exec(open(os.path.join(HERE,'air.py')).read()); exec(open(os.path.join(HERE,'carstage.py')).read()); F=FRAMES[SHOT]; T=F/FPS; after=lambda:None
+FONT=os.environ['WORK'].rstrip('/')+'/font/m.ttf'; SHOT=sys.argv[1]; BLEND='prof.blend' if SHOT in 'UV' else 'driver.blend'; HERE=os.path.dirname(os.path.abspath(__file__))
+exec(open(os.path.join(HERE,'air.py')).read()); exec(open(os.path.join(HERE,'carstage.py')).read()); F=int(os.environ.get('LF',0)) or FRAMES[SHOT]; T=F/FPS; after=lambda:None
 if SHOT not in 'UV': dress((.55,.42,.06))
 def river(sun=(52,0,-50),wave=.45): day(0,sun); water((.012,.060,.066),wave=wave); shore(); hills()
 def bridge(x0=-26,x1=26,y=9,z=6.2):
@@ -22,9 +22,9 @@ def dayin(turn=40,e=2.6): day(turn,(46,0,40),e); BG.inputs[1].default_value=.75
 if SHOT=='A':      # through the rail and off
     day(20,(50,0,-35)); water((.012,.060,.066),wave=.4); shore(-420 if 0 else 420); hills(); bridge(); C=car(inside=False); hide(HERO); crumbs=flat('cr',(.42,.41,.38),.9); bits([(0,(0,5.4,6.3),50,2.2,(0,-3.5,1.2),.7)],F,[crumbs],size=(.02,.10),stretch=0); C.tl.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=8
     def frame(t,f):
-        k=t/T; u=t+.12; y=6.6-7.6*u; z=6.2+.25*u-4.9*u*u*.62 if y<5.6 else 6.2; put(stand(0)[0],f,(0,0,-60)); pose(C,f,(0,y,z),-2+30*ss((u-.25)/1.8),4*sin(u*2),3*u)
+        k=t/T; u=t+.12; y=6.6-7.6*u; z=6.2+.25*u-1.42*u*u if y<5.6 else 6.2; put(stand(0)[0],f,(0,0,-60)); pose(C,f,(0,y,z),-2+30*ss((u-.25)/1.8),4*sin(u*2),3*u)
         for w in C.wheels: w.rotation_euler=(-u*22,0,0); key(w,f,'rotation_euler')
-        camera(f,(7.6-1.2*k,-9.6+.6*k,1.25+.3*k),(.3*k,y*.62-.4,z*.72+1.0),23,-3+5*k,1.6,8)
+        camera(f,(7.6-1.2*k,-9.6+.6*k,1.25+.3*k),(.3*k,y*.86-.2,z*.74+.9),22,-3+5*k,1.6,8)
     per=lambda t,f:hit(t,99)
 elif SHOT=='B':    # nose first into the river
     river(); C=car(inside=False); hide(HERO); TE=.20; W_=flat('spray',(.80,.90,.94),.15,em=.12); bits([(TE,(0,-2.0,.1),620,5.2,(0,-1.2,4.6),.55),(TE+.12,(0,-.8,.1),420,4.6,(0,.4,5.2),.7)],F,[W_],size=(.008,.05),stretch=.35); mist(TE,F,1,9,3.2)
@@ -103,7 +103,7 @@ elif SHOT=='R':    # children first: the older one is out, now the younger
     river(); C=car(); window(C,0,1); lamps(.8); boy=guest('boy.blend'); girl=guest('girl.blend'); cl=lambda r:[o for o in r.children if o.name.startswith('clothes')][0]; recolor(cl(boy),(.03,.16,.32)); recolor(cl(girl),(.50,.06,.10))
     def frame(t,f):
         k=t/T; u=ss((t+.2)/2.4); p,a,b,c=float_(t,.04); pose(C,f,p,a,b,c); window(C,f,1); who(hero); inrig(C); go(sit(t,la=(.60,-.30+.02*sin(t*4),1.12),ra=(.56,-.02,1.10),tor=(4,14,24),look=(0,0,20),x=.36),f); scared(f,.5,.3); eyes(f,.2,0)
-        who(boy); put(swim(t,.1,look=(-74,0,0)),f,M.Translation((2.05+.10*t,-.95-.10*t,.03+.03*sin(t*5)))@M.Rotation(rad(62),4,'Z')@M.Rotation(rad(74),4,'X')@M.Translation((0,0,-TOP*.86))); boy.scale=(1,1,1); expr(f,mouth_open=.3,eyebrows_left_up=.5,eyebrows_right_up=.5); eyes(f,0,0)
+        who(boy); put(swim(t,.1,look=(-74,0,0)),f,M.Translation((2.05+.10*t,-.95-.10*t,.03+.03*sin(t*5)))@M.Rotation(rad(62),4,'Z')@M.Rotation(rad(50),4,'X')@M.Translation((0,0,-TOP*.86))); boy.scale=(1,1,1); expr(f,mouth_open=.3,eyebrows_left_up=.5,eyebrows_right_up=.5); eyes(f,0,0)
         who(girl); H=REST['head'].to_translation().z; P=body((8,0,0),(2,0,0),(-64,0,0),(.26,-.30-.08*sin(t*5),H*.92),(-.24,-.36+.08*sin(t*5),H*.90),(.10,.12,ANK+.05),(-.10,.05,ANK+.12),curl=.2,toes=[(.1,.4,-.9),(-.1,.4,-.9)]); put(P,f,M.Translation((.66+.52*u,-.24,.40-.10*u))@M.Rotation(rad(88),4,'Z')@M.Rotation(rad(60+22*u),4,'X')@M.Translation((0,0,-H*.62))); scared(f,.6,.3); eyes(f,0,0); who(hero)
         camera(f,(4.6-.5*k,-2.5+.3*k,1.25),(1.05,-.35,.35),31,3-5*k,1.3,6)
     per=lambda t,f:hit(t,99)
@@ -153,7 +153,7 @@ elif SHOT in 'XY': # one hit with a steel point
         camera(f,(2.15-.2*k,-1.25+.15*k,.72),(.70,-.12,.56),34,-4+6*k,1,4) if SHOT=='X' else camera(f,(2.45-.45*k,-1.15+.55*k,.74+.04*k),(.72,-.16,.54),30,3-6*k,1+3*exp(-max(0,t-TE)*6)*(t>TE),5)
     per=lambda t,f:hit(t,99)
 elif SHOT in 'Zab':
-    day(70,(48,0,30),3.6); asp=rough('asph',(.045,.046,.048),(.085,.085,.085),7,.92,.5); box((0,0,-.05),(300,300,.1),asp); wl=flat('wl',(.62,.62,.60),.7); [box((x,0,.003),(.10,5.2,.006),wl) for x in np.arange(-8.4,9,2.8)]; gs=rough('grass',(.05,.10,.025),(.09,.15,.04),4,1,.5); box((0,32,.02),(300,50,.1),gs); shore(26,7,60,0,60,24,5,.6)
+    day(70,(48,0,30),3.6); asp=rough('asph',(.045,.046,.048),(.085,.085,.085),7,.92,.5); box((0,0,-.05),(300,300,.1),asp); wl=flat('wl',(.62,.62,.60),.7); [box((x,0,.003),(.10,5.2,.006),wl) for x in np.arange(-8.4,9,2.8)]; gs=rough('grass',(.05,.10,.025),(.09,.15,.04),4,1,.5); box((0,32,.02),(300,50,.1),gs); shore(26,7,60,0,60,24,5,.6,0,0)
     if SHOT=='a':
         CS=[car((.42,.012,.012)),car((.60,.60,.58)),car((.03,.10,.24))]; hide(HERO); rg=glow('red',(.95,.02,.012),1.4); PB(rg).inputs['Alpha'].default_value=.62; rf=[]
         for i,c in enumerate(CS): c.e.location=((-1+i)*2.8,0,0)
@@ -176,5 +176,8 @@ elif SHOT in 'Zab':
         else:
             def frame(t,f): k=t/T; q=ss((t-.25)/.3); go(sit(t,la=(.60,-.30,.98),ra=(.22,-.36,.93),tor=(4,4,14),look=(12-12*q,0,30+18*q)),f); b=blink(t,.22,1.05); expr(f,eyebrows_left_up=.9*q,eyebrows_right_up=.5*q,mouth_compression=.35,eye_left_closure=b,eye_right_closure=b); eyes(f,.12,.15*(1-q)); camera(f,(2.05-.28*k,-.62+.08*k,1.22),(.50,-.02,1.17),40,2-3*k,.7,3.6)
 if SHOT!='a': [setattr(window,'x',1)]
+if SHOT in 'RTQXY':
+    for o in s.objects:
+        if o.type=='LIGHT': o.visible_glossy=False   # no lamps mirrored in the water
 for f in range(-1,F+2): frame(f/FPS,f)
 after(); render(F,per)

@@ -2,7 +2,7 @@
 import os,sys
 FRAMES=dict(A=46,B=41,C=54,D=89,E=64,F=62,G=94,H=97,I=44,J=75,K=71,L=82,M=84,N=65,O=65,P=99,Q=92,R=119,S=56,T=36,U=71,V=50)
 SHOT=sys.argv[1]; BLEND='airman.blend' if SHOT in 'RSTU' else 'hero2.blend'
-exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'air.py')).read()); F=FRAMES[SHOT]; T=F/FPS
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'air.py')).read()); F=int(os.environ.get('LF',0)) or FRAMES[SHOT]; T=F/FPS
 RED=(.62,.045,.018)
 if SHOT in 'ABCDEFGHIJKNOPV': dress(RED)
 def at(z,x=0,y=0,f0=None,v=0):   # ground z below, drifting closer
@@ -76,8 +76,8 @@ def mist(te,F,sl=1,n=7,size=1.5,col=(1,1,1),al=.55):
         an=6.283*i/n; o.data=o.data.copy()
         for f in range(-1,F+2):
             v=max(0,(f/FPS-te)*sl); o.location=((.45+1.0*v)*cos(an),(.45+1.0*v)*sin(an),.25+1.5*(1-exp(-v*3.5))*(.6+.4*sin(i*2.4))-.9*v*v); k=size*(.35+.9*(1-exp(-v*4)))*max(0,1-v*.8) if v>0 else 0; o.scale=(k*(1 if i%2 else -1)+1e-4,k+1e-4,1); key(o,f,'location','scale')
-def shore(y=420,H=13,n=230,snow=0,x=520,depth=160,seed=4,dens=.55,zz=0):   # a tree line across the water, hills behind
-    pinemats(); P=[pine(H,i+3,snow,dens,'far%d'%i) for i in range(3)]; R=random.Random(seed); plant(P,[(R.uniform(-x,x),y+depth*R.random()**1.4,zz+R.uniform(0,6)) for _ in range(n)],seed,(.9,1.7))
+def shore(y=420,H=13,n=230,snow=0,x=520,depth=160,seed=4,dens=.55,zz=0,rise=6):   # a tree line across the water, hills behind
+    pinemats(); P=[pine(H,i+3,snow,dens,'far%d'%i) for i in range(3)]; R=random.Random(seed); plant(P,[(R.uniform(-x,x),y+depth*R.random()**1.4,zz+R.uniform(0,rise)) for _ in range(n)],seed,(.9,1.7))
 def hills(y0=900,y1=2600,hgt=170,col=(.035,.075,.04),D=5200,hz=HAZE,e=.95):
     hx=np.linspace(-2600,2600,170); hy=np.linspace(y0,y1,46); HX,HY=np.meshgrid(hx,hy); o=grid('hills',HX,HY,haze(flat('hill',col,1),D,hz,e)); z=np.array([[max(2,(hgt*noise.fractal((x*.0014,y*.0014,8.2),1,2.1,7)+hgt*.55)*sin(pi*clamp((y-y0+40)/(y1-y0)))) for x in hx] for y in hy]); co=np.zeros(HX.size*3); o.data.vertices.foreach_get('co',co); co[2::3]=z.ravel(); o.data.vertices.foreach_set('co',co); return o
 def dummy():   # a test dummy: plastic skin, round marks, no hair
@@ -179,5 +179,6 @@ elif SHOT in 'STU':
 elif SHOT=='V':    # back to him, still falling, over the lake
     day(0,(50,0,150)); ground(16000); at(-2100,800,-1750,v=60); flutter(F,.025); streaks(F,24,50,(2.2,1.6,4),r=.0022,off=(0,-1.4,0))
     def frame(t,f): k=t/T; put(arch(t,(-84,0,8-8*ss((t-.3)/.4)),1,1.3,tor=(-20,0,0)),f,flip((0,0,0),180+4*k,8,5*sin(t*3))); scared(f,.7,.3+.15*sin(t*6),blink(t,.4,1.3)); eyes(f,0,.0); camera(f,(.45-.25*k,2.45-.35*k,.95-.1*k),(.0,.55,.05),36,-6+9*k,1.8,5)
+s.cycles.transparent_max_bounces=40
 for f in range(-1,F+2): frame(f/FPS,f)
 render(F,per)

@@ -2,7 +2,7 @@ import os,bpy,sys,time,math,random
 WIDE=os.environ.get('WIDE','0')=='1'; ZOOM=float(os.environ.get('ZOOM','1.25')) if WIDE else 1   # WIDE=1: 16:9 picture for long videos
 import numpy as np
 from mathutils import Vector as V, Matrix as M, Quaternion as Q, noise
-B=os.environ['WORK'].rstrip('/')+'/'; FPS=30
+B=os.environ['WORK'].rstrip('/')+'/'; FPS=float(os.environ.get('FPS','30')); CAM2=[float(x) for x in os.environ['CAM2'].split(',')] if os.environ.get('CAM2') else None   # CAM2=turn,lift,zoom: a second camera on the same scene
 SHOT=sys.argv[1]; FR=sys.argv[2]; OUT=sys.argv[3]; RX=int(sys.argv[4]) if len(sys.argv)>4 else 540
 bpy.ops.wm.open_mainfile(filepath=B+'man2.blend'); s=bpy.context.scene; rig=bpy.data.objects['rig']
 bpy.data.materials['teeth'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.12; bpy.data.materials['teeth'].node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1,.93,.8,1)
@@ -84,6 +84,7 @@ def eyes(f,x,z):
 EB={n:tuple(bpy.data.objects[n].rotation_euler) for n in('eye_l','eye_r')}
 cd=bpy.data.cameras.new('cam'); cam=bpy.data.objects.new('cam',cd); s.collection.objects.link(cam); s.camera=cam; cd.sensor_fit='VERTICAL'; cd.sensor_height=36; cd.dof.use_dof=True; cd.dof.aperture_fstop=2.8; cam.rotation_mode='QUATERNION'
 def camera(f,p,t,lens,roll=0,shake=1,fs=2.8):
+    if CAM2: _v=V(p)-V(t); _v=M.Rotation(math.radians(CAM2[0]),3,'Z')@_v; _v.z+=CAM2[1]*_v.length; p=V(t)+_v; lens*=CAM2[2]; roll=-roll
     tt=f/FPS; p=V(p)+V((nz(tt,1.1,1),nz(tt,1.3,2),nz(tt,1.2,3)))*.02*shake; q=(V(t)-p).to_track_quat('-Z','Y')@Q((0,0,1),math.radians(roll+shake*1.0*nz(tt,.9,4))); cam.location=p; cam.rotation_quaternion=q; cd.lens=lens*ZOOM; cd.dof.focus_distance=(V(t)-p).length; cd.dof.aperture_fstop=fs
     cam.keyframe_insert('location',frame=f); cam.keyframe_insert('rotation_quaternion',frame=f); cd.keyframe_insert('lens',frame=f); cd.dof.keyframe_insert('focus_distance',frame=f)
 # ---------- place: a wet tidal flat, sea and hills behind

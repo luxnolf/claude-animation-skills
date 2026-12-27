@@ -2,8 +2,8 @@
 import os,sys
 FRAMES=dict(A=40,B=56,C=72,D=48,E=50,F=50,G=66,H=75,I=84,J=87,K=69,L=84,M=62,N=63,O=72,P=55,Q=69,R=54,S=52,T=84,U=59,V=63,W=61,X=105,Y=83,Z=52)
 SHOT=sys.argv[1]; BLEND='betty.blend' if SHOT in 'RSTUV' else 'office.blend'; HERE=os.path.dirname(os.path.abspath(__file__))
-exec(open(os.path.join(HERE,'air.py')).read()); exec(open(os.path.join(HERE,'shaft.py')).read()); F=FRAMES[SHOT]; T=F/FPS
-go=lambda pm,f:put(pm[0],f,pm[1]); INSIDE=lambda:(ghost(C,'front'),world_col((.55,.65,.8),.10))+(() if SHOT in 'CILUX' else (box((0,0,-.70 if SHOT=='O' else -.16),(14,14,.1),flat('void',(.004,.004,.005),1)),box((0,6,-3),(14,.1,6),bpy.data.materials['void'])))
+exec(open(os.path.join(HERE,'air.py')).read()); exec(open(os.path.join(HERE,'shaft.py')).read()); F=int(os.environ.get('LF',0)) or FRAMES[SHOT]; T=F/FPS
+go=lambda pm,f:put(pm[0],f,pm[1]); INSIDE=lambda:(ghost(C,'front'),world_col((.55,.65,.8),.10))+(() if SHOT in 'CILUX' else (box((0,0,-.70 if SHOT=='O' else -.16),(14,14,.1),flat('void',(.004,.004,.005),1)),box((0,6,-3),(14,.1,6),bpy.data.materials['void']),*[box((x*4.32,.1,1),(6,.1,14),bpy.data.materials['void']) for x in((-1,1) if WIDE else ())]))
 def soft(e=1): lamp((-.62,-.80,1.95),20*e**.5,.45,(58,0,-32),(1,.93,.85)); lamp((.85,-.78,1.15),9*e**.5,.45,(82,0,48),(.60,.78,1)); lamp((0,-3.2,1.9),40*e,1.6,(72,0,0),(1,.95,.9))   # camera-side light for the cutaway shots
 def shaftlight(F,v=0,e=1):   # what the passing floor lamps throw on the car
     for x,y,k in((-1.45,-1.1,1),(1.45,-1.2,.6),(-.9,1.15,.7)):
@@ -34,7 +34,7 @@ elif SHOT=='B':    # inside: the jolt, lights stutter
         k=t/T; q=ss((t-.12)/.22); r=ss((t-.7)/.5); j=keys(t,sh); la=(.30+.18*q,-.10-.26*q,.86+.36*q+.05*nz(t,4,1)); ra=(-.30-.14*q,-.12-.30*q,.86+.22*q+.05*nz(t,4,2))
         go(stand(t,.03+.10*q-.03*r,la,ra,(8*q-34*r,0,10*nz(t,2,3)),(10*q-6*r,5*j,4*j),w=.15+.10*q,rz=8),f); scared(f,q,.25+.45*q-.1*r); eyes(f,0,-.3*r); camera(f,(.35-.15*k,-2.30+.2*k,1.42),(0,0,1.36+.05*r),30,-3+5*k+5*j,1+3*abs(j),3.2)
 elif SHOT=='C':    # cut open: he and the car fall side by side
-    INSIDE(); soft(.8); e=shaft(-10,8,front=False); shaftlight(F,9); glide(e,F,lambda t:7*t+4.9*t*t*.5); red=glow('red',(.85,.015,.01),.7); A_=[arrow(red,.36) for _ in range(4)]
+    INSIDE(); soft(.8); e=shaft(-15,8,front=False); shaftlight(F,9); glide(e,F,lambda t:7*t+4.9*t*t*.5); red=glow('red',(.85,.015,.01),.7); A_=[arrow(red,.36) for _ in range(4)]
     def frame(t,f):
         k=t/T; p=floaty(t,(-6,0,0),.7*ss(t/1.2)); put(p,f,(0,0,.02+.10*ss(t/1.6))); scared(f,.9,.5); eyes(f,.1*sin(t*3),0); w=.05*sin(t*5)
         for i,(x,z,a) in enumerate(((-.78,-.40,.15),(.78,-.40,.22),(-.72,1.75,.95),(.72,1.75,1.02))): aim_arrow(A_[i],f,(x,-1.1,z+w),(0,0,-1),ss((t-a)/.25)*(2.6 if i<2 else 1.9))
@@ -181,5 +181,6 @@ elif SHOT=='Y':    # the brakes bite the rail
 elif SHOT=='Z':    # so, would you?
     INSIDE(); soft(.55)
     def frame(t,f): k=t/T; q=ss((t-.35)/.35)*(1-ss((t-1.35)/.3)); go(stand(t,.02,(.36+.16*q,-.10-.22*q,.88+.22*q),(-.36-.16*q,-.10-.22*q,.88+.22*q),(2,6*q,0),(2,0,0),w=.12,flat=0,rz=4,curl=.2),f); b=blink(t,.25,1.25); expr(f,eyebrows_left_up=.9*q,eyebrows_right_up=.9*q,mouth_corner_puller=.35,mouth_compression=.4*q,eye_left_closure=b,eye_right_closure=b); eyes(f,0,0); camera(f,(.30-.2*k,-2.15+.35*k,1.50),(0,0,1.42),35,-2+3*k,.8,3.2)
+s.cycles.transparent_max_bounces=40
 for f in range(-1,F+2): frame(f/FPS,f)
 render(F,per)

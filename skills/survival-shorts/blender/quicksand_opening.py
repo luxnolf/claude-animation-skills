@@ -1,8 +1,8 @@
 import os,bpy,sys,time,math,random
 import numpy as np
 from mathutils import Vector as V, Matrix as M, Quaternion as Q, noise
-B=os.environ['WORK'].rstrip('/')+'/'; FPS=30
-SHOT=sys.argv[1]; FR=sys.argv[2]; OUT=sys.argv[3]; RX=int(sys.argv[4]) if len(sys.argv)>4 else 540
+B=os.environ['WORK'].rstrip('/')+'/'; FPS=float(os.environ.get('FPS','30')); CAM2=[float(x) for x in os.environ['CAM2'].split(',')] if os.environ.get('CAM2') else None
+SHOT=sys.argv[1]; FR=sys.argv[2]; OUT=sys.argv[3]; RX=int(sys.argv[4]) if len(sys.argv)>4 else 540; WIDE=os.environ.get('WIDE','0')=='1'
 bpy.ops.wm.open_mainfile(filepath=B+'man2.blend'); s=bpy.context.scene; rig=bpy.data.objects['rig']
 bpy.data.materials['teeth'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.12; bpy.data.materials['teeth'].node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1,.93,.8,1)
 # ---------- helpers
@@ -69,7 +69,8 @@ def eyes(f,x,z):
 EB={n:tuple(bpy.data.objects[n].rotation_euler) for n in('eye_l','eye_r')}
 cd=bpy.data.cameras.new('cam'); cam=bpy.data.objects.new('cam',cd); s.collection.objects.link(cam); s.camera=cam; cd.sensor_fit='VERTICAL'; cd.sensor_height=36; cd.dof.use_dof=True; cd.dof.aperture_fstop=2.8; cam.rotation_mode='QUATERNION'
 def camera(f,p,t,lens,roll=0,shake=1,fs=2.8):
-    tt=f/FPS; p=V(p)+V((nz(tt,1.1,1),nz(tt,1.3,2),nz(tt,1.2,3)))*.02*shake; q=(V(t)-p).to_track_quat('-Z','Y')@Q((0,0,1),math.radians(roll+shake*1.0*nz(tt,.9,4))); cam.location=p; cam.rotation_quaternion=q; cd.lens=lens; cd.dof.focus_distance=(V(t)-p).length; cd.dof.aperture_fstop=fs
+    if CAM2: _v=V(p)-V(t); _v=M.Rotation(math.radians(CAM2[0]),3,'Z')@_v; _v.z+=CAM2[1]*_v.length; p=V(t)+_v; lens*=CAM2[2]; roll=-roll
+    tt=f/FPS; p=V(p)+V((nz(tt,1.1,1),nz(tt,1.3,2),nz(tt,1.2,3)))*.02*shake; q=(V(t)-p).to_track_quat('-Z','Y')@Q((0,0,1),math.radians(roll+shake*1.0*nz(tt,.9,4))); cam.location=p; cam.rotation_quaternion=q; cd.lens=lens*(1.25 if WIDE else 1); cd.dof.focus_distance=(V(t)-p).length; cd.dof.aperture_fstop=fs
     cam.keyframe_insert('location',frame=f); cam.keyframe_insert('rotation_quaternion',frame=f); cd.keyframe_insert('lens',frame=f); cd.dof.keyframe_insert('focus_distance',frame=f)
 # ---------- place: a wet tidal flat, sea and hills behind
 def nodes(name):
@@ -154,7 +155,7 @@ if SHOT in 'AD':    # thrashing, low tilted camera moving in
         le=keys(t,[(-.3,(4,8,6)),(.12,(-6,10,14)),(.45,(20,-9,-12)),(.75,(12,-13,-8)),(.95,(-4,-10,-14)),(1.12,(21,10,13)),(1.42,(10,13,8)),(1.75,(18,-8,-10)),(2.1,(8,-10,-6))])
         lk=keys(t,[(-.3,(0,0,0)),(.2,(-14,4,-10)),(.55,(16,-4,14)),(.95,(-10,-6,18)),(1.25,(16,4,-14)),(1.7,(4,0,-4)),(2.1,(-4,0,4))])
         P=Pose(); struggle(P,t,S0,1,la,ra,le,lk); bake(P,f,(0,0,sk),0); face(0,fear(1,.62+.38*math.sin(t*7.5)),f); eyes(f,.25*nz(t,2.2,8),-.1+.2*nz(t,1.7,9))
-        k=ss(t/2.1); camera(f,(1.35-.55*k,-2.75+.35*k,.34+.1*k),(.02,0,.50),40,-7,1.6) if SHOT=='A' else camera(f,(-1.05+.3*k,-1.75+.1*k,.16+.05*k),(0,-.1,.30),36,8,2.2,2.2)
+        k=ss(t/2.1); camera(f,(1.35-.55*k,-2.75+.35*k,.34+.1*k),(.02,0,.50),40,-7,1.6) if SHOT=='A' else camera(f,(-1.05+.3*k,-1.75+.1*k,.16+.05*k),*(((0,-.1,.42),27,5) if WIDE else ((0,-.1,.30),36,8)),2.2,2.2)
 elif SHOT=='B':  # freezes: panting, looks down, then straight at us
     T=1.4; hits=[(-.5,.5)]; ev=[]; amp=lambda t:.25*math.exp(-t*1.5)
     def frame(t,f):
@@ -171,9 +172,9 @@ else:            # drops: knees, thighs, waist
         S0=-sk; hgt=1.42+.34*v; w=.62-.05*v; sw=.06*math.sin(t*9); dn=ss((t-2.4)/.4); la=np.array((w,-.12+sw,hgt))*(1-dn)+np.array((.5,-.36,S0+.05))*dn; ra=np.array((-w,-.12-sw,hgt+.03*math.sin(t*11)))*(1-dn)+np.array((-.5,-.36,S0+.05))*dn
         P=Pose(); struggle(P,t,S0,.7,la,ra,(4+15*v,5*math.sin(t*3.4),6*math.sin(t*2.7)),(16-26*v,0,8*math.sin(t*3))); bake(P,f,(0,0,sk),0); face(0,fear(1,.35+.65*v),f); eyes(f,.1*nz(t,2,8),-.25+.25*v)
         k=ss(t/2.7); camera(f,(-1.5+.35*k,-3.1+.35*k,1.42-.2*k),(0,0,.62-.2*k),40,4,1.6)
-F=int(T*FPS); throw(ev,F)
+F=int(os.environ.get('LF',0)) or int(T*FPS); throw(ev,F)
 for f in range(-1,F+2): frame(f/FPS,f)
-r=s.render; r.engine='CYCLES'; s.cycles.samples=int(sys.argv[5]) if len(sys.argv)>5 else 14; r.threads_mode='FIXED'; r.threads=int(sys.argv[6]) if len(sys.argv)>6 else 4; s.cycles.use_adaptive_sampling=True; s.cycles.adaptive_threshold=.06; s.cycles.use_denoising=True; s.cycles.denoiser='OPENIMAGEDENOISE'; s.cycles.denoising_quality='BALANCED'; s.cycles.denoising_prefilter='FAST'; s.cycles.max_bounces=3; s.cycles.diffuse_bounces=2; s.cycles.glossy_bounces=2; s.cycles.caustics_reflective=False; s.cycles.caustics_refractive=False; r.use_persistent_data=True; r.resolution_x,r.resolution_y=RX,RX*16//9; r.use_motion_blur=True; r.motion_blur_shutter=.5
+r=s.render; r.engine='CYCLES'; s.cycles.samples=int(sys.argv[5]) if len(sys.argv)>5 else 14; r.threads_mode='FIXED'; r.threads=int(sys.argv[6]) if len(sys.argv)>6 else 4; s.cycles.use_adaptive_sampling=True; s.cycles.adaptive_threshold=.06; s.cycles.use_denoising=True; s.cycles.denoiser='OPENIMAGEDENOISE'; s.cycles.denoising_quality='BALANCED'; s.cycles.denoising_prefilter='FAST'; s.cycles.max_bounces=3; s.cycles.diffuse_bounces=2; s.cycles.glossy_bounces=2; s.cycles.caustics_reflective=False; s.cycles.caustics_refractive=False; r.use_persistent_data=True; r.resolution_x,r.resolution_y=RX,RX*(9 if WIDE else 16)//(16 if WIDE else 9); r.use_motion_blur=True; r.motion_blur_shutter=.5
 s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - High Contrast'; s.view_settings.exposure=-.12; r.image_settings.file_format='JPEG'; r.image_settings.quality=96
 fr=[int(x) for x in FR.split(',')] if ',' in FR else ([int(FR)] if FR[:3]!='all' else range(F))
 for f in fr:

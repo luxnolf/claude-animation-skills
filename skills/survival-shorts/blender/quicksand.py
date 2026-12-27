@@ -2,7 +2,7 @@
 python quicksand.py <shot> <frame | f1,f2 | all> <outdir> [width] [samples] [threads]"""
 import os; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'stage.py')).read())
 FRAMES=dict(E=44,F=108,G=72,H=38,I=99,J=79,K=83,L=66,M=65,N=60,O=40,P=65,Q=81,R=110,S=101,U=48,V=91)
-F=FRAMES[SHOT]; T=F/FPS; sin,cos,pi,exp=math.sin,math.cos,math.pi,math.exp
+F=int(os.environ.get('LF',0)) or FRAMES[SHOT]; T=F/FPS; sin,cos,pi,exp=math.sin,math.cos,math.pi,math.exp
 hero=rig; LASTS={hero.name:LAST}; LEGS={}; HERO=[hero]+list(hero.children)
 for n in('clothes','skin'):     # mud line that travels with the clothes needs the rest height of every point
     o=bpy.data.objects.get('clothes' if n=='clothes' else 'body'); me=o.data; z=np.zeros(len(me.vertices)*3); me.vertices.foreach_get('co',z); a=me.attributes.new('rz','FLOAT','POINT'); a.data.foreach_set('value',z[2::3].astype('f'))

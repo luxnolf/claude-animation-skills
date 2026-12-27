@@ -64,3 +64,14 @@ $PY sinking_car.py A all $WORK/fr_car 540 12 4   # shots A..Z, a, b
 - `carstage.py`: `car(colour)` with a working window and full interior, `sit()`, `tank()` (river outside a dry cabin), `inner()` (water rising inside), `deep()` (underwater world), `shatter()`, `hold()` (tool in the fist), `guest()` and `who()` (more people in one shot), `swim()`.
 - `human.py` takes `GEN=female` and `AGE=child`.
 - Look out: to turn a seated person toward the left window, the torso and head angles are both positive.
+
+## Long widescreen videos
+
+`episodes/four-instincts/shots.json` lists every cut (scene, start, length). A `*` after a scene name means "same scene, second camera".
+
+1. `python plan.py` writes `plan.json`: which script renders each scene, how much to slow it so it fills its cut, and the frames needed. Second cameras are the `CAM` table there (turn in degrees, lift, zoom).
+2. `WORK=... PY=<python with bpy> bash render_long.sh <frames folder> [seconds] [width] [samples]` renders the missing frames, 24 a second. Run it again to continue after a stop.
+3. `WORK=... python finish_long.py <font folder> <frames folder> plan.json` adds captions, chapter titles, voice, music and effects. `--draft` fills gaps with the nearest frame.
+
+New scenes for the long video: `n_score.py`, `n_elev.py`, `n_car.py`, `n_sand.py`, `n_fall.py` (shared start in `n_pre.py`).
+Before a full render, look at the first, middle and last frame of every scene. That check found a car that sank out of frame, lamps mirrored in the water and trees hanging in the air.
