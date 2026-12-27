@@ -161,6 +161,6 @@ def surface(t,amp,hits,rad=(.185,.13),cx=(0,0)):
 def render(F,per):
     r=s.render; r.engine='CYCLES'; s.cycles.samples=int(sys.argv[5]) if len(sys.argv)>5 else 14; r.threads_mode='FIXED'; r.threads=int(sys.argv[6]) if len(sys.argv)>6 else 4; s.cycles.use_adaptive_sampling=True; s.cycles.adaptive_threshold=.06; s.cycles.use_denoising=True; s.cycles.denoiser='OPENIMAGEDENOISE'; s.cycles.denoising_quality='BALANCED'; s.cycles.denoising_prefilter='FAST'; s.cycles.max_bounces=3; s.cycles.diffuse_bounces=2; s.cycles.glossy_bounces=2; s.cycles.caustics_reflective=False; s.cycles.caustics_refractive=False; r.use_persistent_data=True; r.resolution_x,r.resolution_y=RX,RX*16//9; r.use_motion_blur=True; r.motion_blur_shutter=.5
     s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - High Contrast'; s.view_settings.exposure=-.12; r.image_settings.file_format='JPEG'; r.image_settings.quality=96
-    fr=[int(x) for x in FR.split(',')] if ',' in FR else ([int(FR)] if FR[:3]!='all' else range(F))
+    fr=[int(x) for x in FR.strip(",").split(',')] if ',' in FR else ([int(FR)] if FR[:3]!='all' else range(F))
     for f in fr:
         s.frame_set(f); per(f/FPS,f); r.filepath=f'{OUT}/{SHOT}_{f:04d}.jpg'; t0=time.time(); bpy.ops.render.render(write_still=True); print('done',SHOT,f,round(time.time()-t0,1),flush=True)

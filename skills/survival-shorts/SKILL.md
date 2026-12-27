@@ -7,7 +7,7 @@ description: Makes a 45-60 second vertical 3D "what if" survival-science short i
 
 One impossible situation, one choice the viewer makes in the first seconds, the real science, the answer at the end.
 
-**Current look:** `blender/` renders realistic people, places and motion blur, and holds both finished episodes. Start there: `blender/README.md`. The scripts below supply voice, sound mixing and checks; their cartoon renderer is the old look.
+**Current look:** `blender/` renders realistic people, places and motion blur, and holds every finished episode. Start there: `blender/README.md`. The scripts below supply voice, sound mixing and checks; their cartoon renderer is the old look.
 
 ## Setup (fresh machine)
 
@@ -39,3 +39,5 @@ One impossible situation, one choice the viewer makes in the first seconds, the 
 |---|---|---|
 | plane-fall | Lake or forest, with no parachute? | Water is the bad choice; Alkemade, 1944 |
 | quicksand | Fight or stay still? | Neither: you float, and you wiggle out |
+| elevator | Jump at the last second? | No: lie flat; Betty Lou Oliver, 1945; one cable holds the car |
+| sinking-car | Door or window? | Window, in the first minute; 1 in 3 newer cars has side glass a tool can't break |

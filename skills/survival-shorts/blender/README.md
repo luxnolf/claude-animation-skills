@@ -44,3 +44,23 @@ What it gives a new episode: `arch()` (belly-down fall), `flutter()` (cloth whip
 - A falling person only looks fast if things pass close by: clouds, streaks, branches.
 - Tilt the head far back (`look=(-70,0,0)`) or a belly-down face points at the ground.
 - Never hang a body, or a dummy, from a line: it reads as a hanging.
+
+## Elevator and car episodes
+
+```bash
+PLAIN=0 RACE=african SKIN=middleage_darkskinned_male_diffuse.png $PY human.py office.blend male_elegantsuit01 shoes06 short04
+export GEN=female PLAIN=0
+SKIN=young_lightskinned_female_diffuse2.png $PY human.py betty.blend female_elegantsuit01 shoes06 ponytail01
+SKIN=young_lightskinned_female_diffuse3.png $PY human.py driver.blend female_casualsuit01 shoes01 long01
+AGE=child SKIN=young_lightskinned_female_diffuse.png $PY human.py girl.blend female_casualsuit01 shoes01 braid01
+GEN=male AGE=child SKIN=young_lightskinned_male_diffuse3.png $PY human.py boy.blend male_casualsuit04 shoes01 short01
+GEN=male SKIN=old_lightskinned_male_diffuse.png $PY human.py prof.blend male_casualsuit01 shoes05 short04
+$PY elevator.py A all $WORK/fr_el 540 12 4       # shots A..Z
+$PY sinking_car.py A all $WORK/fr_car 540 12 4   # shots A..Z, a, b
+../../../kit/.venv/bin/python finish_ep.py elevator $WORK/font fr_el
+```
+
+- `shaft.py`: `cabin()` (modern or 1940s), `shaft()`, `Cable` (any curve, twisted steel), `stand()`, `floaty()`, `lying()`, `twin()`, `tower()`, `city()`, fog.
+- `carstage.py`: `car(colour)` with a working window and full interior, `sit()`, `tank()` (river outside a dry cabin), `inner()` (water rising inside), `deep()` (underwater world), `shatter()`, `hold()` (tool in the fist), `guest()` and `who()` (more people in one shot), `swim()`.
+- `human.py` takes `GEN=female` and `AGE=child`.
+- Look out: to turn a seated person toward the left window, the torso and head angles are both positive.

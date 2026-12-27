@@ -72,7 +72,7 @@ def islands(me):
     return np.array([fd(i) for i in range(len(p))])
 def dress(top,legs=None,sat=.12,o=None):
     o=o or bpy.data.objects['clothes']; me=o.data; I=islands(me); n=len(me.vertices); z=np.zeros(n*3); me.vertices.foreach_get('co',z); z=z[2::3]; up=np.zeros(n,'f')
-    for i in set(I): q=I==i; up[q]=1 if z[q].max()>1.15 else 0
+    for i in set(I): q=I==i; up[q]=1 if z[q].max()>min(1.15,.68*z.max()) else 0
     a=me.attributes.new('up','FLOAT','POINT'); a.data.foreach_set('value',up); m=me.materials[0]; t=m.node_tree; p=PB(m); src=p.inputs['Base Color'].links[0].from_socket; hs=t.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value=sat; hs.inputs['Value'].default_value=3; t.links.new(src,hs.inputs['Color'])
     at=t.nodes.new('ShaderNodeAttribute'); at.attribute_name='up'; x=t.nodes.new('ShaderNodeMix'); x.data_type='RGBA'; t.links.new(at.outputs['Fac'],x.inputs[0]); x.inputs[7].default_value=(*top,1); t.links.new(src,x.inputs[6])
     if legs: x.inputs[6].default_value=(*legs,1); t.links.remove(x.inputs[6].links[0])

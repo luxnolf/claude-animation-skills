@@ -4,7 +4,7 @@ import bpy, sys, os, json, gzip, glob, re
 import numpy as np
 from mathutils import Vector as V
 B=os.environ['WORK'].rstrip('/')+'/'; D=B+'mpfb2/src/mpfb/data/'; A=B+'mha/base/'
-import os as _o; RACE=_o.environ.get('RACE','caucasian'); SKIN=_o.environ.get('SKIN','young_lightskinned_male_diffuse.png'); PLAIN=_o.environ.get('PLAIN','1')=='1'
+import os as _o; RACE=_o.environ.get('RACE','caucasian'); SKIN=_o.environ.get('SKIN','young_lightskinned_male_diffuse.png'); PLAIN=_o.environ.get('PLAIN','1')=='1'; GEN=_o.environ.get('GEN','male'); AGE=_o.environ.get('AGE','young')
 out,suit,shoes,hair=(sys.argv[1:]+['man.blend','male_casualsuit06','shoes04','short02'][len(sys.argv)-1:])[:4]
 S=.1
 def rd(p): return (gzip.open(p,'rt') if p.endswith('.gz') else open(p,encoding='utf8',errors='ignore')).read().splitlines()
@@ -26,8 +26,9 @@ def target(name):
         if len(a)==4 and a[0][0]!='#': d[int(a[0])]=[float(x) for x in a[1:]]
     return d
 v,vt,F=obj(D+'3dobjs/base.obj'); N=len(v)
-for n,w in {'macrodetails/'+RACE+'-male-young':1,'macrodetails/universal-male-young-averagemuscle-averageweight':.6,'macrodetails/universal-male-young-maxmuscle-averageweight':.4}.items(): v=v+w*target(n)
-for p in glob.glob(D+'targets/macrodetails/proportions/male-young-averagemuscle-averageweight-idealproportions*'): v=v+.6*target(os.path.relpath(p,D+'targets/')[:-10])
+U='macrodetails/universal-'+GEN+'-'+AGE+'-'
+for n,w in {'macrodetails/'+RACE+'-'+GEN+'-'+AGE:1,U+'averagemuscle-averageweight':.6 if GEN=='male' else 1,U+'maxmuscle-averageweight':.4 if GEN=='male' else 0}.items(): v=v+(w*target(n) if w else 0)
+for p in glob.glob(D+'targets/macrodetails/proportions/'+GEN+'-'+AGE+'-averagemuscle-averageweight-idealproportions*'): v=v+.6*target(os.path.relpath(p,D+'targets/')[:-10])
 gr={}
 for g,f,_ in F: gr.setdefault(g,set()).update(f)
 v[:,1]-=v[list(gr['body'])][:,1].min()
