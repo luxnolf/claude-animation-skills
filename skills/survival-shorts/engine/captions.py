@@ -27,6 +27,23 @@ def chunks(words, maxw=3, maxc=18):
     return out
 
 
+def lines(ws,mx=36):   # each sentence cut into even lines, at commas where possible, never a lone word
+    out=[]; S=[]
+    for w in ws:
+        S.append(w)
+        if not re.search(r'[.?!]$',w['w']): continue
+        n=len(S); best=[(0,None)]+[(1e9,None)]*n
+        for j in range(1,n+1):
+            for i in range(j):
+                q=len(' '.join(x['w'] for x in S[i:j]))
+                if q>mx and j-i>1: continue
+                c=best[i][0]+(.72*mx-min(q,.72*mx))**2/20+(0 if j==n or S[j-1]['w'].endswith(',') else 9)+(25 if j-i==1 and n>1 else 0)+3
+                if c<best[j][0]: best[j]=(c,i)
+        k=n; r=[]
+        while k: i=best[k][1]; r.append(S[i:k]); k=i
+        out+=r[::-1]; S=[]
+    return out+([S] if S else [])
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)

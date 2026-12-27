@@ -3,7 +3,7 @@ import json,subprocess as sp,sys,re,os
 import numpy as np, soundfile as sf
 from scipy.signal import butter,sosfilt
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,R+'/engine')
-from captions import chunks
+from captions import lines
 B=os.environ['WORK'].rstrip('/')+'/'; S,FONT,FD=sys.argv[1:4]; EP=f'{R}/episodes/{S}'; SR=48000
 SHOTS={'elevator':dict(A=40,B=56,C=72,D=48,E=50,F=50,G=66,H=75,I=84,J=87,K=69,L=84,M=62,N=63,O=72,P=55,Q=69,R=54,S=52,T=84,U=59,V=63,W=61,X=105,Y=83,Z=52),
  'sinking-car':dict(A=57,B=41,C=43,D=51,E=50,F=56,G=45,H=33,I=55,J=45,K=93,L=58,M=60,N=43,O=36,P=32,Q=27,R=73,S=50,T=61,U=75,V=75,W=99,X=38,Y=108,Z=45,a=112,b=40)}[S]
@@ -35,7 +35,7 @@ while i<len(W):
         q=a.split()
         if [cl(w['w']) for w in W[i:i+len(q)]]==q: O.append({'w':b+(re.findall(r'[.,?!]$',W[i+len(q)-1]['w'])+[''])[0],'s':W[i]['s'],'e':W[i+len(q)-1]['e']}); i+=len(q); break
     else: O.append(W[i]); i+=1
-g=[c for c in chunks(O) if c[0]['s']<D-.1]; print(' | '.join(' '.join(w['w'] for w in c) for c in g)); tm=lambda s:f"0:{int(s)//60:02d}:{s%60:05.2f}"
+g=[c for c in lines(O,20) if c[0]['s']<D-.1]; print(' | '.join(' '.join(w['w'] for w in c) for c in g)); tm=lambda s:f"0:{int(s)//60:02d}:{s%60:05.2f}"
 ass="[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\nStyle: C,Montserrat Thin ExtraBold,84,&H00FFFFFF,&H60000000,&H60000000,-1,1,2.5,4,5,60,60,0\n[Events]\nFormat: Layer,Start,End,Style,Text\n"
 for i,c in enumerate(g):
     e=min(g[i+1][0]['s'] if i+1<len(g) else D,c[-1]['e']+.5); txt=re.sub(r'[.,;:]+$','',' '.join(w['w'] for w in c)); ass+=f"Dialogue: 0,{tm(c[0]['s'])},{tm(min(e,D))},C,{{\\pos(540,1290)\\blur1.2\\fscx88\\fscy88\\t(0,90,\\fscx100\\fscy100)}}{txt}\n"

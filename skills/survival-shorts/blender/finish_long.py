@@ -4,22 +4,8 @@ import json,subprocess as sp,sys,re,os,glob
 import numpy as np, soundfile as sf
 from scipy.signal import butter,sosfilt
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-def lines(ws,mx=36):   # each sentence cut into even lines, at commas where possible, never a lone word
-    out=[]; S=[]
-    for w in ws:
-        S.append(w)
-        if not re.search(r'[.?!]$',w['w']): continue
-        n=len(S); best=[(0,None)]+[(1e9,None)]*n
-        for j in range(1,n+1):
-            for i in range(j):
-                q=len(' '.join(x['w'] for x in S[i:j]))
-                if q>mx and j-i>1: continue
-                c=best[i][0]+(26-min(q,26))**2/20+(0 if j==n or S[j-1]['w'].endswith(',') else 9)+(25 if j-i==1 and n>1 else 0)+3
-                if c<best[j][0]: best[j]=(c,i)
-        k=n; r=[]
-        while k: i=best[k][1]; r.append(S[i:k]); k=i
-        out+=r[::-1]; S=[]
-    return out+([S] if S else [])
+sys.path.insert(0,R+'/engine')
+from captions import lines
 B=os.environ['WORK'].rstrip('/')+'/'; FONT,FD,PL=sys.argv[1:4]; DRAFT='--draft' in sys.argv; EP=R+'/episodes/four-instincts'; SR=48000; J=json.load(open(PL)); W=json.load(open(EP+'/audio/vo.words.json')); L=json.load(open(EP+'/audio/lines.json'))
 cuts=sorted((u['at'],u['n'],c,u) for c,j in J.items() for u in j['uses']); NF=cuts[-1][0]+cuts[-1][1]; D=NF/24; N=int(D*SR); t=np.arange(N)/SR; rng=np.random.default_rng(5); flt=lambda x,f,k:sosfilt(butter(2,f,k,fs=SR,output='sos'),x); ns=lambda:rng.standard_normal(N)
 assert cuts[0][0]==0 and all(a[0]+a[1]==b[0] for a,b in zip(cuts,cuts[1:]))
