@@ -42,16 +42,27 @@ def load(path):
 def recognise(a):
     """[[word, start], ...] as heard"""
     rec = recognizer()
-    s = rec.create_stream()
-    s.accept_waveform(SR, a)
-    rec.decode_stream(s)
-    r = s.result
     words = []
-    for tok, ts in zip(r.tokens, r.timestamps):
-        if tok.startswith((' ', '▁')) or not words:
-            words.append([tok.strip(' ▁'), float(ts)])
-        else:
-            words[-1][0] += tok
+    at = 0
+    while at < len(a):                                 # the model takes a few minutes at most: cut long audio in a pause
+        end = len(a)
+        if end - at > 240 * SR:
+            w = SR // 10
+            lo = at + 200 * SR
+            loud = [float(np.abs(a[i:i + w]).mean()) for i in range(lo, at + 240 * SR - w, w // 2)]
+            end = lo + int(np.argmin(loud)) * (w // 2) + w // 2
+        s = rec.create_stream()
+        s.accept_waveform(SR, a[at:end])
+        rec.decode_stream(s)
+        r = s.result
+        fresh = True
+        for tok, ts in zip(r.tokens, r.timestamps):
+            if tok.startswith((' ', '▁')) or fresh:
+                words.append([tok.strip(' ▁'), float(ts) + at / SR])
+                fresh = False
+            else:
+                words[-1][0] += tok
+        at = end
     return [w for w in words if w[0]]
 
 

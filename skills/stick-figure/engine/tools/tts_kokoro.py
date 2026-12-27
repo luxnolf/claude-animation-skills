@@ -23,6 +23,9 @@ lines = json.load(open("script.json"))
 GAP = 0.12  # seconds of air between lines (playbook: near-gapless VO)
 out, t, meta = [], 0.0, []
 for i, line in enumerate(lines):
+    if not line.strip():   # an empty line in script.json is a pause
+        meta.append({"i": i, "text": "", "start": round(t, 3), "dur": 0.9}); out.append(np.zeros(int(0.9 * 24000), dtype=np.float32)); t += 0.9
+        continue
     samples, sr = k.create(line, voice=voice, speed=speed, lang="en-us")
     # trim leading/trailing silence
     a = np.abs(samples); thr = 0.01
