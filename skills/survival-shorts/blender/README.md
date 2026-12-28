@@ -33,6 +33,9 @@ About 7 s a frame on 4 cores. What makes it read as smooth: poses pass through c
 ```bash
 PLAIN=0 $PY human.py hero2.blend male_casualsuit02 shoes05 short02
 PLAIN=0 $PY human.py airman.blend male_casualsuit05 shoes03 short04
+RACE=asian SKIN=young_lightskinned_male_diffuse2.png PLAIN=0 $PY human.py astro.blend male_worksuit01 shoes04 short02
+PLAIN=0 $PY human.py icer.blend male_casualsuit05 shoes05 short01
+GEN=female SKIN=young_lightskinned_female_diffuse2.png PLAIN=0 $PY human.py skier.blend male_casualsuit05 shoes05 ponytail01
 mkdir -p $WORK/pf $WORK/fr3; $PY bakeair.py       # the ground picture and four cloud pictures, once
 for s in A B C D E F G H I J K L M N O P Q R S T U V; do $PY plane_fall.py $s all $WORK/fr3 540 12 4; done
 ../../../kit/.venv/bin/python finish_plane.py $WORK/font     # -> $WORK/plane-fall.mp4
@@ -57,11 +60,15 @@ GEN=male AGE=child SKIN=young_lightskinned_male_diffuse3.png $PY human.py boy.bl
 GEN=male SKIN=old_lightskinned_male_diffuse.png $PY human.py prof.blend male_casualsuit01 shoes05 short04
 $PY elevator.py A all $WORK/fr_el 540 12 4       # shots A..Z
 $PY sinking_car.py A all $WORK/fr_car 540 12 4   # shots A..Z, a, b
+$PY no_spacesuit.py A all $WORK/fr_space 540 8 4   # shots A..Z, a, b
+$PY thin_ice.py A all $WORK/fr_ice 540 8 4   # shots A..Z, a, b, c
 ../../../kit/.venv/bin/python finish_ep.py elevator $WORK/font fr_el
 ```
 
 - `shaft.py`: `cabin()` (modern or 1940s), `shaft()`, `Cable` (any curve, twisted steel), `stand()`, `floaty()`, `lying()`, `twin()`, `tower()`, `city()`, fog.
 - `carstage.py`: `car(colour)` with a working window and full interior, `sit()`, `tank()` (river outside a dry cabin), `inner()` (water rising inside), `deep()` (underwater world), `shatter()`, `hold()` (tool in the fist), `guest()` and `who()` (more people in one shot), `swim()`.
+- `orbit.py`: `space()` light, `stars()`, `earth()` with weather and a blue edge, `station()` with an airlock, `suit()` (turns a posed person into an astronaut), `stick()` (a prop follows one bone), `chamber()` (1960s vacuum chamber), `puffs()`, `halo()`.
+- `icestage.py`: `lake()` with a broken hole, `pool()`, `slabs()`, `cracks()` that run, `shoreline()`, `steps()`, `under()` (beneath the ice), `winterwear()`, `breath()`, `frost()`, `cold()`.
 - `human.py` takes `GEN=female` and `AGE=child`.
 - Look out: to turn a seated person toward the left window, the torso and head angles are both positive.
 
