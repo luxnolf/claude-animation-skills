@@ -142,10 +142,10 @@ elif SHOT=='Y':    # her heat, draining away
         for o in HERO:
             if o.type=='MESH' and o.data.materials and o.data.materials[0] and o.data.materials[0].name==nm: o.data.materials[0]=mm
     for f in range(-1,F+2):
-        v_=-.22+.88*ss((f/FPS-.15)/1.75)
+        v_=-.22+.70*ss((f/FPS-.15)/1.75)
         for q in hs: q.default_value=v_; q.keyframe_insert('default_value',frame=f)
     motes(F,200,(2.5,2.5,2.5),(0,.3,0)); PB(bpy.data.materials['mote']).inputs['Emission Color'].default_value=(.10,.25,.6,1); hide([o for o in HERO if o.name.startswith('eye')]) 
-    def frame(t,f): k=t/T; put(floaty(t,(-8,0,10),.8,3),f,spin((0,0,0),6,-6+8*k,14-22*k)); expr(f,eye_left_closure=1,eye_right_closure=1); eyes(f,0,0); camera(f,(.4-.5*k,-3.2+.3*k,.1),(0,0,.0),29,-4+6*k,.6,8)
+    def frame(t,f): k=t/T; put(floaty(t,(-8,0,10),.8,3),f,spin((0,0,0),6,-6+8*k,14-22*k)); expr(f,eye_left_closure=1,eye_right_closure=1); eyes(f,0,0); camera(f,(.5-.7*k,-2.35+.45*k,.12),(0,0,.12),29,-4+6*k,.6,8)
 elif SHOT in 'Za': # nine hours later
     dress((.42,.55,.60),(.42,.55,.60)); world_col((.55,.7,.85),.18 if SHOT=='Z' else .35); wl=flat('wallh',(.30,.42,.44),.7); box((0,2.6,1.5),(9,.1,4),wl); box((0,0,-.05),(9,9,.1),tiles('flh',(.42,.46,.47),(.38,.42,.43),.6,.6,(.25,.28,.29),.25,0,.006)); sh=rough('sheet',(.62,.68,.72),(.72,.77,.80),5,.9,.5); fr_=brushed('bedf',(.6,.62,.64),.3); box((0,0,.66),(.95,2.15,.18),sh,None,.05); box((0,0,.50),(.90,2.1,.08),fr_,None,.02); [cyl((x,y,0),(x,y,.5),.022,fr_) for x in(-.40,.40) for y in(-.95,.95)]; soft_((0,.86,.80),(.62,.38,.13),flat('pil',(.80,.83,.85),.9),None,.05)
     X,Y=np.meshgrid(np.linspace(-.56,.56,60),np.linspace(-1.08,.36,70)); bl=grid('blank',X,Y,rough('blk3',(.10,.30,.42),(.14,.38,.50),9,.95,.6)); z=np.array([[.775+.24*exp(-(x/.27)**2)*(1 if y>-.95 else .7)+.012*noise.noise((x*9,y*7,0))+.17*exp(-((y+.86)/.16)**2)*exp(-(x/.27)**2)-.30*ss((abs(x)-.44)/.12) for x in X[0]] for y in Y[:,0]]); bl.data.vertices.foreach_set('co',np.stack([X,Y,z],-1).ravel())
