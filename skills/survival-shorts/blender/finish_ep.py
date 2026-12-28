@@ -52,6 +52,8 @@ g=[c for c in lines(O,20) if c[0]['s']<D-.1]; print(' | '.join(' '.join(w['w'] f
 ass="[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\nStyle: C,Montserrat Thin ExtraBold,84,&H00FFFFFF,&H60000000,&H60000000,-1,1,2.5,4,5,60,60,0\n[Events]\nFormat: Layer,Start,End,Style,Text\n"
 for i,c in enumerate(g):
     e=min(g[i+1][0]['s'] if i+1<len(g) else D,c[-1]['e']+.5); txt=re.sub(r'[.,;:]+$','',' '.join(w['w'] for w in c)); ass+=f"Dialogue: 0,{tm(c[0]['s'])},{tm(min(e,D))},C,{{\\pos(540,1290)\\blur1.2\\fscx88\\fscy88\\t(0,90,\\fscx100\\fscy100)}}{txt}\n"
+HOOK={'no-spacesuit':('HOLD YOUR BREATH','OR EXHALE?'),'thin-ice':('WHICH WAY OUT?','FORWARD OR BACK?')}.get(S)   # the choice, on screen from frame 1 to about 2.6 s
+if HOOK: ass+=f"Dialogue: 1,{tm(0)},{tm(2.6)},C,{{\\pos(540,300)\\fs112\\bord5\\blur1\\fad(0,160)}}{HOOK[0]}\\N{{\\c&H2FD8FF&}}{HOOK[1]}\n"
 open(B+'cap.ass','w').write(ass); fr=[f'{B}{FD}/{k}_{f:04d}.jpg' for k,n in SHOTS.items() for f in range(n)]; miss=[f for f in fr if not os.path.exists(f)]; print('missing',len(miss),'length',D)
 if miss: sys.exit()
 open(B+'list.txt','w').write(''.join(f"file '{f}'\nduration {1/30}\n" for f in fr))
