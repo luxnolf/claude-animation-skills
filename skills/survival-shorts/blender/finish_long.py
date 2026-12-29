@@ -27,7 +27,7 @@ for at,n,c,u in cuts:
         if T0-.05<=x<T1-.05: (sq if k=='squelch' else hits).append((max(0,x),k,g))
     if b in WI: wind.append([T0-.12,T1+.12,WI[b]])
     [lay(k,T0,T1) for k,s in(('lap',LAP),('und',UND),('pour',POUR),('rain',RAIN),('forest',FOREST)) if b in s]
-    if prev and prev[0]!=b[0]: hits.append((max(0,T0-.08),'whoosh',.4))
+    if prev and prev[0]!=b[0]: hits.append((max(0,T0-.08),'whoosh',.3))
     prev=b
 E_=B+'epl'; os.makedirs(E_+'/audio',exist_ok=True); json.dump({'wind':[list(map(float,w)) for w in wind],'hits':[list(h) for h in hits]},open(E_+'/cues.json','w')); sp.run(f"cp {EP}/audio/vo.wav {EP}/audio/lines.json {E_}/audio/",shell=True,check=1); o_=sp.run([sys.executable,R+'/engine/sound.py',E_,str(D),B+'lmix.wav'],check=1,capture_output=True,text=True).stdout; print('quiet lines:',[l for l in o_.split('\n') if l.startswith('LOW')])
 x,_=sf.read(B+'lmix.wav'); x=x[:N]
@@ -67,4 +67,4 @@ for at,n,c,u in cuts:
 print('missing',miss,'of',len(fr),'length',round(D,2),'captions',len(g)); print(' | '.join(' '.join(w['w'] for w in c) for c in g)[:1500])
 if miss and not DRAFT or None in fr: sys.exit()
 open(B+'llist.txt','w').write(''.join(f"file '{f}'\nduration {1/24}\n" for f in fr)); sz='960:540' if DRAFT else '1920:1080'
-sp.run(f"ffmpeg -y -v error -r 24 -f concat -safe 0 -i {B}llist.txt -i {B}lmix2.wav -vf \"scale={sz}:flags=lanczos,unsharp=5:5:.5,ass={B}lcap.ass:fontsdir={FONT}\" -r 24 -c:v libx264 -preset medium -crf {26 if DRAFT else 17} -pix_fmt yuv420p -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart {B}four-instincts{'-draft' if DRAFT else ''}.mp4",shell=True,check=1)
+sp.run(f"ffmpeg -y -v error -r 24 -f concat -safe 0 -i {B}llist.txt -i {B}lmix2.wav -vf \"scale={sz}:flags=lanczos,unsharp=5:5:.5,ass={B}lcap.ass:fontsdir={FONT}\" -r 24 -c:v libx264 -preset medium -crf {26 if DRAFT else 17} -pix_fmt yuv420p -af loudnorm=I=-14:TP=-2.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart {B}four-instincts{'-draft' if DRAFT else ''}.mp4",shell=True,check=1)
