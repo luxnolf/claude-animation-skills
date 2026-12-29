@@ -15,7 +15,9 @@ if SHOT=='A':      # right behind the car
     storm((56,0,-24)); land(); twister(F,(-7,62),6,34,3.2,(0,-9),lean=(10,5),H=84); C=car(BLUE); inrig(C); belt(C); cabin(.6); C.ws.hide_render=False; grass(F,(-10,-6),(4,9),wind=(.4,.8),keep=lambda x,y:x<-6.2); blow(F,(0,4,2.4),(6,14,2.4),(3,-22,.6),46,'blbs',2); dustwind(F,(0,12,.3),(8,10,1.6),(4,-20,0),12)
     def frame(t,f): k=t/T; go(sit(t,tor=(2,0,0),look=(0,0,5*sin(t*4))),f); scared(f,.9,.45); eyes(f,0,.1); pose(C,f,(-1.9+.10*sin(t*4),-1.5*t,.015*sin(t*21)),.4*sin(t*17),.5*sin(t*13),1.0*sin(t*3)); wheels(C,f,-t*40); camera(f,(-.2-.3*k,-7.6-1.5*t+.5*k,.95),(-1.5,-1.5*t,2.55),21,-4+5*k,2.2,9)
 elif SHOT=='B':    # in the mirror-side of his face: it fills the rear window
-    storm((56,0,-24)); land(ditch=False,bridge=False); twister(F,(5,40),6,30,3.2,(0,-7),lean=(6,4),H=70); C=car(BLUE); inrig(C); belt(C); cabin(.9); blow(F,(0,8,1.6),(5,8,1.6),(3,-14,.4),22,'lb',3)
+    storm((56,0,-24)); land(ditch=False,bridge=False); twister(F,(5,40),6,30,3.2,(0,-7),lean=(6,4),H=70); C=car(BLUE); inrig(C); belt(C); cabin(1.2); blow(F,(0,12,1.6),(5,8,1.6),(3,-14,.4),22,'lb',3)
+    for o in bpy.data.objects:   # no lamp glare in the eyes this close
+        if o.type=='LIGHT' and o.data.type=='AREA': o.visible_glossy=False
     def frame(t,f): k=t/T; q=ss(t/.3); go(sit(t,la=(.555,-.29,.97),ra=(.205,-.29,.97),tor=(3,0,0),look=(-6*q,0,-24*q+10*ss((t-.75)/.25))),f); scared(f,.95,.35+.3*q,blink(t,.62)); eyes(f,-.12*q,.05*q); pose(C,f,(0,0,.008*sin(t*23)),.3*sin(t*17),.4*sin(t*13),0); camera(f,(.06+.05*k,-.80,1.20),(.33,.10,1.09),26,-4+6*k,1.6,5)
 elif SHOT=='C':    # bridge
     storm(); land(); overpass(); twister(F,(6,95),8,44,2.6,(0,-5)); C=car(BLUE); blow(F,(0,2,2.6),(10,12,2.6),(5,-14,.5),30,'lbl',4); grass(F,(9.5,-15),(4,4),wind=(.5,-.8))
