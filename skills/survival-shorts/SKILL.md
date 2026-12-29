@@ -43,3 +43,5 @@ One impossible situation, one choice the viewer makes in the first seconds, the 
 | sinking-car | Door or window? | Window, in the first minute; 1 in 3 newer cars has side glass a tool can't break |
 | no-spacesuit | Hold your breath in space, or let it out? | Let it out; trapped air swells and tears the lungs. About 10 s awake |
 | thin-ice | Through the ice: which way do you climb out? | Turn back; that ice held you. Kick flat, then roll, don't stand |
+| power-line | A live power line falls on your car: get out, or stay in? | Stay in; the metal carries it. Only fire makes you jump, feet together, and hop 35 feet |
+| tornado | A tornado is behind you: bridge, or ditch? | Not the bridge. Solid building, then belted and low, or flat in a ditch |

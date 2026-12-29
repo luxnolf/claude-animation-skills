@@ -62,6 +62,8 @@ $PY elevator.py A all $WORK/fr_el 540 12 4       # shots A..Z
 $PY sinking_car.py A all $WORK/fr_car 540 12 4   # shots A..Z, a, b
 $PY no_spacesuit.py A all $WORK/fr_space 540 8 4   # shots A..Z, a, b
 $PY thin_ice.py A all $WORK/fr_ice 540 8 4   # shots A..Z, a, b, c
+$PY power_line.py A all $WORK/fr_pl 540 8 4   # shots A..Z, a..g
+$PY tornado.py A all $WORK/fr_to 540 8 4   # shots A..Z, a..d
 ../../../kit/.venv/bin/python finish_ep.py elevator $WORK/font fr_el
 ```
 
@@ -69,6 +71,8 @@ $PY thin_ice.py A all $WORK/fr_ice 540 8 4   # shots A..Z, a, b, c
 - `carstage.py`: `car(colour)` with a working window and full interior, `sit()`, `tank()` (river outside a dry cabin), `inner()` (water rising inside), `deep()` (underwater world), `shatter()`, `hold()` (tool in the fist), `guest()` and `who()` (more people in one shot), `swim()`.
 - `orbit.py`: `space()` light, `stars()`, `earth()` with weather and a blue edge, `station()` with an airlock, `suit()` (turns a posed person into an astronaut), `stick()` (a prop follows one bone), `chamber()` (1960s vacuum chamber), `puffs()`, `halo()`.
 - `icestage.py`: `lake()` with a broken hole, `pool()`, `slabs()`, `cracks()` that run, `shoreline()`, `steps()`, `under()` (beneath the ice), `winterwear()`, `breath()`, `frost()`, `cold()`.
+- `wirestage.py`: wet night `street()`, `pole()`, `house()`, `downed()` line, `Bolts` of light, `Current` that runs along a path with arrows, `volts()` rings in the ground, `fire()`, `opendoor()` that hangs the car's real door on a hinge.
+- `stormstage.py`: `twister()` (spinning shells with a dust skirt and orbiting boards), `storm()` sky, `land()` with a ditch, `overpass()`, `grass()` blades that shake, `blow()` boards and straw, `run()`, `crouch()`, `prone()`, `tumble()`, `trailer()` in loose parts.
 - `human.py` takes `GEN=female` and `AGE=child`.
 - Look out: to turn a seated person toward the left window, the torso and head angles are both positive.
 
