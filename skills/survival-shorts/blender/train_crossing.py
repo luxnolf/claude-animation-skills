@@ -17,10 +17,7 @@ def across(C,f,j=0): pose(C,f,(0,0,.02+j*.006*sin(f*2.1)),0,0,90)
 def legs(t,x,y,h,v=1.75,lean=14,k=1,ph0=0): return run(t,x,y,gd(x,y)+.02,h,v,lean,k,ph0)   # h: 0 = toward -Y, 90 = +X, 180 = +Y (at the train)
 def cabin(e=1): C.ws.hide_render=True; lamp((.25,-.75,1.40),8*e,.35,(54,0,12),(1,.80,.62),C.e); lamp((-.5,-.3,1.38),4*e,.35,(35,-30,0),(.75,.80,1),C.e); [setattr(PB(bpy.data.materials[n]).inputs['Emission Strength'],'default_value',v) for n,v in(('scr',.03),('dial',.15))]; [setattr(PB(bpy.data.materials[n]).inputs['Base Color'],'default_value',(.010,.012,.015,1)) for n in('scr','dial')]
 def gates(F,down=True): return [signal(4.6,-4.9,F,180),signal(-4.6,4.9,F,0)]
-if SHOT in 'AK' and SHOT=='A':      # the nose is almost on the car
-    dusk(); desert(); vista(); Tr=train(5,.5); C=car(PALE); G=[signal(-4.6,4.9,F,0)]; flutter(F,.02)
-    def frame(t,f): k=t/T; across(C,f); rail(Tr,f,4.3-2.3*t,2.6); [gate(g,f,2*sin(t*9)) for g in G]; go(legs(t,.62+.2*t,-1.75-.75*t,8,1.9,20),f); scared(f,1,.65); eyes(f,0,0); camera(f,(-.10-.1*k,-6.0-.2*k,1.20),(.12,0,2.02),30,-4+6*k,3,6)
-elif SHOT=='B':    # its light fills her window
+if SHOT=='B':    # its light fills her window
     dusk(e=2.4); desert(veg=60); vista(); Tr=train(4,.5,glare=1.3); C=car(PALE); inrig(C); belt(C); cabin(1.0)
     def frame(t,f): k=t/T; q=ss((t-.42)/.25); go(sit(t,tor=(2,0,10-8*q),look=(0,0,60-112*q)),f); scared(f,1,.25+.45*q,blink(t,.44)); eyes(f,.12*(1-q),0); across(C,f,1); rail(Tr,f,30-15*t); camera(f,W_((-.56+.05*k,-.12,1.20)),W_((.44,.17,1.15)),23,-4+6*k,2,3)
 elif SHOT=='C':    # away from it
@@ -82,14 +79,15 @@ elif SHOT=='M':    # the legs' choice: straight down the line
 elif SHOT=='N':    # the wrong side, from above
     dusk((48,0,-50),3.4); desert(); vista(); Tr=train(8,.5); C=car(PALE); G=gates(F); fn=fan(veil('vr',(1,.03,.01),.42,1.1),-1.4,34,24,.05)
     def frame(t,f): k=t/T; across(C,f); rail(Tr,f,26-12*t); [gate(g,f,0) for g in G]; go(legs(t,.1,-7-3.0*t,0,1.8,14),f); scared(f,.8,.5); q=ss((t-.10)/.45); fn.scale=(q+1e-3,q+1e-3,1); fn.location=(0,-1.4+1.4*q,0); key(fn,f,'location','scale'); camera(f,(-6.2+.8*k,-16.5+1.2*k,11),(.2,-4.6,0),22,6-8*k,1.4,11)
-elif SHOT in 'OPR': # the hit
-    dusk(); desert(); vista(); Tr=train(6,.4); C=car(PALE,False); D=car(PALE,False); crumple(D,.9); TE={'O':.50,'P':-.02,'R':-.55}[SHOT]; sl={'O':.55,'P':.60,'R':.45}[SHOT]; swap(C,D,F,TE); G=gates(F); flutter(F,.02); hide([C.win['l'],C.win['lr']]) if 0 else None
+elif SHOT in 'AOPR': # the hit; A opens on it
+    dusk(); desert(); vista(); Tr=train(6,.4); C=car(PALE,False); D=car(PALE,False); crumple(D,.9); TE={'A':-.58,'O':.50,'P':-.02,'R':-.55}[SHOT]; sl={'A':.24,'O':.55,'P':.60,'R':.45}[SHOT]; hide([o for o in C.e.children_recursive]) if SHOT=='A' else swap(C,D,F,TE); G=gates(F); flutter(F,.02); hide([C.win['l'],C.win['lr']]) if 0 else None
     plates(F,TE,(0,-.9,.8),(0,-19,3.6),70,5,PALE,sl,2,3.2,300); dustwind(F,(0,-6,.2),(5,8,1.2),(2,-10,0),10,3.0,(.62,.38,.24),.30)
     def frame(t,f):
         k=t/T; across(C,f); v=24.6*sl; u=max(0,t-TE); rail(Tr,f,1.02-v*(t-TE)*(1 if t<TE else .92),3 if t>TE else 1); us=u*sl; pose(D,f,(.5*us,-.3-27*us,max(.05,.05+5.2*us-4.9*us*us)),0,0,90) 
         D.e.rotation_mode='QUATERNION'; D.e.rotation_quaternion=Q((0,0,1),.9*us*1.6)@Q((1,0,0),4.4*us)@Q((0,0,1),rad(90)); key(D.e,f,'location','rotation_quaternion'); [gate(g,f,(4*sin(t*31)*exp(-u*2) if u else 0)) for g in G]
         if SHOT=='O': gone(f); camera(f,(8.8-.6*k,-8.6-1.2*k,1.25),(.3,-1.5-5*ss((t-.5)/.9),1.9),23,-5+9*k,2+6*exp(-u*6)*(u>0),8)
         elif SHOT=='P': gone(f); camera(f,(2.3,-24+1.5*k,1.0),(.2,-6-4*k,2.0),27,5-9*k,3.4,8)
+        elif SHOT=='A': y=-10.3-3.0*t; go(legs(t,1.35+.35*t,y,8,1.9,20),f); scared(f,1,.9); eyes(f,0,0); camera(f,(1.3,y-3.0,.95),(.6,y+4,2.1),25,-5+7*k,3,7)
         else: y=-19.5-3.2*t; go(legs(t,1.2+.8*t,y,16,1.9,20),f); scared(f,1,.9); eyes(f,0,0); camera(f,(2.0,y-3.2,.95),(.95,y+4,1.95),23,-5+7*k,3,7)
 elif SHOT=='Q':    # glass, steel
     dusk(); desert(veg=80,rocks=False); vista(); plates(F,-.32,(-.2,6.2,1.5),(.2,-9.5,2.6),90,11,PALE,.17,2,2.0,620); Tr=train(3,.35,glare=1.2)
