@@ -36,7 +36,7 @@ elif SHOT=='C':      # he looks back at it
     def frame(t,f): k=t/T; q=ss((t-.45)/.28); go(bstd(t,.03,la=(.30,-.12,.98),ra=(-.30,-.12,.98),look=(-2,0,-72*(1-q)+4),tor=(4,0,-26*(1-q)),x=0,y=-3,rz=0),f); scared(f,1,.25+.4*q,blink(t,.5)); eyes(f,-.1*(1-q),0); camera(f,(.42-.12*k,-4.75+.2*k,1.94),(-.04,-3,1.92),29,3-5*k,1.4,3.5)
 elif SHOT=='D':      # the car on one side, the hill on the other
     tropic((52,0,150)); beach(); trail(); hotel(-32,-38,24,5); hotel(34,-39,26,4,(.56,.62,.62),name='h2'); C=car((.55,.05,.035)); pose(C,0,(-3.6,-20.6,1.40),0,0,-84); r_,g_=glow('rr',(.95,.03,.02),.9),glow('gg',(.03,.75,.16),.9); a1,a2=farrow(r_,3.0),farrow(g_,3.4)
-    def frame(t,f): k=t/T; q=ss((t-.15)/.25)-2*ss((t-.72)/.28); go(bstd(t,.04,la=(.38,-.16,1.0),ra=(-.38,-.16,1.0),look=(0,0,40*q),tor=(4,0,14*q),x=.35,y=-10.2,rz=0),f); scared(f,.9,.4); aim_arrow(a1,f,(-.15,-13.4,2.75),(-1,-.1,-.22),.66*ss((t-.02)/.2)); aim_arrow(a2,f,(1.0,-14,3.0),(-.10,0,1),.95*ss((t-.60)/.25)); camera(f,(.9-.3*k,-5.2-.3*k,2.75),(.3,-22,3.3),21,-4+6*k,1.7,8)
+    def frame(t,f): k=t/T; q=ss((t-.15)/.25)-2*ss((t-.72)/.28); go(bstd(t,.04,la=(.38,-.16,1.0),ra=(-.38,-.16,1.0),look=(0,0,40*q),tor=(4,0,14*q),x=.35,y=-10.2,rz=0),f); scared(f,.9,.4); aim_arrow(a1,f,(-3.5,-20.2,5.7),(0,0,-1),.75*ss((t-.02)/.2)); aim_arrow(a2,f,(1.0,-14,3.0),(-.10,0,1),.95*ss((t-.60)/.25)); camera(f,(.9-.3*k,-5.2-.3*k,2.75),(.3,-22,3.3),21,-4+6*k,1.7,8)
 elif SHOT=='E':      # people walk out to look
     tropic(); beach(road=False,hills=False); seabed(); G=crowd(4); w_=tsunami(F,lambda t:235-18*t,13,280,2,1.0,18,mk=1.2); per=lambda t,f:w_.mv(t,f)
     def frame(t,f):
@@ -99,7 +99,7 @@ elif SHOT=='P':      # parked in its path
     tropic((52,0,-24)); beach(); hotel(-36,-39,24,5); [carinst(CARS[(i*5+j)%6],-46+5.35*i+(1.4 if j else 0)+.3*sin(i*3+j),(-21.2,-24.8)[j],90+2*sin(i*2.1+j)) for i in range(18) for j in(0,1)]; w_=tsunami(F,lambda t:13-8.5*t,8.5,130,5,1.0,44,mk=1.1); per=lambda t,f:w_.mv(t,f)
     def frame(t,f): k=t/T; gone(f); camera(f,(-9+2*k,-39+1.6*k,8.6-.8*k),(2,-8,2.4),21,-5+8*k,2.2,10)
 elif SHOT=='Q':      # leave it
-    tropic((52,0,150)); beach(); hotel(-30,-39,24,5); hotel(34,-39,26,4,(.56,.62,.62),name='h2'); [carinst(CARS[(i*5+j)%6],-21.0+5.6*i+(2.7 if j else 0),(-21.0,-25.0)[j],90+2*sin(i*2.1+j)) for i in range(8) for j in(0,1)]; flutter(F,.02); trail()
+    tropic((52,0,150)); beach(); hotel(-30,-39,24,5); hotel(34,-39,26,4,(.56,.62,.62),name='h2'); [carinst(CARS[(i*5+j)%6],-21.0+5.6*i+(2.7 if j else 2.95),(-21.0,-25.0)[j],90+2*sin(i*2.1+j)) for i in range(8) for j in(0,1)]; flutter(F,.02); trail()
     def frame(t,f): k=t/T; y=-17.2-3.2*t; go(dash(t,1.55-.10*t,y,2,1.9,16),f); scared(f,.6,.4); camera(f,(2.0-.3*k,y+3.4,2.95),(1.0,y-6,2.35),22,-5+8*k,2.6,7)
 elif SHOT=='R':      # up the path
     tropic((48,0,162),4.6,1.5); beach(veg=False,hills=True); trail(); flutter(F,.02); g_=glow('gg',(.03,.75,.16),.9); A_=[farrow(g_,1.7) for _ in range(2)]
