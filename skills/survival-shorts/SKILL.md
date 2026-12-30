@@ -45,3 +45,5 @@ One impossible situation, one choice the viewer makes in the first seconds, the 
 | thin-ice | Through the ice: which way do you climb out? | Turn back; that ice held you. Kick flat, then roll, don't stand |
 | power-line | A live power line falls on your car: get out, or stay in? | Stay in; the metal carries it. Only fire makes you jump, feet together, and hop 35 feet |
 | tornado | A tornado is behind you: bridge, or ditch? | Not the bridge. Solid building, then belted and low, or flat in a ditch |
+| train-crossing | Car dead on the tracks, train coming: run away from it, or toward it? | Toward it, but off the tracks at about 45 degrees; the wreck is thrown the other way |
+| tsunami | The sea just vanished: drive, or run? | On foot, uphill: 100 feet up, 2 miles in, or third floor. Then stay; the next wave can be bigger |

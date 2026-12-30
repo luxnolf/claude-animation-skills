@@ -73,6 +73,10 @@ $PY tornado.py A all $WORK/fr_to 540 8 4   # shots A..Z, a..d
 - `icestage.py`: `lake()` with a broken hole, `pool()`, `slabs()`, `cracks()` that run, `shoreline()`, `steps()`, `under()` (beneath the ice), `winterwear()`, `breath()`, `frost()`, `cold()`.
 - `wirestage.py`: wet night `street()`, `pole()`, `house()`, `downed()` line, `Bolts` of light, `Current` that runs along a path with arrows, `volts()` rings in the ground, `fire()`, `opendoor()` that hangs the car's real door on a hinge.
 - `stormstage.py`: `twister()` (spinning shells with a dust skirt and orbiting boards), `storm()` sky, `land()` with a ditch, `overpass()`, `grass()` blades that shake, `blow()` boards and straw, `run()`, `crouch()`, `prone()`, `tumble()`, `trailer()` in loose parts.
+- `trainstage.py`: desert at `dusk()`, `road_()`, `mesa()`, `saguaro()`, `signal()` with lamps, `gate()`, `bluesign()` (made-up number), `train()` and `rail()` that moves it, `crumple()`, `fan()` of debris, `sparks()`.
+- `seastage.py`: `tropic()` sky, `beach()` with wet rippled sand, `tsunami()` (a moving wave front; keep the lumps long and round or it looks like ice), `sea()`, `flood()`, `palms()`, `hill_()` and `trail()`, `hotel()`, `boat()`, `fish()`, `carinst()` for many cars, `folk()` for a crowd.
+- Arrows: point them across the frame. One that points at the camera, or straight away from it, looks like a blob.
+- Children: always pick everyday clothes that cover them, and check the first still.
 - `human.py` takes `GEN=female` and `AGE=child`.
 - Look out: to turn a seated person toward the left window, the torso and head angles are both positive.
 
