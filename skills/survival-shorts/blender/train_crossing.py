@@ -42,8 +42,8 @@ elif SHOT=='F':    # far away, and not for long
     dusk(); desert((26,34)); vista(); Tr=train(12,1.2,glare=1.8); C=car(PALE); G=gates(F)
     def frame(t,f): k=t/T; across(C,f); go(sit(t,tor=(0,0,0)),f) if 0 else gone(f); rail(Tr,f,205-68*t); [gate(g,f,80*(1-ss(t/1.7))) for g in G]; camera(f,(-1.2+.3*k,-40+2*k,2.6),(.25,0,2.1),92+22*k,-3+4*k,.5,11)
 elif SHOT=='G':    # belt off
-    dusk(); desert(veg=30); Tr=train(3,.4); C=car(PALE); inrig(C); belt(C); cabin(1.5); bk=flat('buck',(.02,.02,.022),.4); rd=flat('btn',(.7,.02,.01),.4); box((.13,.115,.50),(.055,.05,.13),bk,C.e,.012); box((.13,.09,.555),(.035,.012,.02),rd,C.e,.003); tn=empty('tng'); tn.parent=C.e; box((0,0,0),(.04,.012,.075),flat('stlb',(.6,.6,.62),.2,1),tn,.004); box((0,0,.055),(.075,.02,.045),bk,tn,.006); lamp((-.05,-.55,1.05),6,.25,(50,0,-10),(1,.85,.70),C.e)
-    def frame(t,f): k=t/T; q=ss(t/.22); u=ss((t-.34)/.25); h=V((.13,.075,.62)); go(sit(t,la=(.52,-.20,.80),ra=(h.x+.02-.0*u,h.y-.05-.03*u,h.z+.10-.05*q+.10*u),tor=(8,0,-6),look=(26,0,-18),curl=.55),f); scared(f,.7,.3); eyes(f,0,-.4); tn.location=(.13+.16*u,.10-.06*u,.605+.26*u); tn.rotation_euler=(rad(-30*u),rad(50*u),0); key(tn,f,'location','rotation_euler'); across(C,f,1); rail(Tr,f,30-10*t); camera(f,W_((-.02+.03*k,-.66,1.04)),W_((.17,.08,.62)),30,-6+8*k,1.6,3.2)
+    dusk(); desert(veg=30); Tr=train(3,.4); C=car(PALE); inrig(C); bl=belt(C); cabin(1.5); bk=flat('buck',(.02,.02,.022),.4); rd=flat('btn',(.7,.02,.01),.4); box((.13,.115,.50),(.055,.05,.13),bk,C.e,.012); box((.13,.09,.555),(.035,.012,.02),rd,C.e,.003); tn=empty('tng'); tn.parent=C.e; box((0,0,0),(.04,.012,.075),flat('stlb',(.6,.6,.62),.2,1),tn,.004); box((0,0,.055),(.075,.02,.045),bk,tn,.006); lamp((-.05,-.55,1.05),6,.25,(50,0,-10),(1,.85,.70),C.e)
+    def frame(t,f): k=t/T; q=ss(t/.22); u=ss((t-.34)/.25); h=V((.13,.075,.62)); go(sit(t,la=(.52,-.20,.80),ra=(h.x+.02-.0*u,h.y-.05-.03*u,h.z+.10-.05*q+.10*u),tor=(8,0,-6),look=(26,0,-18),curl=.55),f); scared(f,.7,.3); eyes(f,0,-.4); s_=1-.45*u; fw=-.13*math.sin(math.pi*min(1,u*.75)); A=V((.80,.27,1.18)); bl.scale=(s_,)*3; bl.location=A*(1-s_)+V((0,fw,0)); key(bl,f,'location','scale'); tn.location=A+(V((.13,.10,.605))-A)*s_+V((0,fw,0)); tn.rotation_euler=(rad(-20*u),rad(50*u),0); key(tn,f,'location','rotation_euler'); across(C,f,1); rail(Tr,f,30-10*t); camera(f,W_((-.02+.03*k,-.66,1.04)),W_((.17,.08,.62)),30,-6+8*k,1.6,3.2)
 elif SHOT=='H':    # the bag stays
     dusk(); desert(); vista(); Tr=train(5,.5); C=car(PALE); cabin(1.2); bg=rough('bag',(.22,.05,.035),(.32,.08,.05),8,.5,.2); soft_((-.36,.02,.66),(.34,.20,.26),bg,C.e,.07,(4,0,8)); tube([(-.48,.02,.78),(-.44,.02,.92),(-.28,.03,.92),(-.24,.03,.78)],.012,bg,C.e,20); ph=soft_((-.18,-.20,.60),(.075,.15,.012),flat('ph',(.02,.02,.022),.2,coat=1),C.e,.005,(8,0,20)); hide([C.win['l']]); r_=GC()
     def frame(t,f): k=t/T; across(C,f); rail(Tr,f,62-16*t); go(legs(t,-.75+1.0*t,1.75+2.3*t,157,1.8,16),f); scared(f,.7,.4); camera(f,W_((-.74+.03*k,-.30+.05*k,1.22)),W_((.30,.10,1.02)),18,-5+7*k,1.6,5)
@@ -74,10 +74,10 @@ elif SHOT=='L':    # brakes
                 for f in(-1,F+1): o.location=b0+V((0,(18*f/FPS)%1e9,0)) if o.name.split('.')[0] in('stones','sc') else b0+V((0,(18*f/FPS)*(1 if o.modifiers else 0),0)); key(o,f)
                 linear(o)
 elif SHOT=='M':    # the legs' choice: straight down the line
-    dusk(); desert(); vista(); Tr=train(6,.6); C=car(PALE); A_=[garrow(glow('rr',(.95,.03,.02),.9),3.0,1.0)]; flutter(F,.02); G=gates(F)
+    dusk(); desert(); vista(); Tr=train(6,.6); C=car(PALE); A_=[garrow(glow('rr',(.95,.03,.02),.9),3.0,1.7)]; flutter(F,.02); G=gates(F)
     def frame(t,f):
         k=t/T; across(C,f); y=-6-3.4*t; rail(Tr,f,44-15*t); [gate(g,f,0) for g in G]; go(legs(t,.15,y,0,1.8,16),f); scared(f,1,.7); eyes(f,0,0)
-        for i,o in enumerate(A_): lay(o,f,(-.02,y-.3,.05),180,.7*ss((t-.5)/.25))
+        for i,o in enumerate(A_): lay(o,f,(-.02,y-.12,.05),180,.42*ss((t-.5)/.25))
         camera(f,(.62-.2*k,y-3.1+.15*k,.95),(-.02,y+3.2,1.42),23,5-8*k,2.4,6)
 elif SHOT=='N':    # the wrong side, from above
     dusk((48,0,-50),3.4); desert(); vista(); Tr=train(8,.5); C=car(PALE); G=gates(F); fn=fan(veil('vr',(1,.03,.01),.42,1.1),-1.4,34,24,.05)
