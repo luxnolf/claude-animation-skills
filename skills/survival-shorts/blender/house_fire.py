@@ -6,6 +6,9 @@ SHOT=sys.argv[1]; BLEND='lily.blend'; HERE=os.path.dirname(os.path.abspath(__fil
 for _f in('air.py','carstage.py','stormstage.py','firestage.py'): exec(open(os.path.join(HERE,_f)).read())
 F=int(os.environ.get('LF',0)) or FRAMES[SHOT]; T=F/FPS; after=lambda:None; hero.parent=None
 dress((.50,.56,.60),(.055,.075,.16)); bpy.data.objects['shoes'].data.materials[0]=flat('sock',(.55,.53,.50),.9)
+for _v,_n in[(v,v.normal.copy()) for v in bpy.data.objects['shoes'].data.vertices]:   # the sock's leg goes under the trousers
+    _z=(bpy.data.objects['shoes'].matrix_world@_v.co).z; _v.co-=_n*.022*min(1,max(0,(_z-.10)/.05))
+print('SOCK',min((bpy.data.objects['shoes'].matrix_world@v.co).z for v in bpy.data.objects['shoes'].data.vertices),max((bpy.data.objects['shoes'].matrix_world@v.co).z for v in bpy.data.objects['shoes'].data.vertices),bpy.data.objects['shoes'].data.shape_keys)
 RC=lambda e=.5:glow('redf',(.95,.02,.01),e); GC=lambda e=.7:glow('grn',(.03,.70,.14),e); BC=lambda e=.9:glow('blu',(.04,.34,1),e)
 def farrow(mat,l=1.0):
     bpy.ops.mesh.primitive_cylinder_add(radius=.075*l,depth=l*.62,location=(0,0,l*.31),vertices=28); a=bpy.context.object; bpy.ops.mesh.primitive_cone_add(radius1=.20*l,depth=l*.40,location=(0,0,l*.80),vertices=36); b=bpy.context.object; a.select_set(True); b.select_set(True); bpy.context.view_layer.objects.active=b; bpy.ops.object.join(); b.data.materials.clear(); b.data.materials.append(mat); bpy.ops.object.shade_smooth_by_angle(); s.cursor.location=(0,0,0); bpy.ops.object.origin_set(type='ORIGIN_CURSOR'); b.rotation_mode='QUATERNION'; b.visible_shadow=False; return b
@@ -15,7 +18,14 @@ def st_(t,x,y,rz,la=None,ra=None,dz=.02,z=0,**kw):
     P,m=stand(t,dz,rg(x,y,rz,la,dz) if la else None,rg(x,y,rz,ra,dz) if ra else None,x=x,y=y,rz=rz,**kw); return P,M.Translation((0,0,z))@m
 def crawl(t,x,y,rz=-90,v=1,z=0,look=(-34,0,0),low=0,la=None,ra=None,ph=0):   # on hands and knees, head low
     a=sin(t*5.2*v+ph)*.14; h=.46-.10*low; th=80-4*low; m=M.Translation((x,y,z+h))@M.Rotation(rad(rz),4,'Z')@M.Rotation(rad(th),4,'X')@M.Translation((0,0,-.93)); q=m.inverted(); up=.07*max(0,cos(t*5.2*v+ph)); up2=.07*max(0,-cos(t*5.2*v+ph)); L=m.to_3x3().inverted(); fw=M.Rotation(rad(rz),4,'Z'); W=lambda sx,fy,zz:tuple(q@(V((x,y,z))+fw@V((sx,fy,zz))))
-    P=body((0,3*sin(t*5.2*v),0),(-6,4*sin(t*5.2*v),0),look,rg3(m,la) if la else W(.21,-.60-a,.045+up),rg3(m,ra) if ra else W(-.21,-.60+a,.045+up2),W(.13,.42-a*.8,.10),W(-.13,.42+a*.8,.10),flat=.9,curl=.12,kn=[W(.15,-.6,-.3),W(-.15,-.6,-.3)],el=[W(.45,-.1,.35),W(-.45,-.1,.35)],toes=[(.0,-.2,-1),(-.0,-.2,-1)]); return P,m
+    P=body((0,3*sin(t*5.2*v),0),(-6,4*sin(t*5.2*v),0),look,rg3(m,la) if la else W(.20,-.50-a,.055+up),rg3(m,ra) if ra else W(-.20,-.50+a,.055+up2),W(.13,.42-a*.8,.10),W(-.13,.42+a*.8,.10),flat=.9,curl=.12,kn=[W(.15,-.6,-.3),W(-.15,-.6,-.3)],el=[W(.45,-.1,.35),W(-.45,-.1,.35)],toes=[(.0,-.2,-1),(-.0,-.2,-1)])
+    [palm(P,sd,k,L@(fw@V((k*.18,-1,-.10-1.2*u))),L@(fw@V((-k,0,0)))) for sd,k,h_,u in(('l',1,la,up),('r',-1,ra,up2)) if not h_]; return P,m
+def palm(P,sd,k,d,med,curl=.10):   # the hand laid along d, thumb side toward med, whatever way the body is tipped
+    d=d.normalized(); P.aim('hand_'+sd,d); q=lambda n:P.par(n+'_01_'+sd).to_translation(); w=q('index')-q('pinky'); w-=d*w.dot(d); e=med-d*med.dot(d); a=math.degrees(math.atan2(d.dot(w.cross(e)),w.dot(e))); P.aim('hand_'+sd,d,a)
+    for fn in SPL:
+        for i in '123':
+            b=fn+'_0'+i+'_'+sd
+            if b in REST: P.set(b,P.par(b)@M.Rotation(rad((6 if fn=='thumb' else 40)*curl),4,'X'))
 def rg3(m,p): return tuple(m.inverted()@V(p))
 def moon(e=60): lamp((5.2,-.3,2.2),e,1.4,(0,72,0),(.45,.62,1)); lamp((2.2,-2.2,2.3),e*.16,1.6,(48,0,0),(.45,.60,1))
 def hallfire(F,k=1.0,on=None,front=-.5,y1=1.5,x0=-3.0,x1=-.22,n=58,big=1.0,sm=True):
@@ -105,7 +115,7 @@ elif SHOT in 'MNO':    # hot above, cooler below
         k=t/T
         if SHOT=='M': go(st_(t,0,0,0,ra=(-.05,-.24,1.33),tor=(6,0,0),look=(4,0,0),curl=.5),f); scared(f,.8,.4); aim_arrow(A_,f,(.86,-.35,1.46),(-1,0,0),1.0*ss((t-.35)/.2)); camera(f,(.35-.25*k,-3.7+.3*k,1.30),(0,0,1.25),27,-2+3*k,.8,8)
         elif SHOT=='N': go(st_(t,0,0,0,tor=(8,0,3*sin(t*5)),look=(2,0,8*sin(t*2)),curl=.6),f); pain(f,.9,.35+.2*sin(t*7)); camera(f,(-.26+.22*k,-1.25+.10*k,1.44),(0,0,1.47),36,4-5*k,1.6,4)
-        else: x=.70-.62*t; go(crawl(t,x,-.1,-90,1,low=.7,look=(-30,0,0)),f); expr(f,mouth_open=.12,eyebrows_left_inner_up=.4,eyebrows_right_inner_up=.4); eyes(f,0,0); aim_arrow(A_,f,(x-.75,-.35,.42),(-1,0,0),1.0*ss((t-.4)/.2)); camera(f,(.10-.2*k,-3.1+.2*k,.95),(-.05,0,.86),27,-3+4*k,.8,8)
+        else: x=.80-.32*t; go(crawl(t,x,-.1,-90,1,low=.7,look=(-30,0,0)),f); expr(f,mouth_open=.12,eyebrows_left_inner_up=.4,eyebrows_right_inner_up=.4); eyes(f,0,0); aim_arrow(A_,f,(x-.62,-.35,.42),(-1,0,0),.8*ss((t-.4)/.2)); camera(f,(.10-.2*k,-3.1+.2*k,.95),(-.05,0,.86),27,-3+4*k,.8,8)
 elif SHOT in 'QR':     # the back of the hand
     nightworld((.02,.03,.06)); H=house(hall=False,win=False,front=-1.7); under(F,3); lamp((1.3,-1.3,2.0),20,.9,(52,0,42),(.60,.72,1)); hp=[]; dm=bpy.data.materials['dwood']; pb=PB(dm); g=dm.node_tree.nodes.new('ShaderNodeNewGeometry').outputs['Position']; dst=dm.node_tree.nodes.new('ShaderNodeVectorMath'); dst.operation='DISTANCE'; dm.node_tree.links.new(g,dst.inputs[0]); dst.inputs[1].default_value=(.03,-.05,1.18); dm.node_tree.links.new(ramp(dm.node_tree,dst.outputs['Value'],[(.0,(1,.20,.015)),(.40,(.55,.03,.0)),(.85,(0,0,0))]),pb.inputs['Emission Color']); smokejet(F,(.07,0,.03),(1,0,.5),12,1.4,(.05,.30),.6,.25,3,.8,w=(0,.42,0)); flicker((.35,-.1,1.15),8,.4,(0,90,0),F,3)
     def frame(t,f):
