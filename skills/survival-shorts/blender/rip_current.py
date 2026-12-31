@@ -19,11 +19,11 @@ def facelight(f,x,y,e=120,d=(.8,-2.6,1.45)):   # soft light on a face that looks
     _kl[0].location=(x+d[0],y+d[1],d[2]); key(_kl[0],f,'location')
 VR=2.2     # how fast the rip carries him, m/s
 if SHOT in 'ABCHI':   # him against the current
-    day_({'A':150,'C':150,'I':150}.get(SHOT,-34),4.2,1.3,48); beach(road=False,hills=SHOT=='B'); props(); y0={'A':13.25,'B':20,'C':24,'H':22,'I':27}[SHOT]; vr={'A':1.5,'B':2.4,'C':.8,'H':1.3,'I':.7}[SHOT]; W_=Surf(6,near=(0,y0+vr*T/2,4)); yy=lambda t:y0+vr*t; fq={'A':1.25,'B':1.25,'C':1.2,'H':1.35,'I':.62}[SHOT]; W_.wake=lambda t:[(0,yy(t)-.35,.75,.55),(0,yy(t)+1.3,.55,.65)]
+    day_({'A':150,'C':150,'I':150}.get(SHOT,-34),4.2,1.3,48); beach(road=False,hills=SHOT=='B'); props(); y0={'A':13.25,'B':20,'C':24,'H':22,'I':21}[SHOT]; vr={'A':1.5,'B':2.4,'C':.8,'H':1.3,'I':.7}[SHOT]; W_=Surf(6,near=(0,y0+vr*T/2,4)); yy=lambda t:y0+vr*t; fq={'A':1.25,'B':1.25,'C':1.2,'H':1.35,'I':.62}[SHOT]; W_.wake=lambda t:[(0,yy(t)-.35,.75,.55),(0,yy(t)+1.3,.55,.65)] if SHOT!='I' else [(0,yy(t)-.15,.45,.22)]
     spray(F,lambda t:(random.Random(int(t*999)).choice((-.32,.32)),yy(max(0,t))-.75,.06),70 if SHOT!='I' else 26,3,1.9); spray(F,lambda t:(0,yy(max(0,t))+1.45,.05),60 if SHOT!='I' else 14,5,1.5); per=lambda t,f:W_.mv(t)
     if SHOT in 'AB': r_=RC(1.5); ar=garrow(redflat(),1.9,1.05); ar.rotation_mode='QUATERNION'
     def frame(t,f):
-        k=t/T; y=yy(t); SHOT!='B' and facelight(f,0,y); h=W_.h(0,y,t); slow=ss(t/1.6) if SHOT=='I' else 0; go(freestyle(t,0,y,h,0,fq,76 if SHOT!='I' else 66-8*slow,k=1-.45*slow,deep_=.05*slow,look=(-62,0,5*sin(t*4))),f); scared(f,.9,.75 if SHOT!='I' else .55,blink(t,.7)); eyes(f,.05*sin(t*3),.15)
+        k=t/T; y=yy(t); SHOT!='B' and facelight(f,0,y); h=W_.h(0,y,t); slow=ss(t/1.6) if SHOT=='I' else 0; go(freestyle(t,0,y,h,0,fq,76 if SHOT!='I' else 66-8*slow,k=1-.45*slow,deep_=0,look=(-62,0,5*sin(t*4))),f); scared(f,.9,.75 if SHOT!='I' else .55,blink(t,.7)); eyes(f,.05*sin(t*3),.15)
         if SHOT=='A': camera(f,(.62-.15*k,11.55,.46+.10*k),(0,y-.35,.20),32,-5+7*k,2.6,4)
         elif SHOT=='B': camera(f,(-.35+.3*k,y+3.1,2.35+.2*k),(0,y-3.6,.0),23,4-7*k,2.2,8); ar.location=(-.98,y-2.0,.35); ar.scale=(max(1e-3,ss((t-.15)/.2)),)*3; key(ar,f,'location','rotation_quaternion','scale')
         elif SHOT=='C': camera(f,(.32-.1*k,y-2.0,.40),(0,y-.55,.20),36,3-5*k,2.4,4)
@@ -58,11 +58,11 @@ elif SHOT in 'JP':      # from below
         o=bpy.data.objects.new('mo',d_.data); s.collection.objects.link(o); q=R.uniform(.004,.012); o.scale=(q,q*3,q); p=[R.uniform(-3,3),R.uniform(-9,4),R.uniform(-3.2,-.05)]
         for f in(-1,F+1): o.location=(p[0],p[1]+1.9*f/FPS,p[2]); key(o,f,'location')
         linear(o)
-    bubbles([(R.uniform(-.3,T),(R.uniform(-.4,.4),R.uniform(-.7,.7),-.2),1,.35,(0,.5,-.3),.1) for _ in range(120 if SHOT=='J' else 50)],F); ar=farrow(RC(.9),1.5) if SHOT=='P' else None
+    bubbles([(R.uniform(-.3,T),(R.uniform(-.4,.4),R.uniform(-.7,.7),-.2),1,.35,(0,.5,-.3),.1) for _ in range(120 if SHOT=='J' else 50)],F); ar=farrow(RC(.9),.95) if SHOT=='P' else None
     def frame(t,f):
         k=t/T
         if SHOT=='J': go(freestyle(t,0,.25*t,-.02,0,.5,58,k=.55,deep_=.10),f); scared(f,.8,.3); camera(f,(1.5-.4*k,-1.3,-1.9),(0,.15,-.35),23,-8+7*k,1.6,8)
-        else: go(treading(t,0,.35*t-.4,0,0,k=.75),f); expr(f); camera(f,(3.3-.4*k,-.5+.3*k,-1.5),(0,.35,-.75),25,-5+7*k,1.3,9); arrow_at(ar,f,(0,.55+.5*t,-.75),(0,1,0),.95*ss((t-1.3)/.25))
+        else: go(treading(t,0,.35*t-.4,0,0,k=.75),f); expr(f); camera(f,(3.7-.4*k,-.2+.35*t,-1.5),(0,.12+.35*t,-.75),25,-5+7*k,1.3,9); arrow_at(ar,f,(0,-.02+.35*t+.06*sin(t*5),-.75),(0,1,0),.95*ss((t-1.3)/.25))
 elif SHOT in 'LMNO':   # see-through sea: the sandbar and its gap
     day_(-34,4.4,1.1,46); beach(road=False,hills=False,veg=False); bpy.data.objects['sside'].hide_render=True; props(); W_=Surf(5,alpha=.12); W_.tint=.55; barbed(5); per=lambda t,f:W_.mv(t); gone_=gone
     inn=[(lambda x:lambda u:(x,34-28*u,1.5))(x) for x in(-22,-14,14,22)]; side=[(lambda sg:lambda u:(sg*(24-20.5*u),5.5+1.5*u*u*3,1.2))(sg) for sg in(-1,1)]; out=[lambda u:(1.0*sin((7+34*u)*.07),7+34*u,1.1)]
@@ -71,9 +71,9 @@ elif SHOT in 'LMNO':   # see-through sea: the sandbar and its gap
     if SHOT in 'NO': flow(out,redflat(),7.5 if SHOT=='N' else 5.5,F,.55,3,.45 if SHOT=='N' else -1,.35,True)
     def frame(t,f):
         k=t/T; gone(f)
-        if SHOT=='L': camera(f,(-20+4*k,-14+3*k,31),(-1,19,0),22,-4+6*k,.8,11)
+        if SHOT=='L': camera(f,(-20+4*k,-14+3*k,31),(-1,14.8,0),23.5,-3+5*k,.8,11)
         elif SHOT=='M': camera(f,(3-3*k,-13+3*k,34-2*k),(0,18,0),23,4-7*k,.8,11)
-        elif SHOT=='N': camera(f,(17-5*k,-4+2*k,25-3*k),(0,20,-.5),24,5-7*k,.8,11)
+        elif SHOT=='N': camera(f,(17-5*k,-4+2*k,25-3*k),(0,18.1,-.5),25,4-6*k,.8,11)
         else: camera(f,(1.4-1.0*k,-2+13*k,9-2.5*k),(.8,17+13*k,-.4),20,-6+10*k,1.6,9)
 elif SHOT=='Q':      # only out
     day_(60,4.4,1.1,46); beach(road=False,hills=False); W_=Surf(6,near=(0,30,5)); yy=lambda t:27+2.4*t; W_.wake=lambda t:[(0,yy(t),.7,.35)]; per=lambda t,f:W_.mv(t); ar=farrow(RC(1.5),3.0)
