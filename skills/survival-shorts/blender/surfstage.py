@@ -16,6 +16,8 @@ def surfmat(name='surfm',alpha=None,D=1500,c_bar=((.030,.235,.235),(.085,.40,.37
     b=n.new('ShaderNodeBump'); t.links.new(Mt('MULTIPLY_ADD',at('calm').outputs['Fac'],-.72,.75),b.inputs['Strength']); b.inputs['Distance'].default_value=.12; t.links.new(Mt('ADD',Mt('ADD',f2,Mt('MULTIPLY',f1,1.1)),Mt('MULTIPLY',f3,.35)),b.inputs['Height']); t.links.new(b.outputs[0],p.inputs['Normal']); t.links.new(col,p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value=.05
     if alpha is not None: t.links.new(Mt('MAXIMUM',Mt('MULTIPLY',wh,.80),alpha),p.inputs['Alpha']); return m
     return haze(m,D,AIRB,.95)
+def sinkbed(d=1.2):   # push the sand down under the surf, so no patch shows through between waves
+    o=bpy.data.objects['bsand']; co=np.zeros(len(o.data.vertices)*3); o.data.vertices.foreach_get('co',co); co=co.reshape(-1,3); co[:,2]-=d*sn((co[:,1]-.6)/2.5); o.data.vertices.foreach_set('co',co.ravel()); o.data.update()
 class Surf:
     def __init__(o,hw=5,x0=0,alpha=None,xc=0,W=300,yn=300,big=1.0,near=None):   # near=(x,y,r): extra detail around the swimmer
         o.hw,o.x0,o.big=hw,x0,big; xs=np.linspace(-1,1,330); xs=xc+np.sign(xs)*(np.abs(xs)*34+np.abs(xs)**5*(W-34)); ys=np.unique(np.r_[np.linspace(-3,52,yn),52+np.linspace(0,1,70)**2.6*5000])
@@ -44,8 +46,8 @@ def freestyle(t,x,y,h,rz=0,f=1.0,tilt=80,look=(-58,0,0),k=1.0,ph=0,deep_=0):   #
     return P,M.Translation((x,y,h-.03-deep_))@M.Rotation(rad(rz),4,'Z')@M.Rotation(rad(tilt),4,'X')@M.Translation((0,0,-TOP+.12))
 def treading(t,x,y,h,rz=0,look=(-6,0,0),la=None,ra=None,k=1.0,sink=0,tor=(5,0,0)):   # upright in deep water, arms sculling at the surface
     a=t*5.0*k; L=TOP-.20; la=la or (.52+.13*sin(a),-.24+.10*cos(a),L+.03*sin(a*1.3)); ra=ra or (-.52-.13*sin(a+.6),-.24+.10*cos(a+.6),L+.03*sin(a*1.3+1)); b=.13*sin(a*.9); return body((0,0,4*sin(a*.5)),(tor[0],3*sin(a*.6)+tor[1],tor[2]),look,la,ra,(.17,.10+b,ANK+.07+b*.4),(-.17,.10-b,ANK+.07-b*.4),curl=.15,kn=[(.4,-2.5,.5),(-.4,-2.5,.5)],toes=[(.1,-.5,-.85),(-.1,-.5,-.85)]),M.Translation((x,y,h-(TOP-.13)-sink+.025*sin(t*3.1)))@M.Rotation(rad(rz),4,'Z')
-def onback(t,x,y,h,rz=0,ra=None,la=None,look=(-4,0,0),k=1):   # floating face up, arms wide; head toward +Y at rz=0
-    j=.03*sin(t*2.2); la=la or (.64,-.13+j,TOP-.06); ra=ra or (-.64,-.13-j,TOP-.06); return body((0,0,0),(-5,0,0),look,la,ra,(.17,.07+j*.5,ANK+.02),(-.17,.07-j*.5,ANK+.02),curl=.12,el=[(.7,-.8,TOP-.4),(-.7,-.8,TOP-.4)],kn=[(.3,-2.5,.5),(-.3,-2.5,.5)],toes=[(.25,-.6,-.75),(-.25,-.6,-.75)]),M.Translation((x,y,h+.025+.02*sin(t*1.9)))@M.Rotation(rad(rz),4,'Z')@M.Rotation(rad(-84),4,'X')@M.Translation((0,0,-TOP+.25))
+def onback(t,x,y,h,rz=0,ra=None,la=None,look=(-4,0,0),k=1,flat=-84,reach=.64):   # floating face up, arms wide; head toward +Y at rz=0
+    j=.03*sin(t*2.2); la=la or (reach,(-.13 if reach<.7 else -.03)+j,TOP-.06); ra=ra or (-reach,(-.13 if reach<.7 else -.03)-j,TOP-.06); return body((0,0,0),(-5,0,0),look,la,ra,(.17,.07+j*.5,ANK+.02),(-.17,.07-j*.5,ANK+.02),curl=.12,el=[(.7,-.8,TOP-.4),(-.7,-.8,TOP-.4)],kn=[(.3,-2.5,.5),(-.3,-2.5,.5)],toes=[(.25,-.6,-.75),(-.25,-.6,-.75)]),M.Translation((x,y,h+.025+.02*sin(t*1.9)))@M.Rotation(rad(rz),4,'Z')@M.Rotation(rad(flat),4,'X')@M.Translation((0,0,-TOP+.25))
 def spray(F,fn,rate=60,seed=3,sp=1.7,size=(.003,.010),spr=.12,up=.6): m=bpy.data.materials.get('drop') or flat('drop',(.86,.93,.95),.1,em=.25); R=random.Random(seed); T_=F/FPS; bits([(te,fn(te),1,sp,(0,0,up),spr) for te in(R.uniform(-.4,T_) for _ in range(int(rate*(T_+.4))))],F,[m],seed,size,stretch=1.0)
 def wet(k=.22):   # darker hair and shiny skin
     p=PB(bpy.data.materials['skin']); p.inputs['Coat Weight'].default_value=.35; p.inputs['Coat Roughness'].default_value=.18; PB(bpy.data.materials['clothes']).inputs['Roughness'].default_value=.38

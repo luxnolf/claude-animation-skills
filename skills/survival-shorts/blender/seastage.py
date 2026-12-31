@@ -78,7 +78,7 @@ def palms():
             u=i/n; r=.165-.065*u+.10*max(0,.08-u)/.08+.012*(i%2); c=(bx*u*u,.3*sin(u*2.5),H*u)
             for j in range(na): a=2*pi*j/na; v.append((c[0]+r*cos(a),c[1]+r*sin(a),c[2]))
         q=[(i*na+j,i*na+(j+1)%na,(i+1)*na+(j+1)%na,(i+1)*na+j) for i in range(n) for j in range(na)]; nt=len(q); top=(bx,.3*sin(2.5),H)
-        for i in range(17): frond(v,q,top,i*2.4+R.uniform(-.2,.2),R.uniform(3.0,3.7),R.uniform(.45,.95) if i<9 else R.uniform(.25,.5),R.uniform(.15,.4) if i<9 else R.uniform(.5,.9),34,.075,.85)
+        for i in range(17): frond(v,q,top,i*2.4+R.uniform(-.2,.2),R.uniform(3.0,3.7),R.uniform(.45,.95) if i<9 else R.uniform(.25,.5),R.uniform(.15,.4) if i<9 else R.uniform(.5,.9),34,.15,.85)
         me=bpy.data.meshes.new('palm'); me.from_pydata([tuple(map(float,a)) for a in v],[],q); me.materials.append(tr); me.materials.append(leafmat()); me.polygons.foreach_set('material_index',[0]*nt+[1]*(len(q)-nt)); _pl.append(me)
     return _pl
 def palm_at(me,x,y,k=1,rz=0,z=None): o=bpy.data.objects.new('palm',me); s.collection.objects.link(o); o.location=(x,y,(hb(x,y) if y>-18 else 1.30) if z is None else z); o.scale=(k,)*3; o.rotation_euler=(0,0,rz); return o

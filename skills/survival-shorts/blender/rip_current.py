@@ -33,7 +33,7 @@ elif SHOT=='D':      # from above: which way?
     day_(-34,4.4,1.0,46); W_=Surf(6,near=(0,24,5)); y=24; W_.wake=lambda t:[(0,y-.4,.9,.5),(0,y+1.3,.6,.6)]; per=lambda t,f:W_.mv(t); a1,a2=farrow(RC(),2.6),farrow(GC(),2.6); spray(F,lambda t:(0,y+1.4,.05),50)
     def frame(t,f): k=t/T; go(freestyle(t,0,y+.3*t,W_.h(0,y,t),0,1.2),f); expr(f); arrow_at(a1,f,(0,y-1.6,.45),(0,-1,0),ss((t+.05)/.2)*(1-.75*ss((t-.45)/.25))); arrow_at(a2,f,(.8,y,.5),(1,0,0),1.12*ss((t-.35)/.25)); camera(f,(.5,y+1.5-.4*k,10.2-1.2*k),(.5,y-.4,0),26,-6+9*k,1.0,11)
 elif SHOT in 'EKef':   # the whole beach from the air
-    day_(-34,4.4,1.0,46); beach(); props(); W_=Surf({'E':6,'K':6}.get(SHOT,6.5)); yy=lambda t:27+VR*t; per=lambda t,f:W_.mv(t)
+    day_(-34,4.4,1.0,46); beach(); sinkbed(); props(); W_=Surf({'E':6,'K':6}.get(SHOT,6.5)); yy=lambda t:27+VR*t; per=lambda t,f:W_.mv(t)
     if SHOT=='E': ar=farrow(RC(),10)
     if SHOT in 'ef': rd=RC(1.5); ln=[tube([(sg*6.6+1.0*sin(y*.07),y,.9) for y in np.linspace(5,37,30)],.16,rd,None,60) for sg in(-1,1)]; [setattr(o,'visible_shadow',False) for o in ln]
     def frame(t,f):
@@ -91,8 +91,8 @@ elif SHOT in 'UVZa':      # stop, float, breathe; wave
     def frame(t,f):
         k=t/T; y=yy(t); h=W_.h(0,y,t); facelight(f,0,y,*((120,) if SHOT!='V' else (110,(.6,-.6,2.6))))
         if SHOT=='U': q=ss((t-.25)/.6); go(treading(t,0,y,h,0,look=(-4-8*q,0,0),k=1.0-.35*q),f); scared(f,.9*(1-q),.5*(1-q)+.12,blink(t,.75)); eyes(f,0,0); camera(f,(.35-.2*k,y-1.75,.42),(0,y-.05,.20),38,-3+5*k,1.3,4)
-        elif SHOT=='V': br=.5+.5*sin((t-.4)*3.4); go(onback(t,0,y,h+.02*br,14,look=(-2,0,4*sin(t))),f); expr(f,mouth_open=.10+.20*br); eyes(f,0,0); camera(f,(.45-.35*k,y-1.45+.3*k,2.9-.3*k),(0,y+.10,.08),29,-6+9*k,1.0,6)
-        elif SHOT=='Z': go(onback(t,0,y,h,104,look=(-2,0,0)),f); expr(f,mouth_open=.15); camera(f,(-.55+.3*k,y-2.9+.3*k,.95),(-.15,y,.12),27,4-6*k,1.2,5)
+        elif SHOT=='V': br=.5+.5*sin((t-.4)*3.4); go(onback(t,0,y,h+.02*br,14,look=(-2,0,4*sin(t)),flat=-90,reach=.72),f); expr(f,mouth_open=.10+.20*br); eyes(f,0,0); camera(f,(.45-.35*k,y-1.45+.3*k,2.9-.3*k),(0,y+.10,.08),29,-6+9*k,1.0,6)
+        elif SHOT=='Z': go(onback(t,0,y,h,104,look=(-2,0,0),flat=-88,reach=.74),f); expr(f,mouth_open=.15); camera(f,(-.55+.3*k,y-2.9+.3*k,.95),(-.15,y,.12),27,4-6*k,1.2,5)
         else: w=t*7.5; go(treading(t,0,y,h,0,ra=(-.30-.24*sin(w),-.06,TOP+.62-.05*abs(sin(w))),look=(-8,0,0),k=.8,sink=-.05),f); scared(f,.6,.55+.45*sin(t*6)**2); eyes(f,0,0); camera(f,(.55-.25*k,y-2.75,.75),(-.06,y,.42),32,-4+6*k,1.5,5)
 elif SHOT in 'WX':      # sideways, out of the pull
     day_(-34 if SHOT=='W' else 150,4.4,1.2,46); beach(road=False,hills=False) ; y0=23; vx=1.35; xx=(lambda t:-.4+vx*t) if SHOT=='W' else (lambda t:3.4+vx*t); yy=lambda t:y0+(.8*t if SHOT=='W' else .5*t*(1-.5*t/T)); W_=Surf(5,near=(1.5 if SHOT=='W' else 5,y0+.6,5)); per=lambda t,f:W_.mv(t); W_.wake=lambda t:[(xx(t)+.35,yy(t),.75,.5),(xx(t)-1.3,yy(t),.55,.6)]; spray(F,lambda t:(xx(max(0,t))-1.4,yy(max(0,t)),.05),55); ar=farrow(GC(1.4),2.4)
@@ -104,7 +104,7 @@ elif SHOT=='Y':      # the waves bring him in
     day_(150,4.2,1.3,48); beach(road=False,hills=False); W_=Surf(6,x0=-16,near=(3,17,5),big=1.35); per=lambda t,f:W_.mv(t); yy=lambda t:21-3.1*t; W_.wake=lambda t:[(3,yy(t)-.3,.8,.35)]; spray(F,lambda t:(3+random.Random(int(t*997)).uniform(-1.6,1.6),yy(max(0,t))+.8,.7),110,3,1.9,(.005,.03),.3)
     def frame(t,f): k=t/T; y=yy(t); go(freestyle(t,3,y,W_.h(3,y,t)+.02,0,1.0,80,look=(-60,0,0)),f); expr(f,mouth_open=.25,mouth_corner_puller=.35); eyes(f,0,.1); facelight(f,3,y); camera(f,(3.9-.4*k,y-2.9,.85),(3,y+.2,.48),25,-4+7*k,2.2,6)
 elif SHOT in SAND:      # from the sand
-    day_({'c':-34,'d':-34}.get(SHOT,150),4.4,1.2,50); beach(road=False,hills=False); SHOT!='h' and props(); W_=Surf(6.5,x0=1.0,big=1.15); per=lambda t,f:W_.mv(t); flutter(F,.02); r_=RC(1.5) if SHOT=='h' else None
+    day_({'c':-34,'d':-34}.get(SHOT,150),4.4,1.2,50); beach(road=False,hills=False); sinkbed(); SHOT!='h' and props(); W_=Surf(6.5,x0=1.0,big=1.15); per=lambda t,f:W_.mv(t); flutter(F,.02); r_=RC(1.5) if SHOT=='h' else None
     if SHOT=='h': ln=[tube([(1.0+sg*6.4+1.0*sin(y*.07),y,.8) for y in np.linspace(5,37,30)],.13,r_,None,60) for sg in(-1,1)]
     def frame(t,f):
         k=t/T; walk=lambda y,v=1.0:dash(t,.5,y,180,v,3,.42)
