@@ -58,6 +58,9 @@ SKIN=young_lightskinned_female_diffuse3.png $PY human.py driver.blend female_cas
 AGE=child SKIN=young_lightskinned_female_diffuse.png $PY human.py girl.blend female_casualsuit01 shoes01 braid01
 GEN=male AGE=child SKIN=young_lightskinned_male_diffuse3.png $PY human.py boy.blend male_casualsuit04 shoes01 short01
 GEN=male SKIN=old_lightskinned_male_diffuse.png $PY human.py prof.blend male_casualsuit01 shoes05 short04
+SKIN=young_lightskinned_male_diffuse3.png PLAIN=0 $PY human.py leo.blend male_casualsuit05 shoes05 short04
+GEN=female RACE=african SKIN=young_darkskinned_female_diffuse.png PLAIN=0 $PY human.py ava.blend male_casualsuit05 shoes05 short02
+GEN=female RACE=asian SKIN=young_lightskinned_female_diffuse.png PLAIN=0 $PY human.py lily.blend female_casualsuit01 shoes01 ponytail01
 $PY elevator.py A all $WORK/fr_el 540 12 4       # shots A..Z
 $PY sinking_car.py A all $WORK/fr_car 540 12 4   # shots A..Z, a, b
 $PY no_spacesuit.py A all $WORK/fr_space 540 8 4   # shots A..Z, a, b
@@ -75,6 +78,8 @@ $PY tornado.py A all $WORK/fr_to 540 8 4   # shots A..Z, a..d
 - `stormstage.py`: `twister()` (spinning shells with a dust skirt and orbiting boards), `storm()` sky, `land()` with a ditch, `overpass()`, `grass()` blades that shake, `blow()` boards and straw, `run()`, `crouch()`, `prone()`, `tumble()`, `trailer()` in loose parts.
 - `trainstage.py`: desert at `dusk()`, `road_()`, `mesa()`, `saguaro()`, `signal()` with lamps, `gate()`, `bluesign()` (made-up number), `train()` and `rail()` that moves it, `crumple()`, `fan()` of debris, `sparks()`.
 - `seastage.py`: `tropic()` sky, `beach()` with wet rippled sand, `tsunami()` (a moving wave front; keep the lumps long and round or it looks like ice), `sea()`, `flood()`, `palms()`, `hill_()` and `trail()`, `hotel()`, `boat()`, `fish()`, `carinst()` for many cars, `folk()` for a crowd.
+- `snowstage.py`: `alps()` light, `slope()`, `peaks()`, `forest()`, `wall()` (a powder front: opaque cauliflower puffs plus a little soft mist; keep the mist behind the person), `rubble()` broken snow, `cutface()` layers, `Mould` (a body-shaped cavity), `shovel()`, `beacon()`, `heli()`. Render snow at 5 samples; keep the exposure low.
+- `firestage.py`: `blaze()` flames, `rollover()` along a ceiling, `flicker()` light, `embers()`, `smokelayer()`, `smokejet()`, `house()` (two rooms cut open, door between them), `bed()`, `fronthouse()` from the street, `towel()`, `phone()`. Overlapping boxes of the same depth leave black dots: vary the depth a little.
 - Arrows: point them across the frame. One that points at the camera, or straight away from it, looks like a blob.
 - Children: always pick everyday clothes that cover them, and check the first still.
 - `human.py` takes `GEN=female` and `AGE=child`.

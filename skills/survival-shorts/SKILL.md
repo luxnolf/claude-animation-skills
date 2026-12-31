@@ -47,3 +47,5 @@ One impossible situation, one choice the viewer makes in the first seconds, the 
 | tornado | A tornado is behind you: bridge, or ditch? | Not the bridge. Solid building, then belted and low, or flat in a ditch |
 | train-crossing | Car dead on the tracks, train coming: run away from it, or toward it? | Toward it, but off the tracks at about 45 degrees; the wreck is thrown the other way |
 | tsunami | The sea just vanished: drive, or run? | On foot, uphill: 100 feet up, 2 miles in, or third floor. Then stay; the next wave can be bigger |
+| avalanche | An avalanche is behind you: run down, or sideways? | Sideways off the slab. Caught: swim, then an air pocket before it sets. Friends find you, not helicopters |
+| house-fire | Fire behind your bedroom door: open it, or not? | Back of the hand first. Hot: leave it shut, seal the gap, window. And sleep with the door closed |
