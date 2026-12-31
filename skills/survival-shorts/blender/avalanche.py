@@ -115,7 +115,7 @@ elif SHOT=='J':        # the layers under his boot
         k=t/T; u=max(0,t-TE); q=ss(u/.14); drop=-.075*q; sl=.32*u*u; up=min(t,TE)/TE; lf=.42*(1-ss(up))
         for o in(sf,st_): o.location=(sl,0,drop+a_*sl); key(o,f)
         for o,x,z,y in G_: o.location=(x+.10*sin(z*900)*q,y,z-.045*q*abs(sin(x*77))); (key(o,f) if f%2==0 or f<2 else None)
-        for o in lines_: o.location=(0,0,-.625+drop*.6); o.scale=(clamp(u*7/3.6,1e-3,1),1,clamp(u*7/3.6,1e-3,1)); o.scale=(clamp(u*7/3.6,1e-3,1),1,1); key(o,f,'location','scale')
+        for o in lines_: o.location=(0,0,-.625+drop*.6); o.scale=(clamp(u*7/3.6,1e-3,1),1,clamp(u*7/3.6,1e-3,1)); key(o,f,'location','scale')
         go((body((0,0,0),(6,0,0),(16,0,0),(.40,-.10,.98),(-.38,-.10,.98),(.15,.10,ANK),(-.12,-.18,ANK+lf),curl=.4,toes=[(.1,-1,-.38),(-.1,-1,-.38)]),M.Translation((.0+sl,.75,tp(0)+drop+a_*sl-.03+.04))@M.Rotation(rad(24),4,'Z')),f); scared(f,.6*q,.3*q); aim_arrow(ar,f,(1.75+.3*k,-.35,tp(1.75)-.25),(1,0,a_),1.0*ss((u-.45)/.2)); camera(f,(.30-.3*k,-3.7+.35*k,.50),(.0,.1,-.02),22,-4+6*k,1+3*exp(-u*5)*(u>0),7)
     for z in(0,1):
         pass
