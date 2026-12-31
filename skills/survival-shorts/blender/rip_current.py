@@ -52,7 +52,10 @@ elif SHOT=='F':      # eight feet a second: he slides past the others
 elif SHOT=='G':      # a race it always wins
     day_(-34,4.4,1.0,46); W_=Surf(16,x0=0,near=(0,24,7)); g1=folk('gus.blend',(.03,.12,.42),(.02,.03,.05)); yg=lambda t:20.5+2.0*t; yb=lambda t:17.6+3.6*t; W_.wake=lambda t:[(-1.3,yg(t)+.4,.8,.55),(-1.3,yg(t)-1.3,.6,.65)]; per=lambda t,f:W_.mv(t); ar=farrow(RC(),2.3); spray(F,lambda t:(-1.3,yg(max(0,t))-1.4,.05),70)
     def frame(t,f): k=t/T; who(g1); go(freestyle(t,-1.3,yg(t),W_.h(-1.3,yg(t),t),180,1.5,look=(-20,0,0)),f); expr(f); who(hero); gone(f); arrow_at(ar,f,(1.0,yb(t),.5),(0,1,0),1); camera(f,(0,20.4+1.9*t,7.6-.7*k),(0,21.2+2.1*t,0),25,5-8*k,1.0,11)
-elif SHOT in 'JP':      # from below
+elif SHOT=='P':      # his head stays up; he only slides out
+    day_(150,4.2,1.3,48); beach(road=False,hills=False); W_=Surf(6.5,near=(0,28.5,5)); yy=lambda t:27+1.5*t; per=lambda t,f:W_.mv(t); W_.wake=lambda t:[(0,yy(t)-.35,.6,.25)]; spray(F,lambda t:(0,yy(max(0,t))-.3,.05),14); ar=farrow(RC(.9),1.25)
+    def frame(t,f): k=t/T; y=yy(t); h=W_.h(0,y,t); go(treading(t,0,y,h,34,look=(-6,0,14),k=.85,sink=-.05),f); scared(f,.5,.3,blink(t,1.0)); eyes(f,0,0); facelight(f,.6,y); arrow_at(ar,f,(0,y+.42+.04*sin(t*5),h+.24),(0,1,0),.62*ss((t-1.3)/.25)); camera(f,(2.75-.3*k,y-.45,.78),(0,y+.40,.14),30,-4+6*k,1.4,5)
+elif SHOT=='J':      # from below
     fix=deep(9,(.010,.150,.190),0.0,-3.6,F); after=fix; R=random.Random(4); m=flat('mote',(.55,.70,.66),.9,em=.35,emc=(.35,.6,.6)); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=1); d_=bpy.context.object; d_.hide_render=True; d_.data.materials.append(m)
     for i in range(260):
         o=bpy.data.objects.new('mo',d_.data); s.collection.objects.link(o); q=R.uniform(.004,.012); o.scale=(q,q*3,q); p=[R.uniform(-3,3),R.uniform(-9,4),R.uniform(-3.2,-.05)]
@@ -61,7 +64,7 @@ elif SHOT in 'JP':      # from below
     bubbles([(R.uniform(-.3,T),(R.uniform(-.4,.4),R.uniform(-.7,.7),-.2),1,.35,(0,.5,-.3),.1) for _ in range(120 if SHOT=='J' else 50)],F); ar=farrow(RC(.9),.95) if SHOT=='P' else None
     def frame(t,f):
         k=t/T
-        if SHOT=='J': go(freestyle(t,0,.25*t,-.02,0,.5,58,k=.55,deep_=.10),f); scared(f,.8,.3); camera(f,(1.5-.4*k,-1.3,-1.9),(0,.15,-.35),23,-8+7*k,1.6,8)
+        if SHOT=='J': go(freestyle(t,0,.25*t,-.02,0,.5,58,k=.55,deep_=.34),f); scared(f,.8,.3); camera(f,(1.5-.4*k,-1.3,-1.9),(0,.15,-.35),23,-8+7*k,1.6,8)
         else: go(treading(t,0,.35*t-.4,0,0,k=.75),f); expr(f); camera(f,(3.7-.4*k,-.2+.35*t,-1.5),(0,.12+.35*t,-.75),25,-5+7*k,1.3,9); arrow_at(ar,f,(0,-.02+.35*t+.06*sin(t*5),-.75),(0,1,0),.95*ss((t-1.3)/.25))
 elif SHOT in 'LMNO':   # see-through sea: the sandbar and its gap
     day_(-34,4.4,1.1,46); beach(road=False,hills=False,veg=False); bpy.data.objects['sside'].hide_render=True; props(); W_=Surf(5,alpha=.12); W_.tint=.55; barbed(5); per=lambda t,f:W_.mv(t); gone_=gone
