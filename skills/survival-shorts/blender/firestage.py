@@ -18,18 +18,18 @@ def flamemesh(k=2.1,dim=1.0):
             for j in range(na): an=2*pi*j/na; w_=1+.30*noise.noise((cos(an)*1.2,sin(an)*1.2,u*3+q*7)); v_.append((ox+r*w_*cos(an),oy+r*w_*sin(an),u))
         o=mesh('flm_',v_,[(i*na+j,i*na+(j+1)%na,(i+1)*na+(j+1)%na,(i+1)*na+j) for i in range(nr-1) for j in range(na)],m,None,True); o.hide_render=True; L_.append(o.data)
     _fl[K_]=L_; return L_
-def blaze(F,area,n=40,h=(.6,1.5),seed=1,lean_=(0,0),k=2.1,par=None,on=None,dim=1.0,zf=None):   # area=(x0,x1,y0,y1,z). on(t)->0..1 how strong
+def blaze(F,area,n=40,h=(.6,1.5),seed=1,lean_=(0,0),k=2.1,par=None,on=None,dim=1.0,zf=None,xmax=None):   # xmax: a wall no flame may reach through. area=(x0,x1,y0,y1,z). on(t)->0..1 how strong
     R=random.Random(seed); S_=flamemesh(k,dim); x0,x1,y0,y1,z0=area
     for i in range(n):
         o=bpy.data.objects.new('fl',S_[i%5]); s.collection.objects.link(o); o.parent=par; o.visible_shadow=False; o.visible_diffuse=False; x,y=R.uniform(x0,x1),R.uniform(y0,y1); H_=h[0]+(h[1]-h[0])*R.random()**1.4; lf=R.uniform(.42,.75); u0=R.random(); ph=R.uniform(0,6.28); z_=z0+(zf(x,y) if zf else 0)
         for f in range(-1,F+2):
-            t=f/FPS; c=u0+t/lf; u=c%1; N=int(c); q=(on(t) if on else 1)*min(1,u*4)*min(1,(1-u)*2.2)**.7; jx=.10*sin(N*2.3+ph); o.location=(x+jx+lean_[0]*u*.4,y+.10*cos(N*3.1+ph)+lean_[1]*u*.4,z_+H_*.42*u); o.rotation_euler=(rad(-34*lean_[1])+.14*sin(t*7+ph),rad(34*lean_[0])+.14*cos(t*6+ph),ph+N*1.7); w_=H_*(.80-.30*u); o.scale=(w_*q+1e-4,w_*q+1e-4,H_*(.55+.75*u)*q+1e-4); key(o,f,'location','rotation_euler','scale')
+            t=f/FPS; c=u0+t/lf; u=c%1; N=int(c); q=(on(t) if on else 1)*min(1,u*4)*min(1,(1-u)*2.2)**.7; jx=.10*sin(N*2.3+ph); o.location=(x+jx+lean_[0]*u*.4,y+.10*cos(N*3.1+ph)+lean_[1]*u*.4,z_+H_*.42*u); o.rotation_euler=(rad(-34*lean_[1])+.14*sin(t*7+ph),rad(34*lean_[0])+.14*cos(t*6+ph),ph+N*1.7); w_=H_*(.80-.30*u); o.location.x=min(o.location.x,xmax-.45*w_*q-.16*H_*(.55+.75*u)*q) if xmax is not None else o.location.x; o.scale=(w_*q+1e-4,w_*q+1e-4,H_*(.55+.75*u)*q+1e-4); key(o,f,'location','rotation_euler','scale')
         linear(o)
-def rollover(F,area,z,n=26,seed=3,d=(1,0),L_=(.7,1.5),on=None,k=1.9):   # flames running along the underside of a ceiling
+def rollover(F,area,z,n=26,seed=3,d=(1,0),L_=(.7,1.5),on=None,k=1.9,xmax=None):   # flames running along the underside of a ceiling
     R=random.Random(seed); S_=flamemesh(k,.9); x0,x1,y0,y1=area; a=math.atan2(d[1],d[0])
     for i in range(n):
         o=bpy.data.objects.new('flr',S_[i%5]); s.collection.objects.link(o); o.visible_shadow=False; o.visible_diffuse=False; lf=R.uniform(.6,1.0); u0=R.random(); H_=R.uniform(*L_); x,y=R.uniform(x0,x1),R.uniform(y0,y1); ph=R.uniform(0,6)
-        for f in range(-1,F+2): t=f/FPS; u=(u0+t/lf)%1; q=(on(t) if on else 1)*min(1,u*4)*min(1,(1-u)*2.5); o.location=(x+d[0]*u*.9,y+d[1]*u*.9,z-.16-.05*sin(t*5+ph)); o.rotation_euler=(0,rad(86+8*sin(t*4+ph)),a); o.scale=(H_*.50*q+1e-4,H_*1.0*q+1e-4,H_*(.6+.7*u)*q+1e-4); key(o,f,'location','rotation_euler','scale')
+        for f in range(-1,F+2): t=f/FPS; u=(u0+t/lf)%1; q=(on(t) if on else 1)*min(1,u*4)*min(1,(1-u)*2.5); o.location=(x+d[0]*u*.9,y+d[1]*u*.9,z-.16-.05*sin(t*5+ph)); o.rotation_euler=(0,rad(86+8*sin(t*4+ph)),a); o.location.x=min(o.location.x,xmax-H_*1.15*(.6+.7*u)*q) if xmax is not None else o.location.x; o.scale=(H_*.50*q+1e-4,H_*1.0*q+1e-4,H_*(.6+.7*u)*q+1e-4); key(o,f,'location','rotation_euler','scale')
         linear(o)
 def flicker(p,e,size,rot,F,seed=0,col=(1,.40,.10),amp=.38,on=None,kind='AREA',sy=None):   # the light a fire throws
     o=lamp(p,e,size,rot,col,sy=sy,kind=kind)

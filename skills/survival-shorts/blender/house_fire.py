@@ -29,8 +29,8 @@ def palm(P,sd,k,d,med,curl=.10):   # the hand laid along d, thumb side toward me
 def rg3(m,p): return tuple(m.inverted()@V(p))
 def moon(e=60): lamp((5.2,-.3,2.2),e,1.4,(0,72,0),(.45,.62,1)); lamp((2.2,-2.2,2.3),e*.16,1.6,(48,0,0),(.45,.60,1))
 def hallfire(F,k=1.0,on=None,front=-.5,y1=1.5,x0=-3.0,x1=-.22,n=58,big=1.0,sm=True):
-    blaze(F,(x0,x1,front+.12,y1,0),int(n*k*1.35),(.7*big,2.0*big),1,on=on); rollover(F,(x0,x1-1.5,front+.1,y1),HC,22,3,(1,0),(.7,1.2),on=on); flicker((-1.4,.4,1.2),330*k,.9,(0,0,0),F,1,kind='POINT',on=on); flicker((-1.2,-1.9,1.3),70*k,1.4,(90,0,0),F,4,on=on)
-    if sm: smokelayer(F,(x0,-.12,front,y1),lambda t:1.95,HC,26,8,(.22,.42),(.9,0),smokemesh((.05,.035,.03),.55,.05))
+    blaze(F,(x0,x1,front+.12,y1,0),int(n*k*1.35),(.7*big,2.0*big),1,on=on,xmax=-.10); rollover(F,(x0,x1-1.5,front+.1,y1),HC,22,3,(1,0),(.7,1.2),on=on,xmax=-.10); flicker((-1.4,.4,1.2),330*k,.9,(0,0,0),F,1,kind='POINT',on=on); flicker((-1.2,-1.9,1.3),70*k,1.4,(90,0,0),F,4,on=on)
+    if sm: smokelayer(F,(x0,-.42,front,y1),lambda t:1.95,HC,26,8,(.22,.42),(.9,0),smokemesh((.05,.035,.03),.55,.05))
 def under(F,k=1.0): # the light under the door
     flicker((.10,0,.03),16*k,.10,(0,-90,0),F,6,sy=.8)
 def cross(p,l=1.0,mat=None,rx=90): e=empty('x'); e.location=p; e.rotation_euler=(rad(rx),0,0); [box((0,0,0),(l*.17,l,.10*l),mat,e,.02).__setattr__('rotation_euler',(0,0,rad(a))) for a in(45,-45)]; return e
@@ -157,7 +157,7 @@ elif SHOT in 'WX':     # the other way out
     R=random.Random(2); [box((9+R.uniform(0,14),q*5.0,-1.0),(5,4.2,5.5),flat('nb',(.010,.014,.028),.9)) for q in range(-4,5)]; gw=[box((3.90,a_,b_),(.05,c_,d_),GC(1.5),None,.01) for a_,b_,c_,d_ in((-.10,.76,1.44,.07),(-.10,2.09,1.44,.07),(-.80,1.42,.07,1.36),(.60,1.42,.07,1.36))] if SHOT=='X' else []
     def frame(t,f):
         k=t/T
-        if SHOT=='W': q=ss((t-.45)/.45); go(crawl(t,1.05+.45*ss((t-1.0)/.8),-.35,-90+190*q,.8*(t>1.0),low=.5,look=(-34,0,0)),f); scared(f,.6,.25,blink(t,.6)); eyes(f,.3*(q<.9),.1); camera(f,(3.0-.25*k,-1.05,.80),(1.15,-.30,.62),27,4-6*k,1.2,5)
+        if SHOT=='W': q=ss((t-.45)/.45); go(crawl(max(0,t-1.0),1.05+.45*ss((t-1.0)/.8),-.35,-90+190*q,.8,low=.5,look=(-34,0,0)),f); scared(f,.6,.25,blink(t,.6)); eyes(f,.3*(q<.9),.1); camera(f,(3.0-.25*k,-1.05,.80),(1.15,-.30,.62),27,4-6*k,1.2,5)
         else: gone(f); q=ss((t-.10)/.15); [(setattr(o,'scale',(max(1e-3,q),)*3),key(o,f,'scale')) for o in gw]; camera(f,(1.15+.75*k,-.35+.1*k,1.20),(4.0,-.10,1.40),25,-3+4*k,1.4,8)
 elif SHOT=='Y':        # a long way down
     nightworld((.015,.025,.055)); lawn(); e_,O=fronthouse(F,((0,0,lambda t:1),(0,1,lambda t:1))); lamp((2.7,-3.4,4.0),70,1.0,(0,0,0),(.55,.68,1)); lamp((6,-9,11),2200,4,(40,0,32),(.50,.66,1)); s.view_settings.exposure=.35; [ball((x,-.8,.35),.55,rough('bush',(.010,.028,.010),(.03,.065,.02),6,.95,1),None,(1.2,.8,.85)) for x in(1.9,3.9)]
@@ -165,8 +165,8 @@ elif SHOT=='Y':        # a long way down
 elif SHOT=='Z':        # calling
     nightworld((.02,.03,.06)); H=house(hall=False,front=-1.7); H.bed.location=(1.2,.95,0); lamp((4.6,-.6,1.9),70,1.0,(0,75,0),(.50,.68,1)); flicker((.6,-.9,.6),40,.8,(95,0,-60),F,3); lamp((2.2,-1.6,1.6),9,.8,(75,0,-15),(.8,.85,1)); smokelayer(F,(.12,3.9,-1.6,1.6),lambda t:1.75,HC,80,2,(.3,.5),(.25,0),smokemesh((.045,.043,.046),.8)); ph=phone(); gl=lamp((2.86,-.50,1.42),1.2,.05,(0,0,0),(.6,.8,1),kind='POINT')
     def frame(t,f):
-        k=t/T; P,m=st_(t,3.0,-.35,-52,ra=None,la=None,tor=(8,0,0),look=(4,0,-8),dz=.12); hh=m@P.get('head'); hp=hh.to_translation(); rt=m.to_quaternion()@V((-1,0,0)); fw=m.to_quaternion()@V((0,-1,0)); ear=hp+rt*.095+V((0,0,.020))+fw*.045; pr=ear+rt*.045-V((0,0,.055))+fw*.02
-        P,m=st_(t,3.0,-.35,-52,ra=tuple(pr),tor=(8,0,0),look=(4,0,-8),dz=.12,curl=.55,el=[(.5,.1,.7),(-.75,-.35,TOP-.55)]); go((P,m),f); ph.location=ear-V((0,0,.03))+fw*.03; ph.rotation_quaternion=((M.Rotation(rad(-52),4,'Z')@M.Rotation(rad(-90),4,'Z')@M.Rotation(rad(22),4,'Y')).to_quaternion()); key(ph,f,'location','rotation_quaternion'); talk=.18+.22*abs(sin(t*9)); scared(f,.7,talk,blink(t,.7)); eyes(f,.2*sin(t*3),0); camera(f,(2.15+.10*k,-1.05,1.45),(2.92,-.42,1.45),36,-4+6*k,1.6,3.5)
+        k=t/T; P,m=st_(t,3.0,-.35,-52,ra=None,la=None,tor=(8,0,0),look=(4,0,-8),dz=.12); hh=m@P.get('head'); hp=hh.to_translation(); rt=m.to_quaternion()@V((-1,0,0)); fw=m.to_quaternion()@V((0,-1,0)); ear=hp+rt*.095+V((0,0,.020))+fw*.045; pr=ear+rt*.058-V((0,0,.135))-fw*.005
+        P,m=st_(t,3.0,-.35,-52,ra=tuple(pr),tor=(8,0,0),look=(4,0,-8),dz=.12,curl=.55,el=[(.5,.1,.7),(-.75,-.35,TOP-.55)]); palm(P,'r',-1,V((.10,-.22,1)),V((0,1,.2)),.45); go((P,m),f); ph.location=ear-V((0,0,.03))+fw*.03; ph.rotation_quaternion=((M.Rotation(rad(-52),4,'Z')@M.Rotation(rad(-90),4,'Z')@M.Rotation(rad(22),4,'Y')).to_quaternion()); key(ph,f,'location','rotation_quaternion'); talk=.18+.22*abs(sin(t*9)); scared(f,.7,talk,blink(t,.7)); eyes(f,.2*sin(t*3),0); camera(f,(2.15+.10*k,-1.05,1.45),(2.92,-.42,1.45),36,-4+6*k,1.6,3.5)
 elif SHOT=='a':        # a light in the window
     nightworld((.012,.020,.045)); lawn(); s.view_settings.exposure=.25; lamp((7,-12,11),800,4,(44,0,30),(.45,.60,1)); e_,O=fronthouse(F,((0,0,lambda t:1),(0,1,lambda t:1),(1,1,lambda t:.9))); O[2,1].hide_render=True; [setattr(o,'hide_render',True) for o in e_.children if o.type=='MESH' and abs(o.location.x-2.9)<.01 and abs(o.location.z-4.25)<.01]; box((2.9,-.004,4.25),(1.12,.02,1.42),flat('dkr',(.05,.030,.020),.9)); tr=torch_(); lamp((2.6,-1.0,5.0),16,.4,(60,0,20),(1,.75,.5)); fl_=[lamp((-8,-14,1.8),1,1.5,(80,0,-40),(1,.05,.03)),lamp((-6,-14,1.8),1,1.5,(80,0,-30),(.15,.30,1))]; smokejet(F,(2.9,-.08,4.85),(0,-.3,1),16,1.8,(.10,.8),1.0,.2,5,.4,w=(.45,0,0),mats=smokemesh((.05,.045,.045),.6))
     def frame(t,f):
@@ -178,7 +178,7 @@ elif SHOT in 'bc':     # if it is cool
     def frame(t,f):
         k=t/T
         if SHOT=='b': a=62*ss((t-.75)/1.5); swing(H.door,f,180+a); hx,hy=.89*0+.825*sin(rad(a)),.445-.825*cos(rad(a)); kp=(hx+.10*cos(rad(a)),hy+.10*sin(rad(a))-.0,1.0); go(st_(t,.95+.28*k,-.55,-78,ra=(kp[0]+.05,kp[1]-.03,1.02),tor=(16,0,8),look=(4,0,-6),dz=.40,curl=.6),f); expr(f,mouth_open=.10,eyebrows_left_inner_up=.5,eyebrows_right_inner_up=.5,eye_left_closure=blink(t,.5),eye_right_closure=blink(t,.5)); eyes(f,.0,0); camera(f,(1.75-.15*k,-1.35,1.45),(.25,-.05,1.02),27,-3+4*k,.9,5)
-        else: u=ss(t/1.1); x=.62-1.55*u; a=78*(1-ss((t-1.05)/.55)); swing(H.door,f,180+a); go(crawl(t,x,-.12,-90,1.1,low=.4,look=(-30,0,0)),f) if t<1.12 else go(crawl(t,x,-.12,-90,.0,low=.2,look=(-20,0,-40)),f); expr(f,mouth_open=.12); eyes(f,0,0); aim_arrow(g_,f,(-.92-.1*k,-.45,.95),(-1,0,0),1.0*ss((t-.35)/.2)); camera(f,(-.10-.25*k,-3.35+.15*k,1.25),(-.30,0,1.02),27,2-3*k,.9,8)
+        else: u=ss(t/1.1); x=.62-1.55*u; a=78*(1-ss((t-1.05)/.55)); swing(H.door,f,180+a); z_=ss((t-1.05)/.4); go(crawl(min(t,1.1)+.06*z_,x,-.12,-90,1.1,low=.4-.2*z_,look=(-30+10*z_,0,-40*z_)),f); expr(f,mouth_open=.12); eyes(f,0,0); aim_arrow(g_,f,(-1.0-.1*k,-.45,.95),(-1,0,0),.75*ss((t-.35)/.2)); camera(f,(-.10-.60*k,-3.35+.15*k,1.25),(-.30-.35*k,0,1.02),27,2-3*k,.9,8)
 elif SHOT=='e':        # tonight
     nightworld((.02,.03,.06)); H=house(char=0,front=-1.7,wallc=((.24,.30,.36),(.29,.36,.43))); H.bed.location=(2.95,.55,0); lamp((-1.2,.0,2.2),46,1.0,(0,0,0),(1,.80,.58)); lamp((2.0,.9,1.1),20,.25,(0,0,0),(1,.74,.45),kind='POINT'); moon(36); lamp((1.4,-1.5,1.9),16,1.0,(60,0,25),(1,.86,.72))
     def frame(t,f): k=t/T; a=70*(1-.92*ss((t-.55)/1.35)); swing(H.door,f,180+a); r_=rad(a); kx,ky=.825*sin(r_),.445-.825*cos(r_); go(st_(t,kx+.62,ky-.10,-84,ra=(kx+.10,ky,1.02),tor=(6,0,6),look=(6,0,-4),curl=.6),f); expr(f,mouth_corner_puller=.45,eye_left_closure=blink(t,.6,1.7),eye_right_closure=blink(t,.6,1.7)); eyes(f,0,-.1); camera(f,(2.25-.25*k,-1.50+.1*k,1.50),(.42,-.02,1.16),28,-3+4*k,.7,5)
