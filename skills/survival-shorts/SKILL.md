@@ -49,3 +49,4 @@ One impossible situation, one choice the viewer makes in the first seconds, the 
 | tsunami | The sea just vanished: drive, or run? | On foot, uphill: 100 feet up, 2 miles in, or third floor. Then stay; the next wave can be bigger |
 | avalanche | An avalanche is behind you: run down, or sideways? | Sideways off the slab. Caught: swim, then an air pocket before it sets. Friends find you, not helicopters |
 | house-fire | Fire behind your bedroom door: open it, or not? | Back of the hand first. Hot: leave it shut, seal the gap, window. And sleep with the door closed |
+| rip-current | A rip current drags you out: swim harder, or turn sideways? | Float, swim along the beach, then in with the waves. And the calm dark gap is the danger, not the safe spot |
