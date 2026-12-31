@@ -12,6 +12,10 @@ RC=lambda e=.62:glow('redf',(.95,.02,.01),e); GC=lambda e=.5:glow('grn',(.03,.70
 def farrow(mat,l=1.0):
     bpy.ops.mesh.primitive_cylinder_add(radius=.075*l,depth=l*.62,location=(0,0,l*.31),vertices=28); a=bpy.context.object; bpy.ops.mesh.primitive_cone_add(radius1=.20*l,depth=l*.40,location=(0,0,l*.80),vertices=36); b=bpy.context.object; a.select_set(True); b.select_set(True); bpy.context.view_layer.objects.active=b; bpy.ops.object.join(); b.data.materials.clear(); b.data.materials.append(mat); bpy.ops.object.shade_smooth_by_angle(); s.cursor.location=(0,0,0); bpy.ops.object.origin_set(type='ORIGIN_CURSOR'); b.rotation_mode='QUATERNION'; b.visible_shadow=False; return b
 def go(Pm,f,on=None): put(Pm[0],f,Pm[1]); on=on or (ON if rig==hero else None); (on(Pm[0],Pm[1],f) if on else None)
+def blend(A,B,w):   # ease one pose into another, bone by bone
+    P=type(A[0])()
+    for n in bones.keys(): A[0].get(n); B[0].get(n); P.set(n,P.par(n)@A[0].b[n].lerp(B[0].b[n],w))
+    return P,A[1].lerp(B[1],w)
 gone=lambda f:(go((stand(0)[0],M.Translation((0,0,-300))),f),expr(f))
 def dash(t,x,y,h=0,v=1.9,lean=16,k=1,ph0=0,z=None): return run(t,x,y,(hz(x,y) if z is None else z)+.0,h,v,lean,k,ph0)
 def bst(t,*a,z=None,**kw): P,m=stand(t,*a,**kw); return P,M.Translation((0,0,(hz(kw.get('x',0),kw.get('y',0)) if z is None else z)))@m
@@ -252,13 +256,12 @@ elif SHOT=='f':        # light
     def frame(t,f):
         k=t/T; q=ss((t-TE)/.22)
         for o,i in FRB: a=i*2.4; r=.5*(i/16)**.5; o.location=((r+1.5*q)*cos(a),(r+1.5*q)*sin(a),.98+.6*q); o.scale=(.26*(1-.55*q),)*3; key(o,f,'location','scale')
-        h=ss((t-.30)/.35); P=body((0,0,0),(46,0,0),(22,0,0),(.34,-.22,.70),(-.10,-.62-.16*h,.96-.42*h),(.22,.35,ANK+.1),(-.22,.30,ANK+.1),curl=.18,kn=[(.4,-2.5,.6),(-.4,-2.5,.6)]); go((P,M.Translation((.05,.62,.72))),f); expr(f,mouth_open=.35,mouth_corner_puller=.6,eyebrows_left_up=.7,eyebrows_right_up=.7); eyes(f,0,-.5); sh.location=(.55,-.15+.3*(1-q),1.35-.35*(1-q)); sh.rotation_quaternion=Q((1,0,0),rad(28)); key(sh,f,'location','rotation_quaternion'); camera(f,(.04,.0,-.35),(.03,.07,1.5),21,-8+14*k,1.6,5)
+        h=ss((t-.30)/.35); P=body((0,0,0),(46,0,0),(22,0,0),(.34,-.22,.70),(-.10,-.62-.16*h,.96-.42*h),(.22,.35,ANK+.1),(-.22,.30,ANK+.1),curl=.18,kn=[(.4,-2.5,.6),(-.4,-2.5,.6)]); m=M.Translation((.05,.62,.72)); go((P,m),f); h_=(m@P.get('hand_l')); h_=h_.to_translation()+h_.to_quaternion()@V((0,.08,0)); expr(f,mouth_open=.35,mouth_corner_puller=.6,eyebrows_left_up=.7,eyebrows_right_up=.7); eyes(f,0,-.5); sh.rotation_quaternion=V((0,0,-1)).rotation_difference(V((.12,-.85,.35))); sh.location=h_-sh.rotation_quaternion@V((0,0,.20)); key(sh,f,'location','rotation_quaternion'); camera(f,(.04,.0,-.35),(.03,.07,1.5),21,-8+14*k,1.6,5)
 elif SHOT=='j':        # when the snow moves
     alps((54,0,66)); slope(near=(0,0)); flanks(34,13,60,(-40,70)); peaks(down=False); wall(F,lambda t:31-15.5*t,18,46,210,1,chunks=110,mist=22); C1=[Crack(zig((0,3.0),(14,4.6),44,.14,1),.15,22,.13,seed=1,up=.05),Crack(zig((0,3.0),(-14,4.2),44,.14,2),.15,22,.13,seed=2,up=.05)]; per=lambda t,f:[c.set(t) for c in C1]
     def frame(t,f):
         k=t/T; q=ss((t-.35)/.3)*(1-ss((t-1.45)/.2)); y=.2-5.4*max(0,t-1.55)
-        if t<1.55: go(bst(t,.05+.05*q,la=(.36,-.18,1.0+.1*q),ra=(-.36,-.18,1.0+.1*q),look=(-6*q,0,66*q),tor=(6,0,30*q),x=.1,y=.2),f)
-        else: go(dash(t,.1,y,3,2.05,20*ss((t-1.55)/.2)),f)
+        w_=ss((t-1.38)/.32); a=(bst(t,.05+.05*q,la=(.36,-.18,1.0+.1*q),ra=(-.36,-.18,1.0+.1*q),look=(-6*q,0,66*q),tor=(6,0,30*q),x=.1,y=.2) if w_<1 else None); b=(dash(t,.1,y,3,2.05,20*ss((t-1.45)/.3)) if w_>0 else None); go(blend(a,b,w_) if a and b else a or b,f)
         scared(f,.4+.6*q if t<1.5 else 1,.25+.5*ss((t-.5)/.3),blink(t,.25)); eyes(f,.15*q,0); camera(f,(.75-.25*k,y-2.0+.15*k,hz(0,y-2.0)+1.0),(0,y+4,hz(0,y+4)+1.45),20,4-6*k,1.6+1.8*k,5)
 s.cycles.transparent_max_bounces=10
 for f in range(-1,F+2): frame(f/FPS,f)
