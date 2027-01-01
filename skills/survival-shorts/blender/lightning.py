@@ -174,4 +174,4 @@ elif SHOT in 'gh': # here it comes: crouch, or run?
         else: q=ss((t-.62)/.3); d=.30*ss(t/.35)*(1-q); go(stand(t,.03+d,la=(.30,-.24,1.18),ra=(-.30,-.24,1.14),look=(-8,0,-6),tor=(4+14*d/.3,0,-10*q)),f); scared(f,.98,.5+.15*sin(t*7),blink(t,.5)); eyes(f,-.05,.12); L_.set(.35+.63*k); up.set(t,f); camera(f,(-.15+.1*k,-2.05+.25*k,1.18),(0,.1,1.72-.10*(d/.3)),25,-4+6*k,1.4,6)
 s.cycles.transparent_max_bounces=32
 for f in range(-1,F+2): frame(f/FPS,f)
-after(); render(F,per)
+after(); render(F,(lambda t,f:(per(t,f),frame(t,f))) if SHOT in 'DEKLQSUYZgh' else per)   # threads and arcs are bare meshes, not keyed: redraw them for every rendered frame

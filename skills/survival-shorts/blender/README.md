@@ -74,7 +74,7 @@ $PY tornado.py A all $WORK/fr_to 540 8 4   # shots A..Z, a..d
 ../../../kit/.venv/bin/python finish_ep.py elevator $WORK/font fr_el
 ```
 
-- `shaft.py`: `cabin()` (modern or 1940s), `shaft()`, `Cable` (any curve, twisted steel), `stand()`, `floaty()`, `lying()`, `twin()`, `tower()`, `city()`, fog.
+- `shaft.py`: `cabin()` (modern or 1940s), `shaft()`, `Cable` (any curve, twisted steel; `set()` changes the bare mesh and is not keyed, so every shot that moves one must redraw it in `per`, or the last shape shows from frame 1), `stand()`, `floaty()`, `lying()`, `twin()`, `tower()`, `city()`, fog.
 - `carstage.py`: `car(colour)` with a working window and full interior, `sit()`, `tank()` (river outside a dry cabin), `inner()` (water rising inside), `deep()` (underwater world), `shatter()`, `hold()` (tool in the fist), `guest()` and `who()` (more people in one shot), `swim()`.
 - `orbit.py`: `space()` light, `stars()`, `earth()` with weather and a blue edge, `station()` with an airlock, `suit()` (turns a posed person into an astronaut), `stick()` (a prop follows one bone), `chamber()` (1960s vacuum chamber), `puffs()`, `halo()`.
 - `icestage.py`: `lake()` with a broken hole, `pool()`, `slabs()`, `cracks()` that run, `shoreline()`, `steps()`, `under()` (beneath the ice), `winterwear()`, `breath()`, `frost()`, `cold()`.

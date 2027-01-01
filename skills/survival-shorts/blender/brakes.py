@@ -171,4 +171,4 @@ elif SHOT=='j':    # yank, or shift?
     def frame(t,f): k=t/T; W=drive(C,R_,f,84+V0*t,-2); K.hand(f,4); K.gear(f,0,8); go(drv(t,ra=(.10+.01*sin(t*13),-.28+.07*sin(t*5),.95),look=(4,0,-14),tor=(6,0,-6),el=GRIP['el'],curl=.35),f); fright(t,f,.98,.95); aim_arrow(yl[0],f,(-.02,-.22,.93-.02*abs(sin(t*7))),(0,0,-1),.95*ss((t-.04)/.18)); aim_arrow(yl[1],f,(-.02,-.43,1.0-.02*abs(sin(t*7))),(0,0,-1),.95*ss((t-.60)/.18)); ccam(f,W,(-.64+.05*k,-.60+.03*k,1.20),(.08,-.24,.86),18,-4+6*k,1.5,4)
 s.cycles.transparent_max_bounces=32
 for f in range(-1,F+2): frame(f/FPS,f)
-after(); render(F,per)
+after(); render(F,(lambda t,f:(per(t,f),frame(t,f))) if SHOT in 'a' else per)   # threads and arcs are bare meshes, not keyed: redraw them for every rendered frame
