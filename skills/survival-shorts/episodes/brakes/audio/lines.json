@@ -1,0 +1,86 @@
+[
+ {
+  "i": 0,
+  "text": "Your brakes just died on a mountain road. Yank the handbrake, or shift down?",
+  "start": 0.0,
+  "dur": 4.536
+ },
+ {
+  "i": 1,
+  "text": "You push the pedal. It sinks to the floor. And the road only goes down.",
+  "start": 4.776,
+  "dur": 4.223
+ },
+ {
+  "i": 2,
+  "text": "Every second, you're going faster. And here comes a curve.",
+  "start": 9.119,
+  "dur": 3.384
+ },
+ {
+  "i": 3,
+  "text": "Yank the handbrake, and the back wheels can lock. Now you're sliding sideways.",
+  "start": 12.622,
+  "dur": 4.56
+ },
+ {
+  "i": 4,
+  "text": "So what killed your brakes? Heat.",
+  "start": 17.303,
+  "dur": 1.775
+ },
+ {
+  "i": 5,
+  "text": "Ride them down a long hill, and the fluid inside can boil.",
+  "start": 19.198,
+  "dur": 3.515
+ },
+ {
+  "i": 6,
+  "text": "That makes bubbles. And bubbles squash. So your foot pushes, and nothing happens.",
+  "start": 22.833,
+  "dur": 4.525
+ },
+ {
+  "i": 7,
+  "text": "So shift down, one gear at a time. Now the engine is holding the car back.",
+  "start": 27.477,
+  "dur": 4.677
+ },
+ {
+  "i": 8,
+  "text": "No antilock brakes? Pump the pedal too. That can bring some pressure back.",
+  "start": 32.274,
+  "dur": 4.207
+ },
+ {
+  "i": 9,
+  "text": "Then the handbrake, but slowly. Keep your thumb on the button. If the wheels slide, let go.",
+  "start": 36.601,
+  "dur": 5.025
+ },
+ {
+  "i": 10,
+  "text": "And don't turn the key to lock. That locks the steering.",
+  "start": 41.746,
+  "dur": 3.093
+ },
+ {
+  "i": 11,
+  "text": "See that gravel ramp? It's for runaway trucks. The wheels sink in, and the stones drag them to a stop.",
+  "start": 44.959,
+  "dur": 6.04
+ },
+ {
+  "i": 12,
+  "text": "Next time, shift down before the hill. Then your brakes stay cool.",
+  "start": 51.12,
+  "dur": 3.551
+ },
+ {
+  "i": 13,
+  "text": "So, the pedal is gone. Yank, or shift?",
+  "start": 54.791,
+  "dur": 2.6
+ }
+]

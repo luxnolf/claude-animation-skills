@@ -50,3 +50,5 @@ One impossible situation, one choice the viewer makes in the first seconds, the 
 | avalanche | An avalanche is behind you: run down, or sideways? | Sideways off the slab. Caught: swim, then an air pocket before it sets. Friends find you, not helicopters |
 | house-fire | Fire behind your bedroom door: open it, or not? | Back of the hand first. Hot: leave it shut, seal the gap, window. And sleep with the door closed |
 | rip-current | A rip current drags you out: swim harder, or turn sideways? | Float, swim along the beach, then in with the waves. And the calm dark gap is the danger, not the safe spot |
+| lightning | Hair standing up in a storm: crouch, or run? | Run, to a real building or a hard-topped car. The crouch was dropped in 2008. Better: go in at the first thunder |
+| brakes | Brakes dead on a mountain road: yank the handbrake, or shift down? | Shift down one gear at a time, then the handbrake slowly with the button held. And shift down before the hill |

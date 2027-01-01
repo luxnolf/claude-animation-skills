@@ -41,7 +41,7 @@ class Bolts:   # ragged threads of light between two moving points; fn(t) -> (a,
         for i,(k,fn) in enumerate(zip(B_.c,B_.fn)):
             ab=fn(t)
             if ab is None: k.set([(0,0,-60),(0,0,-60.01)]); continue
-            R=np.random.default_rng(int(f//2)*97+i*13+B_.sd); P=np.array(ab,float); 
+            R=np.random.default_rng(max(0,int(f//2))*97+i*13+B_.sd); P=np.array(ab,float); 
             if len(P)==2:
                 u=np.linspace(0,1,B_.n)[:,None]; L=np.linalg.norm(P[1]-P[0]); w_=np.cumsum(R.normal(size=(B_.n,3)),0); w_-=u*w_[-1]; P=P[0]+(P[1]-P[0])*u+w_*B_.j*L*.55*np.sin(pi*u)**.5
             else: P=P+R.normal(size=P.shape)*B_.j*.12
@@ -57,7 +57,7 @@ class Current:   # power running along a path: a trembling glowing thread and ar
     def set(C_,t,f):
         g=ss((t-C_.t0)/.35)
         if g<.01 or t>C_.t1+.1: C_.th.set([(0,0,-60),(0,0,-60.01)]); return
-        u=np.linspace(0,C_.L*g,34); P=np.array([C_.at(x) for x in u]); R=np.random.default_rng(int(f//2)*31+3); C_.th.set(P+R.normal(size=P.shape)*.006)
+        u=np.linspace(0,C_.L*g,34); P=np.array([C_.at(x) for x in u]); R=np.random.default_rng(max(0,int(f//2))*31+3); C_.th.set(P+R.normal(size=P.shape)*.006)
 def volts(F,k=1,rmax=11,c=(0,0),ax=(1,1.55),r0=1.0,grow=None,per_=1.25,sp=1.1,z=.012,par=None):   # the live ground: bands of voltage, hot by the car, cooler farther out
     m=bpy.data.materials.new('volts'); m.use_nodes=True; t=m.node_tree; n=t.nodes; n.clear(); o=n.new('ShaderNodeOutputMaterial'); mp=n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1/ax[0],1/ax[1],0); t.links.new(objtex(t),mp.inputs[0]); ln=n.new('ShaderNodeVectorMath'); ln.operation='LENGTH'; t.links.new(mp.outputs[0],ln.inputs[0]); d=ln.outputs['Value']
     M_=lambda op,a,b=None,c_=None:(lambda q:([t.links.new(x,q.inputs[i]) if hasattr(x,'links') else setattr(q.inputs[i],'default_value',x) for i,x in enumerate((a,b,c_)) if x is not None],setattr(q,'operation',op),q.outputs[0])[-1])(n.new('ShaderNodeMath'))
