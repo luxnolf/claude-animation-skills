@@ -34,7 +34,7 @@ for at,n,c,u in cuts:
     hits.append([max(0,T0-.08),'whoosh',.3 if prev and prev!=b[0] else .16]); prev=b[0]
 hits.sort(); E_=B+'epl'; os.makedirs(E_+'/audio',exist_ok=True); json.dump({'wind':wind,'hits':[[float(h[0]),h[1],float(h[2])] for h in hits]},open(E_+'/cues.json','w')); sp.run(f"cp {EP}/audio/vo.wav {EP}/audio/lines.json {E_}/audio/",shell=True,check=1)
 o_=sp.run([sys.executable,R+'/engine/sound.py',E_,str(D_),B+'lmix.wav'],check=1,capture_output=True,text=True).stdout; print(len(hits),'sounds; quiet lines:',[l for l in o_.split('\n') if l.startswith('LOW')])
-x,_=sf.read(B+'lmix.wav'); x=x[:N_]; vo,_=sf.read(EP+'/audio/vo.wav'); k_=int(.12*SR); ev=np.sqrt(np.convolve(np.pad(vo,(0,max(0,N_-len(vo))))[:N_]**2,np.ones(k_)/k_,'same')); duck=1-.45*np.clip(ev/.03,0,1); x=x+(bed*duck if x.ndim==1 else (bed*duck)[:,None]); sf.write(B+'lbed.wav',bed*duck,SR); sf.write(B+'lmix2.wav',x/max(1,np.abs(x).max()/.95),SR)
+x,_=sf.read(B+'lmix.wav'); x=x[:N_]; vo,vr=sf.read(EP+'/audio/vo.wav'); vo=np.interp(np.arange(int(len(vo)*SR/vr))*vr/SR,np.arange(len(vo)),vo); k_=int(.12*SR); ev=np.sqrt(np.convolve(np.pad(vo,(0,max(0,N_-len(vo))))[:N_]**2,np.ones(k_)/k_,'same')); duck=1-.45*np.clip(ev/.03,0,1); x=x+(bed*duck if x.ndim==1 else (bed*duck)[:,None]); sf.write(B+'lbed.wav',bed*duck,SR); sf.write(B+'lmix2.wav',x/max(1,np.abs(x).max()/.95),SR)
 # ---------- words on screen
 cl=lambda w:re.sub(r"[^a-zåä0-9'-]",'',w.lower()); O=[]; i=0; seen=set()
 while i<len(W):
