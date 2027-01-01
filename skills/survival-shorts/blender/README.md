@@ -62,6 +62,7 @@ SKIN=young_lightskinned_male_diffuse3.png PLAIN=0 $PY human.py leo.blend male_ca
 GEN=female RACE=african SKIN=young_darkskinned_female_diffuse.png PLAIN=0 $PY human.py ava.blend male_casualsuit05 shoes05 short02
 GEN=female RACE=asian SKIN=young_lightskinned_female_diffuse.png PLAIN=0 $PY human.py lily.blend female_casualsuit01 shoes01 ponytail01
 GEN=female RACE=caucasian SKIN=young_lightskinned_female_diffuse3.png PLAIN=0 $PY human.py tess.blend male_casualsuit04 shoes05 ponytail01
+GEN=male RACE=african SKIN=young_darkskinned_male_diffuse.png PLAIN=0 $PY human.py theo.blend male_casualsuit04 shoes01 short04
 GEN=male RACE=asian SKIN=young_lightskinned_male_diffuse2.png PLAIN=0 $PY human.py bro1.blend male_casualsuit04 shoes05 short01
 GEN=male RACE=asian SKIN=young_lightskinned_male_diffuse2.png PLAIN=0 $PY human.py bro2.blend male_casualsuit05 shoes02 short04
 GEN=male RACE=caucasian SKIN=middleage_lightskinned_male_diffuse.png PLAIN=0 $PY human.py omar.blend male_casualsuit03 shoes06 short04
@@ -86,6 +87,7 @@ $PY tornado.py A all $WORK/fr_to 540 8 4   # shots A..Z, a..d
 - `firestage.py`: `blaze()` flames, `rollover()` along a ceiling, `flicker()` light, `embers()`, `smokelayer()`, `smokejet()`, `house()` (two rooms cut open, door between them), `bed()`, `fronthouse()` from the street, `towel()`, `phone()`. Overlapping boxes of the same depth leave black dots: vary the depth a little.
 - `boltstage.py`: `thunder()` sky, `skybolt()` and `Leader` (a strike that grows down in steps), `zig()`, `pulse()` flash, `hairup()`, `dome()` (bare granite), `oak()`, `turf()`, `rainfall()`.
 - `mountstage.py`: `Path` (a road along a cliff), `drive()` moves the car on it, `drv()` seated driver, `Controls` (handbrake, gear stick, pedals), `Hydra` (a see-through brake line with bubbles), `wsmoke()` from hot wheels, `lorry()`, `rampland()` with the gravel ramp, `ghost()` (see-through car).
+- `quakestage.py`: `room()` that jolts (`shake()`), `fall()` for things that drop and bounce, `bookcase()` with `tip()`, `table()`, `pendant()`, `tv()`, `vase()`, `shards()`, `grit()`, `puff()`, `stagger()`, `duck()`, `front()` (brick house) with `bricks()`, `adobe()` that collapses and leaves its door frame, `waist()` (call after `dress()` when trousers take the shirt's colour). Two surfaces in the same place turn black when the room is perfectly still: keep a tiny shake. Hide thrown things until they are let go. Shot K needs `$WORK/adobe_photo.jpg`: run shot M frame 40 with `PHOTO=1`.
 - Arrows: point them across the frame. One that points at the camera, or straight away from it, looks like a blob.
 - Children: always pick everyday clothes that cover them, and check the first still.
 - `human.py` takes `GEN=female` and `AGE=child`.

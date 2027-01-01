@@ -52,3 +52,4 @@ One impossible situation, one choice the viewer makes in the first seconds, the 
 | rip-current | A rip current drags you out: swim harder, or turn sideways? | Float, swim along the beach, then in with the waves. And the calm dark gap is the danger, not the safe spot |
 | lightning | Hair standing up in a storm: crouch, or run? | Run, to a real building or a hard-topped car. The crouch was dropped in 2008. Better: go in at the first thunder |
 | brakes | Brakes dead on a mountain road: yank the handbrake, or shift down? | Shift down one gear at a time, then the handbrake slowly with the button held. And shift down before the hill |
+| earthquake | The whole house is shaking: run to the doorway, or get under the table? | The table: drop, cover, hold on. The doorway advice is from an old photo of a mud brick house, and it stops nothing that flies |
