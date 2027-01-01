@@ -122,7 +122,7 @@ elif SHOT in 'UV':    # outside: it comes down right by the door
         if SHOT=='U': go(run(t,0,1.35-1.55*min(t,1.3),.13,0,2.0,14),f); fright(t,f,.9,.6,(0,.3*ss((t-.8)/.2))); camera(f,(.35-.2*k,-4.3+.3*k,1.05),(0,0,1.65),22,-3+5*k,2.2,9)
         else: q=ss((t-.15)/.3); go(blend(stagger(t,0,.05,0,1),stand(t,.18,la=(.20,-.22,1.60),ra=(-.16,-.25,1.58),look=(-10,0,0),tor=(-10,0,8),w=.22,x=0,y=.75,rz=0),q),f); scared(f,1,.9); [aim_arrow(o,f,(sx*.95,-1.0,3.0-.10*abs(sin(t*7))),(0,0,-1),ss((t-.75-.1*i)/.15)) for i,(o,sx) in enumerate(zip(A_,(-1,1)))]; camera(f,(-.45+.3*k,-6.4+.3*k,1.5),(0,0,2.15),24,3-5*k,2.8,10)
 elif SHOT in 'WX':    # down, before it throws you
-    H=room(F,lambda t:1.1,dw=None if SHOT=='X' else -1.25); table(H.e,1.35,.35); flutter(F,.006); ga=farrow(GRN(),.8); ga.parent=H.e; grit(F,[(.2*i,(R0.uniform(-.8,.8),.3,2.4),30,.4,(0,0,0),.3) for i in range(6)])
+    H=room(F,lambda t:1.1,dw=None if SHOT=='X' else -1.25); table(H.e,1.35,.35) if SHOT!='X' else table(H.e,1.5,1.15); flutter(F,.006); ga=farrow(GRN(),.8); ga.parent=H.e; grit(F,[(.2*i,(R0.uniform(-.8,.8),.3,2.4),30,.4,(0,0,0),.3) for i in range(6)])
     if SHOT=='X': [hurl(book(i,R0,H.e)[0],.05+.2*i,((-1)**i*1.75,R0.uniform(.7,1.4),1.5),(-(-1)**i*R0.uniform(1.4,2.6),-.9,1.4)) for i in range(8)]; X_=empty('no'); pop(ga,0,0)
     def frame(t,f):
         k=t/T
