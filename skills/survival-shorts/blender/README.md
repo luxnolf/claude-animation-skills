@@ -101,5 +101,14 @@ $PY tornado.py A all $WORK/fr_to 540 8 4   # shots A..Z, a..d
 2. `WORK=... PY=<python with bpy> bash render_long.sh <frames folder> [seconds] [width] [samples]` renders the missing frames, 24 a second. Run it again to continue after a stop.
 3. `WORK=... python finish_long.py <font folder> <frames folder> plan.json` adds captions, chapter titles, voice, music and effects. `--draft` fills gaps with the nearest frame.
 
-New scenes for the long video: `n_score.py`, `n_elev.py`, `n_car.py`, `n_sand.py`, `n_fall.py` (shared start in `n_pre.py`).
+### A new long video from any set of Shorts
+
+`episodes/which-way/` is the example. Write these, then run the steps:
+
+- `script.json` (voice: `voice.sh <episode>`), `shots.txt` (one row of scene codes per spoken line), `cams.json` (which letter means which Short's script), `long.json` (chapter names, numbers on screen, sounds of new scenes).
+- `python shotlist.py <episode>` -> `shots.json`; `python plan.py <episode>` -> `plan.json`.
+- `stills_long.sh <folder>` takes one test picture of every scene and camera. Look at all of them before the full render.
+- `render_long.sh` as above, then `WORK=... python finish_wide.py <episode> <font folder> <frames folder>`. Each cut brings the sounds its Short had at that moment.
+
+New scenes: `n_way.py` (compass, can, overhang, ice thickness). For four-instincts: `n_score.py`, `n_elev.py`, `n_car.py`, `n_sand.py`, `n_fall.py` (shared start in `n_pre.py`).
 Before a full render, look at the first, middle and last frame of every scene. That check found a car that sank out of frame, lamps mirrored in the water and trees hanging in the air.

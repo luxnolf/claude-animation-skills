@@ -1,0 +1,299 @@
+{
+ "titles": [
+  "THE TRAIN",
+  "THE MOUNTAIN",
+  "THE ICE",
+  "THE WAVE"
+ ],
+ "sounds": {
+  "N.compass": [
+   [
+    0.3,
+    "tick",
+    1.2
+   ],
+   [
+    0.9,
+    "tick",
+    1.2
+   ],
+   [
+    1.5,
+    "tick",
+    1.2
+   ],
+   [
+    2.1,
+    "tick",
+    1.2
+   ],
+   [
+    2.7,
+    "tick",
+    1.2
+   ]
+  ],
+  "N.compass2": [
+   [
+    0.2,
+    "tick",
+    1.2
+   ],
+   [
+    0.8,
+    "tick",
+    1.2
+   ],
+   [
+    1.4,
+    "tick",
+    1.2
+   ],
+   [
+    2.0,
+    "tick",
+    1.2
+   ]
+  ],
+  "N.compass3": [
+   [
+    0.35,
+    "tick",
+    1.6
+   ],
+   [
+    1.07,
+    "tick",
+    1.6
+   ],
+   [
+    1.79,
+    "tick",
+    1.6
+   ],
+   [
+    2.51,
+    "tick",
+    1.6
+   ]
+  ],
+  "N.can": [
+   [
+    2.4,
+    "crack",
+    1.5
+   ],
+   [
+    2.42,
+    "thud",
+    1.1
+   ]
+  ],
+  "N.overhang": [
+   [
+    1.2,
+    "pop",
+    0.8
+   ],
+   [
+    0.0,
+    "boom",
+    0.5
+   ]
+  ],
+  "N.inches": [
+   [
+    0.5,
+    "pop",
+    0.7
+   ],
+   [
+    0.8,
+    "pop",
+    0.7
+   ]
+  ],
+  "N.white": [
+   [
+    0.5,
+    "pop",
+    0.7
+   ],
+   [
+    0.8,
+    "pop",
+    0.7
+   ]
+  ]
+ },
+ "subs": [
+  [
+   "twenty seconds",
+   "20 seconds"
+  ],
+  [
+   "forty-five degrees",
+   "45 degrees"
+  ],
+  [
+   "five seconds",
+   "5 seconds"
+  ],
+  [
+   "three feet",
+   "3 feet"
+  ],
+  [
+   "nine out of ten",
+   "9 out of 10"
+  ],
+  [
+   "eighty miles an hour",
+   "80 miles an hour"
+  ],
+  [
+   "three times denser",
+   "3x denser"
+  ],
+  [
+   "ten minutes",
+   "10 minutes"
+  ],
+  [
+   "nine in ten",
+   "9 in 10"
+  ],
+  [
+   "three in ten",
+   "3 in 10"
+  ],
+  [
+   "eighty minutes",
+   "80 minutes"
+  ],
+  [
+   "forty of them",
+   "40 of them"
+  ],
+  [
+   "fifty-seven degrees",
+   "57 degrees"
+  ],
+  [
+   "nine hours",
+   "9 hours"
+  ],
+  [
+   "four inches",
+   "4 inches"
+  ],
+  [
+   "a hundred feet up",
+   "100 feet up"
+  ],
+  [
+   "two miles inland",
+   "2 miles inland"
+  ],
+  [
+   "a hundred people",
+   "100 people"
+  ],
+  [
+   "ten year old",
+   "10 year old"
+  ]
+ ],
+ "counters": [
+  {
+   "line": 5,
+   "starts": "You may have only twenty",
+   "at": 0.3,
+   "run": 4.0,
+   "dur": 4.3,
+   "from": 20,
+   "to": 16,
+   "text": "0:#"
+  },
+  {
+   "line": 27,
+   "starts": "You don't. It can hit eighty",
+   "at": 0.9,
+   "run": 2.0,
+   "dur": 4.0,
+   "from": 0,
+   "to": 80,
+   "text": "# MPH"
+  },
+  {
+   "line": 37,
+   "starts": "Now it's about time",
+   "at": 1.6,
+   "run": 1.0,
+   "dur": 3.4,
+   "from": 0,
+   "to": 10,
+   "text": "# MIN"
+  },
+  {
+   "line": 38,
+   "starts": "At half an hour",
+   "at": 0.1,
+   "run": 0.8,
+   "dur": 2.3,
+   "from": 10,
+   "to": 30,
+   "text": "# MIN"
+  },
+  {
+   "line": 58,
+   "starts": "She was trapped",
+   "at": 0.3,
+   "run": 2.2,
+   "dur": 6.6,
+   "from": 0,
+   "to": 80,
+   "text": "# MIN"
+  },
+  {
+   "line": 59,
+   "starts": "Her body had cooled",
+   "at": 0.2,
+   "run": 1.6,
+   "dur": 4.6,
+   "from": 98,
+   "to": 57,
+   "text": "#°F"
+  }
+ ],
+ "calls": [
+  {
+   "line": 9,
+   "starts": "Now, which way? The train",
+   "at": 2.9,
+   "dur": 2.5,
+   "text": "AWAY or TOWARD?"
+  },
+  {
+   "line": 25,
+   "starts": "Now the slab",
+   "at": 2.3,
+   "dur": 2.6,
+   "text": "DOWN or SIDEWAYS?"
+  },
+  {
+   "line": 45,
+   "starts": "Which way do you climb",
+   "at": 1.6,
+   "dur": 2.0,
+   "text": "FORWARD or BACK?"
+  },
+  {
+   "line": 71,
+   "starts": "Do you take the car",
+   "at": 1.5,
+   "dur": 2.0,
+   "text": "DRIVE or RUN?"
+  }
+ ]
+}

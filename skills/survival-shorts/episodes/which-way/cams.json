@@ -1,0 +1,19 @@
+{
+ "scripts": {
+  "T": "train_crossing.py",
+  "A": "avalanche.py",
+  "I": "thin_ice.py",
+  "U": "tsunami.py"
+ },
+ "new": {
+  "compass": "n_way.py",
+  "compass2": "n_way.py",
+  "compass3": "n_way.py",
+  "can": "n_way.py",
+  "overhang": "n_way.py",
+  "inches": "n_way.py",
+  "white": "n_way.py"
+ },
+ "cams": {},
+ "off": {}
+}

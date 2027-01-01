@@ -1,0 +1,91 @@
+T.A A.A I.A U.A T.C U.I                     # four at once
+T.M A.C I.H N.compass=2
+N.compass2=2 T.N A.M I.J U.S N.compass2
+T.E=.5 T.B                                  # NUMBER ONE
+T.Y T.Z T.Y* T.E T.G
+T.i T.F T.F*
+T.I T.l T.L T.K T.J
+N.can=2 T.K* T.J*
+T.G T.H T.Y* T.S
+T.C T.D T.N
+T.M T.M*
+T.N T.N*
+T.O T.P T.Q T.R
+T.M* T.R
+T.S T.S*
+T.T T.U T.V T.V*
+T.X* N.overhang=1.6
+T.W T.P* T.X
+T.b T.c T.b* T.c
+T.a T.d T.e T.f
+T.R T.V T.V*
+A.K=.5 A.H                                  # NUMBER TWO
+A.H A.H* A.I
+A.J A.J* A.K
+A.I* A.J A.K*
+A.L A.L* A.M
+A.C A.B
+A.D A.E=2
+A.F A.G
+A.M A.N A.M*
+A.L* A.N* A.N
+A.O A.P
+A.Q A.Q*
+A.R A.S
+A.h A.T A.U
+A.V A.W
+A.X A.Y A.Z
+A.a A.b
+A.c
+A.d A.d* A.e A.a A.f
+A.E A.N
+I.b=.5 I.A                                  # NUMBER THREE
+I.b* I.b I.A
+I.B I.C I.D
+I.E I.F I.F*
+I.F I.I
+I.G I.G*
+I.G* I.H I.H*
+I.J=1.4 I.J*
+I.J* I.b* I.J
+I.I I.J
+I.K I.K* I.L
+I.L* I.M I.M*
+I.N I.O
+I.P I.Q I.Q*
+I.S I.T
+I.S* I.Y
+I.U I.V I.U*
+I.W I.X I.W* I.X*
+I.Y I.Y*
+I.X* I.Z I.Z*
+I.Z I.a
+N.inches=2 N.white=1.2
+I.H I.Q
+U.C=.5 U.D                                  # NUMBER FOUR
+U.B U.F U.F* U.B*
+U.E U.E*
+U.C U.D*
+U.G U.G* U.H U.A
+U.G* U.H* U.I
+U.L U.L* U.h U.B
+U.J U.h
+U.J* U.D U.K
+U.N U.M U.M* U.N*
+U.O U.P
+U.Q U.R
+U.S U.T
+U.U U.V U.V*
+U.W U.X U.X* U.W*
+U.Y U.Z
+U.a U.b U.a*
+U.b U.W
+U.c U.f U.d
+U.e U.d* U.f
+U.P U.S
+N.compass3
+T.V A.N I.J U.R N.compass3
+T.C A.E U.I T.M
+T.U I.Q A.M U.d
+T.N T.X
+T.A A.A I.A U.A
