@@ -152,6 +152,9 @@ elif SHOT in 'cdef': # the gravel ramp
     if SHOT=='e':   # the near row of posts would pass right in front of the lens
         for o in bpy.data.objects:
             if o.type=='MESH' and o.data.materials and o.data.materials[0] and o.data.materials[0].name.split('.')[0]=='rpo' and max((o.matrix_world@__import__('mathutils').Vector(v)).x for v in o.bound_box)>4.5: o.hide_render=True
+    if SHOT=='d':   # the camera starts right on top of one of the left posts
+        for o in bpy.data.objects:
+            if o.type=='MESH' and o.data.materials and o.data.materials[0] and o.data.materials[0].name.split('.')[0]=='rpo' and max((o.matrix_world@__import__('mathutils').Vector(v)).x for v in o.bound_box)<0: o.hide_render=True; print('hid',o.name)
     if SHOT in 'ef':
         wy=(-5.55,-1.9,-.8,6.3,7.4); pebbles(F,lambda te,i:np.array(((1 if i%2 else -1)*1.1+.4,YT(max(0,te))+wy[i%5]+.3,zt(YT(max(0,te))+wy[i%5])+.05)),620 if SHOT=='e' else 170,4.6 if SHOT=='e' else 2.2,life=.6,size=(.03,.095),drift=(0,-10.5 if SHOT=='e' else 0,0)); gv=bpy.data.materials['gravel']
         wsm=[(x*1.15,y+.3,.72) for x in(-1,1) for y in wy]; _E=Car(); _E.e=TK.e; wsmoke(_E,F,wsm,6,5,(.45,2.4),.9,(.60,.54,.46),.42,(lambda t:1) if SHOT=='e' else (lambda t:max(0,1-t/.9)))
