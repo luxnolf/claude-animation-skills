@@ -62,10 +62,10 @@ I.X* I.Z I.Z*
 I.Z I.a
 N.inches=2 N.white=1.2
 I.H I.Q
-U.C=.5 U.D                                  # NUMBER FOUR
+U.C=.5 U.I                                  # NUMBER FOUR
 U.B U.F U.F* U.B*
 U.E U.E*
-U.C U.D*
+U.C U.C*
 U.G U.G* U.H U.A
 U.G* U.H* U.I
 U.L U.L* U.h U.B
