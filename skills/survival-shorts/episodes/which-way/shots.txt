@@ -4,10 +4,10 @@ N.compass2=2 T.F A.F I.E U.P N.compass2
 T.E=.5 T.B                                  # NUMBER ONE
 T.Y T.Z T.Y* T.E T.G
 T.i T.F T.F*
-T.I T.l T.L T.K T.J
+T.I* T.l T.L T.K T.J
 N.can=2 T.K* T.J*
-T.G T.H T.Y* T.S
-T.C T.D T.N
+T.G T.H T.Y* T.a
+T.C T.F* T.D
 T.M T.M*
 T.N T.N*
 T.O T.P T.Q T.R
@@ -23,7 +23,7 @@ A.K=.5 A.H                                  # NUMBER TWO
 A.H A.H* A.I
 A.J A.J* A.K
 A.I* A.J A.K*
-A.L A.L* A.M
+A.L A.L* A.K*
 A.C A.B
 A.D A.E=2
 A.F A.G
@@ -43,7 +43,7 @@ I.b=.5 I.A                                  # NUMBER THREE
 I.b* I.b I.A
 I.B I.C I.D
 I.E I.F I.F*
-I.F I.I
+I.E I.F*
 I.G I.G*
 I.G* I.H I.H*
 I.J=1.4 I.J*

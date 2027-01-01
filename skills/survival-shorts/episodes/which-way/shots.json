@@ -156,7 +156,7 @@
 "line": 5
 },
 {
-"shot": "T.I",
+"shot": "T.I*",
 "start": 34.355,
 "dur": 1.497,
 "line": 6
@@ -222,7 +222,7 @@
 "line": 8
 },
 {
-"shot": "T.S",
+"shot": "T.a",
 "start": 53.568,
 "dur": 1.312,
 "line": 8
@@ -234,13 +234,13 @@
 "line": 9
 },
 {
-"shot": "T.D",
+"shot": "T.F*",
 "start": 56.632,
 "dur": 1.752,
 "line": 9
 },
 {
-"shot": "T.N",
+"shot": "T.D",
 "start": 58.385,
 "dur": 1.752,
 "line": 9
@@ -516,7 +516,7 @@
 "line": 25
 },
 {
-"shot": "A.M",
+"shot": "A.K*",
 "start": 147.961,
 "dur": 1.636,
 "line": 25
@@ -804,13 +804,13 @@
 "line": 44
 },
 {
-"shot": "I.F",
+"shot": "I.E",
 "start": 238.628,
 "dur": 1.668,
 "line": 45
 },
 {
-"shot": "I.I",
+"shot": "I.F*",
 "start": 240.296,
 "dur": 1.668,
 "line": 45
