@@ -1,6 +1,6 @@
-T.A A.A I.A U.A T.C U.I                     # four at once
+T.A A.A I.A U.A T.J U.I                     # four at once
 T.M A.C I.H N.compass=2
-N.compass2=2 T.N A.M I.J U.S N.compass2
+N.compass2=2 T.F A.F I.E U.P N.compass2
 T.E=.5 T.B                                  # NUMBER ONE
 T.Y T.Z T.Y* T.E T.G
 T.i T.F T.F*
