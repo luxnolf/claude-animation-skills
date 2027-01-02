@@ -34,7 +34,15 @@ for at,n,c,u in cuts:
     hits.append([max(0,T0-.08),'whoosh',.3 if prev and prev!=b[0] else .16]); prev=b[0]
 hits.sort(); E_=B+'epl'; os.makedirs(E_+'/audio',exist_ok=True); json.dump({'wind':wind,'hits':[[float(h[0]),h[1],float(h[2])] for h in hits]},open(E_+'/cues.json','w')); sp.run(f"cp {EP}/audio/vo.wav {EP}/audio/lines.json {E_}/audio/",shell=True,check=1)
 o_=sp.run([sys.executable,R+'/engine/sound.py',E_,str(D_),B+'lmix.wav'],check=1,capture_output=True,text=True).stdout; print(len(hits),'sounds; quiet lines:',[l for l in o_.split('\n') if l.startswith('LOW')])
-x,_=sf.read(B+'lmix.wav'); x=x[:N_]; vo,vr=sf.read(EP+'/audio/vo.wav'); vo=np.interp(np.arange(int(len(vo)*SR/vr))*vr/SR,np.arange(len(vo)),vo); k_=int(.12*SR); ev=np.sqrt(np.convolve(np.pad(vo,(0,max(0,N_-len(vo))))[:N_]**2,np.ones(k_)/k_,'same')); duck=1-.45*np.clip(ev/.03,0,1); x=x+(bed*duck if x.ndim==1 else (bed*duck)[:,None]); sf.write(B+'lbed.wav',bed*duck,SR); sf.write(B+'lmix2.wav',x/max(1,np.abs(x).max()/.95),SR)
+x,_=sf.read(B+'lmix.wav'); x=x[:N_]; vo,vr=sf.read(EP+'/audio/vo.wav'); vo=np.interp(np.arange(int(len(vo)*SR/vr))*vr/SR,np.arange(len(vo)),vo); k_=int(.12*SR); ev=np.sqrt(np.convolve(np.pad(vo,(0,max(0,N_-len(vo))))[:N_]**2,np.ones(k_)/k_,'same')); duck=1-.45*np.clip(ev/.03,0,1); x=x+(bed*duck if x.ndim==1 else (bed*duck)[:,None]); sf.write(B+'lbed.wav',bed*duck,SR); x/=max(1,np.abs(x).max()/.95)
+# where the voice is less than 10 dB over the rest, the rest goes down; then one steady gain and a limiter (loudnorm in one pass pumps the quiet parts up)
+m_=x if x.ndim==1 else x.mean(1); v_=np.pad(vo,(0,max(0,N_-len(vo))))[:N_]; g_=(m_@v_)/(v_@v_); r_=m_-g_*v_; on=ev>.012; h_=SR//2; cut=[]
+for i in range(0,N_,h_):
+    q=slice(max(0,i-h_),i+2*h_); k=on[q]; cut.append(0 if k.mean()<.3 else min(0,10*np.log10(((g_*v_[q][k])**2).mean()/((r_[q][k]**2).mean()+1e-12))-10))
+gn=10**(np.interp(np.arange(N_),np.arange(len(cut))*h_+h_/2,cut)/20); print('background lowered in',sum(c<-.1 for c in cut),'half seconds, most',round(min(cut),1),'dB'); V_=g_*v_ if x.ndim==1 else (g_*v_)[:,None]; x=V_+(x-V_)*(gn if x.ndim==1 else gn[:,None]); sf.write(B+'lpre.wav',x,SR,subtype='FLOAT')
+lu=lambda f:float(re.findall(r'I:\s+(-?[\d.]+) LUFS',sp.run(f"ffmpeg -hide_banner -nostats -i {f} -af ebur128 -f null -",shell=True,capture_output=True,text=True).stderr)[-1]); up=-14.3-lu(B+'lpre.wav')
+for _ in range(3): sp.run(f"ffmpeg -y -v error -i {B}lpre.wav -af volume={up:.2f}dB,aresample=192000,alimiter=limit=.72:attack=3:release=80:level=0,aresample=48000 {B}lmix2.wav",shell=True,check=1); z=lu(B+'lmix2.wav'); up+=-14.3-z
+print('loudness',z)
 # ---------- words on screen
 cl=lambda w:re.sub(r"[^a-zåä0-9'-]",'',w.lower()); O=[]; i=0; seen=set()
 while i<len(W):
@@ -65,4 +73,4 @@ for at,n,c,u in cuts:
 print('missing',miss,'of',len(fr),'length',round(D_,2),'captions',len(g)); open(B+'lcaps.txt','w').write(' | '.join(' '.join(w['w'] for w in c) for c in g))
 if miss and not DRAFT or None in fr: sys.exit('not all frames are there yet')
 open(B+'llist.txt','w').write(''.join(f"file '{os.path.abspath(f)}'\nduration {1/24}\n" for f in fr)); sz='960:540' if DRAFT else '1920:1080'
-sp.run(f"ffmpeg -y -v error -r 24 -f concat -safe 0 -i {B}llist.txt -i {B}lmix2.wav -vf \"scale={sz}:flags=lanczos,unsharp=5:5:.5,ass={B}lcap.ass:fontsdir={FONT}\" -r 24 -c:v libx264 -preset medium -crf {26 if DRAFT else 17} -pix_fmt yuv420p -af loudnorm=I=-14:TP=-2.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart {B}{S_}{'-draft' if DRAFT else ''}.mp4",shell=True,check=1)
+sp.run(f"ffmpeg -y -v error -r 24 -f concat -safe 0 -i {B}llist.txt -i {B}lmix2.wav -vf \"scale={sz}:flags=lanczos,unsharp=5:5:.5,ass={B}lcap.ass:fontsdir={FONT}\" -r 24 -c:v libx264 -preset medium -crf {26 if DRAFT else 17} -pix_fmt yuv420p -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart {B}{S_}{'-draft' if DRAFT else ''}.mp4",shell=True,check=1)

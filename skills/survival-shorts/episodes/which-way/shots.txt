@@ -88,4 +88,4 @@ T.V A.N I.J U.R N.compass3
 T.C A.E U.I T.M
 T.U I.Q A.M U.d
 T.N T.X
-T.A A.A I.A U.A
+N.compass T.A A.A I.A U.A                   # the first four cuts and these five were then set by hand in shots.json, each to its own word

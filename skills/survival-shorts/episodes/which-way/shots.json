@@ -1,26 +1,26 @@
 [
 {
 "shot": "T.A",
-"start": 0,
-"dur": 1.13,
+"start": 0.0,
+"dur": 0.667,
 "line": 0
 },
 {
 "shot": "A.A",
-"start": 1.13,
-"dur": 1.13,
+"start": 0.667,
+"dur": 0.792,
 "line": 0
 },
 {
 "shot": "I.A",
-"start": 2.26,
-"dur": 1.13,
+"start": 1.458,
+"dur": 1.292,
 "line": 0
 },
 {
 "shot": "U.A",
-"start": 3.389,
-"dur": 1.13,
+"start": 2.75,
+"dur": 1.75,
 "line": 0
 },
 {
@@ -1530,27 +1530,33 @@
 "line": 89
 },
 {
+"shot": "N.compass",
+"start": 479.75,
+"dur": 1.833,
+"line": 90
+},
+{
 "shot": "T.A",
-"start": 479.77,
-"dur": 1.466,
+"start": 481.583,
+"dur": 0.792,
 "line": 90
 },
 {
 "shot": "A.A",
-"start": 481.236,
-"dur": 1.466,
+"start": 482.375,
+"dur": 0.75,
 "line": 90
 },
 {
 "shot": "I.A",
-"start": 482.702,
-"dur": 1.466,
+"start": 483.125,
+"dur": 0.708,
 "line": 90
 },
 {
 "shot": "U.A",
-"start": 484.168,
-"dur": 1.466,
+"start": 483.833,
+"dur": 1.792,
 "line": 90
 }
 ]
